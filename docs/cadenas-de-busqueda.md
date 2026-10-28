@@ -151,6 +151,19 @@ El agua que interesa es la que efectivamente se bebe: la de la canilla, la del p
 ```
 Se combina con `AND` (bloque de exposición principal `OR` secundario) `AND` (bloque de Uruguay). Las cadenas completas para cada base (PubMed, BVS/LILACS, SciELO, Scopus, Web of Science y Google Scholar) están en la página, en **Búsquedas → 🔍 Cadenas de búsqueda → Foco: agua de canilla**, y en **Buscar (beta)** es la opción por defecto.
 
+## Biomonitoreo: agrotóxicos y cianotoxinas en fluidos humanos
+
+Búsqueda pedida aparte: agrotóxicos y cianotoxinas medidos en **fluidos o tejidos humanos** (leche materna, orina, sangre, suero, sangre de cordón, placenta, cabello), **por cualquier vía** de exposición. En lugar del bloque de agua va un bloque de fluidos. Se registra como búsqueda aparte (en notas: «biomonitoreo»).
+
+**PubMed (con MeSH):** (bloque de agrotóxicos y cianotoxinas) `AND` (bloque de fluidos) `AND` (bloque de Uruguay):
+```
+("Milk, Human"[Mesh] OR "Biological Monitoring"[Mesh]
+ OR "breast milk"[tiab] OR "human milk"[tiab] OR urin*[tiab] OR serum[tiab] OR plasma[tiab] OR blood[tiab]
+ OR "cord blood"[tiab] OR placenta*[tiab] OR hair[tiab] OR biomonitor*[tiab] OR biomarker*[tiab]
+ OR "leche materna"[tiab] OR orina[tiab] OR sangre[tiab])
+```
+Las cadenas completas para cada base están en la página, en **Búsquedas → 🔍 Cadenas de búsqueda → Biomonitoreo**, y en **Buscar (beta)** como opción «Biomonitoreo».
+
 ## Repositorios y literatura gris uruguaya (otros métodos)
 
 - **Colibri (UdelaR)**: `cianobacterias agua potable`, `agrotóxicos agua`, `plaguicidas agua potable`, `glifosato agua` (en la página: con el link de Colibri se arma solo el hilo de resultados).

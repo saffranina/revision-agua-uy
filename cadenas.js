@@ -42,6 +42,33 @@
  OR mh:Arsénico OR mh:Plomo OR tw:arsénico OR tw:plomo OR tw:"metales pesados" OR tw:microplástico*)`;
   const EXP_LIBRE = `(cyanobacteri* OR cyanotoxin* OR microcystin* OR saxitoxin* OR cylindrospermopsin*
  OR "algal bloom*" OR pesticide* OR herbicide* OR agrochemical* OR glyphosate OR atrazine OR chlorpyrifos)`;
+  // Biomonitoreo: agrotóxicos y cianotoxinas medidos en fluidos o tejidos humanos (leche materna, orina, sangre…), por cualquier vía
+  const BIO_EXP_PM = `("Pesticides"[Mesh] OR "Herbicides"[Mesh] OR "Insecticides"[Mesh] OR "Organophosphates"[Mesh] OR "Pyrethrins"[Mesh]
+ OR "Hydrocarbons, Chlorinated"[Mesh] OR pesticide*[tiab] OR herbicide*[tiab] OR insecticide*[tiab] OR fungicide*[tiab]
+ OR agrochemical*[tiab] OR glyphosate[tiab] OR AMPA[tiab] OR chlorpyrifos[tiab] OR TCPy[tiab] OR atrazine[tiab] OR "2,4-D"[tiab]
+ OR pyrethroid*[tiab] OR "3-PBA"[tiab] OR organochlorine*[tiab] OR DDT[tiab] OR DDE[tiab] OR organophosphate*[tiab]
+ OR "dialkyl phosphate*"[tiab] OR plaguicida*[tiab] OR agrotoxico*[tiab]
+ OR "Microcystins"[Mesh] OR "Cyanobacteria Toxins"[Mesh] OR microcystin*[tiab] OR cyanotoxin*[tiab] OR nodularin*[tiab]
+ OR cylindrospermopsin*[tiab] OR saxitoxin*[tiab] OR anatoxin*[tiab] OR microcistina*[tiab] OR cianotoxina*[tiab])`;
+  const FLUIDOS_PM = `("Milk, Human"[Mesh] OR "Biological Monitoring"[Mesh]
+ OR "breast milk"[tiab] OR "human milk"[tiab] OR urin*[tiab] OR serum[tiab] OR plasma[tiab] OR blood[tiab]
+ OR "cord blood"[tiab] OR placenta*[tiab] OR hair[tiab] OR biomonitor*[tiab] OR biomarker*[tiab]
+ OR "leche materna"[tiab] OR orina[tiab] OR sangre[tiab])`;
+  const BIO_EXP_BVS = `(mh:Plaguicidas OR mh:Herbicidas OR mh:Insecticidas OR mh:Microcistinas OR mh:"Toxinas de Cianobacterias"
+ OR tw:plaguicida* OR tw:agrotoxico* OR tw:agrotóxico* OR tw:agroquimico* OR tw:glifosato OR tw:clorpirifos OR tw:organoclorado*
+ OR tw:organofosforado* OR tw:piretroide* OR tw:atrazina OR tw:microcistina* OR tw:cianotoxina* OR tw:pesticide* OR tw:glyphosate OR tw:microcystin*)`;
+  const FLUIDOS_BVS = `(mh:"Leche Humana" OR mh:"Monitoreo Biológico" OR tw:"leche materna" OR tw:"leche humana" OR tw:orina OR tw:sangre
+ OR tw:suero OR tw:placenta OR tw:"sangre de cordón" OR tw:cabello OR tw:biomonitoreo OR tw:biomarcador*
+ OR tw:"breast milk" OR tw:urine OR tw:blood OR tw:serum)`;
+  const BIO_EXP_LIBRE = `(pesticide* OR herbicide* OR insecticide* OR glyphosate OR chlorpyrifos OR pyrethroid* OR organochlorine*
+ OR organophosphate* OR atrazine OR microcystin* OR cyanotoxin* OR cylindrospermopsin* OR saxitoxin*)`;
+  const FLUIDOS_LIBRE = `("breast milk" OR "human milk" OR urine OR urinary OR serum OR plasma OR blood OR "cord blood" OR placenta
+ OR hair OR biomonitoring OR biomarker*)`;
+  const FLUIDOS_SCIELO = `(plaguicida* OR agrotoxico* OR agrotóxico* OR agroquimico* OR glifosato OR clorpirifos OR organoclorado* OR organofosforado*
+ OR piretroide* OR atrazina OR microcistina* OR cianotoxina* OR pesticide* OR glyphosate OR microcystin*)
+AND ("leche materna" OR "leche humana" OR orina OR sangre OR suero OR placenta OR cabello OR biomonitoreo OR biomarcador*
+ OR "breast milk" OR urine OR blood OR serum)`;
+
   // Foco: el agua que se bebe en el punto de consumo (canilla, pozo, hogar). Todos los contaminantes juntos.
   const CANILLA_PM = `("Drinking Water"[Mesh] OR "tap water"[tiab] OR "faucet water"[tiab] OR "household water"[tiab]
  OR "household drinking water"[tiab] OR "point-of-use"[tiab] OR "point of use"[tiab] OR "point-of-consumption"[tiab]
@@ -136,14 +163,28 @@ AND (TS=${URU_LIBRE} OR CU=Uruguay)` },
 "agua de pozo" Uruguay (nitratos OR plaguicidas OR arsénico) salud
 "tap water" OR "household water" OR "point-of-use" Uruguay health` },
     ] },
+    { titulo: "Biomonitoreo: agrotóxicos y cianotoxinas en fluidos humanos (leche materna, orina, sangre…)", cadenas: [
+      { base: "PubMed / MEDLINE", abrir: pubmed, nota: "Agrotóxicos o cianotoxinas medidos en leche materna, orina, sangre, cordón, placenta o cabello, por cualquier vía de exposición. Regístrala como búsqueda aparte (en notas: «biomonitoreo»).",
+        cadena: `${BIO_EXP_PM}\nAND\n${FLUIDOS_PM}\nAND\n${URU_PM}` },
+      { base: "BVS / LILACS", abrir: bvs, nota: "Filtra LILACS y exporta en RIS.", cadena: `${BIO_EXP_BVS}\nAND\n${FLUIDOS_BVS}\nAND\n${URU_BVS}` },
+      { base: "SciELO", abrir: scielo, nota: "Todas las colecciones (o la colección SciELO Uruguay sin el último bloque). Exporta en RIS.",
+        cadena: `${FLUIDOS_SCIELO}\nAND (uruguay OR montevideo)` },
+      { base: "Scopus (vía Timbó)", cadena: `TITLE-ABS-KEY${BIO_EXP_LIBRE}\nAND TITLE-ABS-KEY${FLUIDOS_LIBRE}\nAND (TITLE-ABS-KEY${URU_LIBRE} OR AFFILCOUNTRY(uruguay))` },
+      { base: "Web of Science (vía Timbó)", cadena: `TS=${BIO_EXP_LIBRE}\nAND TS=${FLUIDOS_LIBRE}\nAND (TS=${URU_LIBRE} OR CU=Uruguay)` },
+      { base: "Google Scholar (complementaria)", abrir: scholar, nota: "Una línea por vez; revisa las primeras 200 o 300 entradas.", porLinea: true,
+        cadena: `"leche materna" plaguicidas OR organoclorados Uruguay
+orina glifosato OR clorpirifos OR piretroides Uruguay
+microcistina sangre OR orina OR suero Uruguay
+"breast milk" OR urine pesticides Uruguay` },
+    ] },
   ];
 
   // Bloques para la búsqueda automática (buscador.js)
   window.Cadenas = {
-    pubmed: { principal: `${AGUA_PM}\nAND\n${EXP_PM}\nAND\n${URU_PM}`, secundario: `${AGUA_PM}\nAND\n${SEC_PM}\nAND\n${URU_PM}`, canilla: `${CANILLA_PM}\nAND\n${TODO_PM}\nAND\n${URU_PM}` },
-    bvs: { principal: `${AGUA_BVS}\nAND\n${EXP_BVS}\nAND\n${URU_BVS}`, secundario: `${AGUA_BVS}\nAND\n${SEC_BVS}\nAND\n${URU_BVS}`, canilla: `${CANILLA_BVS}\nAND\n${TODO_BVS}\nAND\n${URU_BVS}` },
-    libre: { agua: AGUA_LIBRE, uruguay: URU_LIBRE, principal: EXP_LIBRE, secundario: SEC_LIBRE, aguaCanilla: CANILLA_LIBRE, canilla: TODO_LIBRE },
-    scieloCanilla: CANILLA_SCIELO,
+    pubmed: { principal: `${AGUA_PM}\nAND\n${EXP_PM}\nAND\n${URU_PM}`, secundario: `${AGUA_PM}\nAND\n${SEC_PM}\nAND\n${URU_PM}`, canilla: `${CANILLA_PM}\nAND\n${TODO_PM}\nAND\n${URU_PM}`, fluidos: `${BIO_EXP_PM}\nAND\n${FLUIDOS_PM}\nAND\n${URU_PM}` },
+    bvs: { principal: `${AGUA_BVS}\nAND\n${EXP_BVS}\nAND\n${URU_BVS}`, secundario: `${AGUA_BVS}\nAND\n${SEC_BVS}\nAND\n${URU_BVS}`, canilla: `${CANILLA_BVS}\nAND\n${TODO_BVS}\nAND\n${URU_BVS}`, fluidos: `${BIO_EXP_BVS}\nAND\n${FLUIDOS_BVS}\nAND\n${URU_BVS}` },
+    libre: { agua: AGUA_LIBRE, uruguay: URU_LIBRE, principal: EXP_LIBRE, secundario: SEC_LIBRE, aguaCanilla: CANILLA_LIBRE, canilla: TODO_LIBRE, fluidos: BIO_EXP_LIBRE, fluidosBloque: FLUIDOS_LIBRE },
+    scieloCanilla: CANILLA_SCIELO, scieloFluidos: FLUIDOS_SCIELO,
   };
 
   // Versión sin vocabulario controlado: quita los términos MeSH ([Mesh]) y DeCS (mh:) y deja solo el texto libre

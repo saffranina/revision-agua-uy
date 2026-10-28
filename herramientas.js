@@ -168,6 +168,7 @@
     canilla: '("agua potable" OR "agua de canilla" OR "agua de pozo" OR "calidad del agua") (cianobacterias OR plaguicidas OR agrotóxicos OR nitratos OR plomo OR arsénico OR trihalometanos OR sodio)',
     principal: '"agua potable" (cianobacterias OR microcistinas OR agrotóxicos OR plaguicidas OR glifosato)',
     secundario: '"agua potable" (trihalometanos OR sodio OR cloruros OR nitratos OR arsénico OR plomo OR microplásticos)',
+    fluidos: '("leche materna" OR orina OR sangre OR biomonitoreo) (plaguicidas OR agrotóxicos OR glifosato OR organoclorados OR microcistinas)',
   };
   function renderLista(el, { soloGris, terminos }) {
     if (!el) return;
