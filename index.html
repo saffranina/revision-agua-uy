@@ -40,11 +40,11 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-body)}
 header h1{font-family:var(--f-display);font-weight:650;font-size:1.55rem;line-height:1.2;margin:0;text-wrap:balance}
 header p{margin:.25rem 0 0;color:var(--muted);font-size:.92rem}
 nav.tabs{overflow-x:auto;scrollbar-width:none;position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.tabs button{flex:1 0 auto;border:0;background:none;color:var(--muted);font:600 .8rem var(--f-body);padding:12px 9px;cursor:pointer;border-top:3px solid transparent}
+nav.tabs button,nav.tabs a.tablink{flex:1 0 auto;border:0;background:none;color:var(--muted);font:600 .8rem var(--f-body);padding:12px 9px;cursor:pointer;border-top:3px solid transparent}
 nav.tabs button[aria-selected="true"]{color:var(--accent);border-top-color:var(--accent)}
 @media (min-width:760px){
   nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);bottom:auto;border:1px solid var(--line);border-radius:10px;margin-top:16px;padding:0;overflow:hidden}
-  nav.tabs button{border-top:0;border-bottom:3px solid transparent;font-size:.92rem}
+  nav.tabs button,nav.tabs a.tablink{border-top:0;border-bottom:3px solid transparent;font-size:.92rem}
   nav.tabs button[aria-selected="true"]{border-bottom-color:var(--accent)}
   .wrap{padding-bottom:40px}
 }
@@ -183,11 +183,11 @@ h2{font-family:var(--f-display);font-weight:600;font-size:1.25rem;color:var(--in
 h2::before{content:"✦ ";color:#e48bb2}
 dialog h2::before,header h2::before{content:none}
 nav.tabs{background:color-mix(in srgb, var(--surface) 92%, transparent);backdrop-filter:blur(8px);border-top:2px solid var(--line)}
-nav.tabs button{font:700 .8rem var(--f-body);border-radius:999px;margin:6px 2px;padding:9px 12px;border-top:0}
+nav.tabs button,nav.tabs a.tablink{font:700 .8rem var(--f-body);border-radius:999px;margin:6px 2px;padding:9px 12px;border-top:0}
 nav.tabs button[aria-selected="true"]{color:var(--accent);background:var(--accent-soft)}
 @media (min-width:760px){
   nav.tabs{border:2px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
-  nav.tabs button{margin:0;border-bottom:0;font-size:.92rem}
+  nav.tabs button,nav.tabs a.tablink{margin:0;border-bottom:0;font-size:.92rem}
   nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--surface)}
 }
 .btn{font:700 .92rem var(--f-body);border-radius:999px;border:2px solid var(--accent);padding:9px 18px;box-shadow:0 3px 0 color-mix(in srgb, var(--accent) 55%, #000 0%);transition:transform .08s ease, box-shadow .08s ease}
@@ -301,6 +301,8 @@ table.chk tr.sec td{background:var(--accent-soft);font-weight:800;color:var(--ac
 table.chk input{min-width:70px}
 .com{background:var(--accent-soft);border-radius:14px;padding:8px 12px} .com p{margin:4px 0 0;white-space:pre-wrap}
 .prob{font-weight:800;color:var(--accent);cursor:help}
+nav.tabs a.tablink{text-decoration:none;text-align:center;white-space:nowrap}
+nav.tabs a.tablink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -325,6 +327,7 @@ table.chk input{min-width:70px}
     <button role="tab" data-tab="estudios" aria-selected="false">Estudios</button>
     <button role="tab" data-tab="prisma" aria-selected="false">PRISMA</button>
     <button role="tab" data-tab="exportar" aria-selected="false">Exportar</button>
+    <a class="tablink" href="mapa/" target="_blank" rel="noopener" title="Mapa interactivo de eventos en ASSE (datos simulados); se abre en otra pestaña">Mapa ↗</a>
   </nav>
 
   <section class="view" id="v-inicio">
@@ -725,18 +728,18 @@ table.chk input{min-width:70px}
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="config.js?v=66"></script>
-<script src="autocompletar.js?v=66"></script>
-<script src="importar.js?v=66"></script>
-<script src="prisma.js?v=66"></script>
+<script src="config.js?v=67"></script>
+<script src="autocompletar.js?v=67"></script>
+<script src="importar.js?v=67"></script>
+<script src="prisma.js?v=67"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
-<script src="prioridad.js?v=66"></script>
-<script src="app.js?v=66"></script>
-<script src="estudios.js?v=66"></script>
-<script src="autoextraccion.js?v=66"></script>
-<script src="extras.js?v=66"></script>
-<script src="cadenas.js?v=66"></script>
-<script src="buscador.js?v=66"></script>
-<script src="herramientas.js?v=66"></script>
+<script src="prioridad.js?v=67"></script>
+<script src="app.js?v=67"></script>
+<script src="estudios.js?v=67"></script>
+<script src="autoextraccion.js?v=67"></script>
+<script src="extras.js?v=67"></script>
+<script src="cadenas.js?v=67"></script>
+<script src="buscador.js?v=67"></script>
+<script src="herramientas.js?v=67"></script>
 </body>
 </html>
