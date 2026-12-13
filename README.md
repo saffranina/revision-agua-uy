@@ -15,6 +15,7 @@ Página web para registrar las búsquedas bibliográficas, las referencias y el 
 | Datos | Planilla «Registro revisión agua potable y salud UY» en Drive (hojas *Busquedas*, *Referencias* e *Historial*) |
 | PDF | Carpeta de Drive «2 - PDFs ordenados» |
 | Motor que conecta la página con la planilla | `apps-script/Codigo.gs` (se pega dentro de la planilla) |
+| Mapa interactivo de eventos ASSE por localidad | `herramienta-mapa/` (código, datos simulados y visualizador; ver `herramienta-mapa/LEEME.md`). Versión publicada: `mapa/` |
 
 ## Puesta en marcha (una sola vez)
 

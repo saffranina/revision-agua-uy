@@ -1,0 +1,25 @@
+evento,contaminante,nombre,fase,cie10,cie10_ampliados,tipo_conteo,registro
+A09,Cianotoxinas,Gastroenteritis aguda,Aguda,A09,A08; K52.1; K52.9; R10; R11; R19.7,registros,consulta y egreso
+K71,Cianotoxinas,Hepatitis tóxica / daño hepático,Aguda,K71; K72.0,K75.9; R74.0; B19,registros,consulta y egreso
+L23_CIA,Cianotoxinas,Dermatitis / irritación de piel y mucosas,Aguda,L23–L25; L50,L24; H10; R21,registros,consulta
+T65.8,Cianotoxinas,Efectos tóxicos de sustancia,Aguda,T65.8,T62.8; T65.9,registros,consulta y egreso
+C22.0,Cianotoxinas,Carcinoma hepatocelular,Crónica,C22.0,C22.9,personas,egreso
+T60,Agrotóxicos / plaguicidas,Intoxicación aguda por plaguicidas,Aguda,T60.0–T60.9,X48; R29; G25,registros,consulta y egreso
+L23_AGR,Agrotóxicos / plaguicidas,Dermatitis de contacto,Aguda,L23–L25,L24,registros,consulta
+N18,Agrotóxicos / plaguicidas,Enfermedad renal crónica,Crónica,N18,N18.5; N18.6; N18.9; N19,personas,consulta y egreso
+C82-C86,Agrotóxicos / plaguicidas,Linfoma no Hodgkin,Crónica,C82–C86,C85.9,personas,egreso
+C92,Agrotóxicos / plaguicidas,Leucemia mieloide,Crónica,C92,C92.0; C95,personas,egreso
+G20,Agrotóxicos / plaguicidas,Enfermedad de Parkinson,Crónica,G20,G21; G25.9,personas,consulta y egreso
+E03,Agrotóxicos / plaguicidas,Hipotiroidismo,Crónica,E03,E03.9,personas,consulta
+P07,Agrotóxicos / plaguicidas,Prematuridad / bajo peso al nacer,Perinatal,P07,O60; P05,registros,egreso
+Q00-Q99,Agrotóxicos / plaguicidas,Malformaciones congénitas,Perinatal,Q00–Q99,,registros,egreso
+A00-A09,Contaminación fecal / microbiológica,Gastroenteritis infecciosa,Aguda,A00–A09,R19.7; K52.9,registros,consulta y egreso
+D59.3,Contaminación fecal / microbiológica,Síndrome urémico hemolítico,Aguda / secuela,D59.3,N17; M31.1,registros,egreso
+B15,Contaminación fecal / microbiológica,Hepatitis A,Aguda,B15,B15.9; R17,registros,consulta y egreso
+G61.0,Contaminación fecal / microbiológica,Síndrome de Guillain-Barré,Secuela,G61.0,G61.9,registros,egreso
+C67,Trihalometanos,Cáncer de vejiga,Crónica,C67,,personas,egreso
+C18-C21,Trihalometanos,Cáncer colorrectal,Crónica,C18–C21,,personas,egreso
+D74,Nitratos,Metahemoglobinemia (lactantes),Aguda,D74,D74.8; D74.9,registros,consulta y egreso
+T57.0,Arsénico,Intoxicación / efectos tóxicos,Aguda/crónica,T57.0,L85; C44,registros,consulta y egreso
+T56.0,Plomo,Intoxicación por plomo,Aguda/crónica,T56.0,Z77.0,registros,consulta y egreso
+I10,Sodio / cloruros,Hipertensión arterial,Crónica,I10,I11–I13,personas,consulta y egreso

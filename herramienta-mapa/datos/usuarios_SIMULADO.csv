@@ -1,0 +1,2321 @@
+nivel,area,departamento,anio,sexo,edad,usuarios_asse
+departamento,Artigas,Artigas,2015,F,0-4,699
+departamento,Artigas,Artigas,2015,F,15-64,7336
+departamento,Artigas,Artigas,2015,F,5-14,1514
+departamento,Artigas,Artigas,2015,F,65+,2096
+departamento,Artigas,Artigas,2015,M,0-4,699
+departamento,Artigas,Artigas,2015,M,15-64,7336
+departamento,Artigas,Artigas,2015,M,5-14,1514
+departamento,Artigas,Artigas,2015,M,65+,2096
+departamento,Artigas,Artigas,2016,F,0-4,715
+departamento,Artigas,Artigas,2016,F,15-64,7504
+departamento,Artigas,Artigas,2016,F,5-14,1548
+departamento,Artigas,Artigas,2016,F,65+,2144
+departamento,Artigas,Artigas,2016,M,0-4,715
+departamento,Artigas,Artigas,2016,M,15-64,7504
+departamento,Artigas,Artigas,2016,M,5-14,1548
+departamento,Artigas,Artigas,2016,M,65+,2144
+departamento,Artigas,Artigas,2017,F,0-4,712
+departamento,Artigas,Artigas,2017,F,15-64,7481
+departamento,Artigas,Artigas,2017,F,5-14,1544
+departamento,Artigas,Artigas,2017,F,65+,2137
+departamento,Artigas,Artigas,2017,M,0-4,712
+departamento,Artigas,Artigas,2017,M,15-64,7481
+departamento,Artigas,Artigas,2017,M,5-14,1544
+departamento,Artigas,Artigas,2017,M,65+,2137
+departamento,Artigas,Artigas,2018,F,0-4,722
+departamento,Artigas,Artigas,2018,F,15-64,7584
+departamento,Artigas,Artigas,2018,F,5-14,1565
+departamento,Artigas,Artigas,2018,F,65+,2167
+departamento,Artigas,Artigas,2018,M,0-4,722
+departamento,Artigas,Artigas,2018,M,15-64,7584
+departamento,Artigas,Artigas,2018,M,5-14,1565
+departamento,Artigas,Artigas,2018,M,65+,2167
+departamento,Artigas,Artigas,2019,F,0-4,732
+departamento,Artigas,Artigas,2019,F,15-64,7689
+departamento,Artigas,Artigas,2019,F,5-14,1587
+departamento,Artigas,Artigas,2019,F,65+,2197
+departamento,Artigas,Artigas,2019,M,0-4,732
+departamento,Artigas,Artigas,2019,M,15-64,7689
+departamento,Artigas,Artigas,2019,M,5-14,1587
+departamento,Artigas,Artigas,2019,M,65+,2197
+departamento,Artigas,Artigas,2020,F,0-4,745
+departamento,Artigas,Artigas,2020,F,15-64,7826
+departamento,Artigas,Artigas,2020,F,5-14,1615
+departamento,Artigas,Artigas,2020,F,65+,2236
+departamento,Artigas,Artigas,2020,M,0-4,745
+departamento,Artigas,Artigas,2020,M,15-64,7826
+departamento,Artigas,Artigas,2020,M,5-14,1615
+departamento,Artigas,Artigas,2020,M,65+,2236
+departamento,Artigas,Artigas,2021,F,0-4,741
+departamento,Artigas,Artigas,2021,F,15-64,7780
+departamento,Artigas,Artigas,2021,F,5-14,1605
+departamento,Artigas,Artigas,2021,F,65+,2223
+departamento,Artigas,Artigas,2021,M,0-4,741
+departamento,Artigas,Artigas,2021,M,15-64,7780
+departamento,Artigas,Artigas,2021,M,5-14,1605
+departamento,Artigas,Artigas,2021,M,65+,2223
+departamento,Artigas,Artigas,2022,F,0-4,751
+departamento,Artigas,Artigas,2022,F,15-64,7886
+departamento,Artigas,Artigas,2022,F,5-14,1627
+departamento,Artigas,Artigas,2022,F,65+,2253
+departamento,Artigas,Artigas,2022,M,0-4,751
+departamento,Artigas,Artigas,2022,M,15-64,7886
+departamento,Artigas,Artigas,2022,M,5-14,1627
+departamento,Artigas,Artigas,2022,M,65+,2253
+departamento,Artigas,Artigas,2023,F,0-4,764
+departamento,Artigas,Artigas,2023,F,15-64,8018
+departamento,Artigas,Artigas,2023,F,5-14,1655
+departamento,Artigas,Artigas,2023,F,65+,2291
+departamento,Artigas,Artigas,2023,M,0-4,764
+departamento,Artigas,Artigas,2023,M,15-64,8018
+departamento,Artigas,Artigas,2023,M,5-14,1655
+departamento,Artigas,Artigas,2023,M,65+,2291
+departamento,Artigas,Artigas,2024,F,0-4,764
+departamento,Artigas,Artigas,2024,F,15-64,8022
+departamento,Artigas,Artigas,2024,F,5-14,1655
+departamento,Artigas,Artigas,2024,F,65+,2292
+departamento,Artigas,Artigas,2024,M,0-4,764
+departamento,Artigas,Artigas,2024,M,15-64,8022
+departamento,Artigas,Artigas,2024,M,5-14,1655
+departamento,Artigas,Artigas,2024,M,65+,2292
+departamento,Canelones,Canelones,2015,F,0-4,7937
+departamento,Canelones,Canelones,2015,F,15-64,83335
+departamento,Canelones,Canelones,2015,F,5-14,17196
+departamento,Canelones,Canelones,2015,F,65+,23810
+departamento,Canelones,Canelones,2015,M,0-4,7937
+departamento,Canelones,Canelones,2015,M,15-64,83335
+departamento,Canelones,Canelones,2015,M,5-14,17196
+departamento,Canelones,Canelones,2015,M,65+,23810
+departamento,Canelones,Canelones,2016,F,0-4,8089
+departamento,Canelones,Canelones,2016,F,15-64,84939
+departamento,Canelones,Canelones,2016,F,5-14,17527
+departamento,Canelones,Canelones,2016,F,65+,24268
+departamento,Canelones,Canelones,2016,M,0-4,8089
+departamento,Canelones,Canelones,2016,M,15-64,84939
+departamento,Canelones,Canelones,2016,M,5-14,17527
+departamento,Canelones,Canelones,2016,M,65+,24268
+departamento,Canelones,Canelones,2017,F,0-4,8031
+departamento,Canelones,Canelones,2017,F,15-64,84330
+departamento,Canelones,Canelones,2017,F,5-14,17402
+departamento,Canelones,Canelones,2017,F,65+,24094
+departamento,Canelones,Canelones,2017,M,0-4,8031
+departamento,Canelones,Canelones,2017,M,15-64,84330
+departamento,Canelones,Canelones,2017,M,5-14,17402
+departamento,Canelones,Canelones,2017,M,65+,24094
+departamento,Canelones,Canelones,2018,F,0-4,8214
+departamento,Canelones,Canelones,2018,F,15-64,86244
+departamento,Canelones,Canelones,2018,F,5-14,17796
+departamento,Canelones,Canelones,2018,F,65+,24641
+departamento,Canelones,Canelones,2018,M,0-4,8214
+departamento,Canelones,Canelones,2018,M,15-64,86244
+departamento,Canelones,Canelones,2018,M,5-14,17796
+departamento,Canelones,Canelones,2018,M,65+,24641
+departamento,Canelones,Canelones,2019,F,0-4,8291
+departamento,Canelones,Canelones,2019,F,15-64,87052
+departamento,Canelones,Canelones,2019,F,5-14,17963
+departamento,Canelones,Canelones,2019,F,65+,24872
+departamento,Canelones,Canelones,2019,M,0-4,8291
+departamento,Canelones,Canelones,2019,M,15-64,87052
+departamento,Canelones,Canelones,2019,M,5-14,17963
+departamento,Canelones,Canelones,2019,M,65+,24872
+departamento,Canelones,Canelones,2020,F,0-4,8367
+departamento,Canelones,Canelones,2020,F,15-64,87854
+departamento,Canelones,Canelones,2020,F,5-14,18129
+departamento,Canelones,Canelones,2020,F,65+,25101
+departamento,Canelones,Canelones,2020,M,0-4,8367
+departamento,Canelones,Canelones,2020,M,15-64,87854
+departamento,Canelones,Canelones,2020,M,5-14,18129
+departamento,Canelones,Canelones,2020,M,65+,25101
+departamento,Canelones,Canelones,2021,F,0-4,8368
+departamento,Canelones,Canelones,2021,F,15-64,87864
+departamento,Canelones,Canelones,2021,F,5-14,18131
+departamento,Canelones,Canelones,2021,F,65+,25104
+departamento,Canelones,Canelones,2021,M,0-4,8368
+departamento,Canelones,Canelones,2021,M,15-64,87864
+departamento,Canelones,Canelones,2021,M,5-14,18131
+departamento,Canelones,Canelones,2021,M,65+,25104
+departamento,Canelones,Canelones,2022,F,0-4,8610
+departamento,Canelones,Canelones,2022,F,15-64,90403
+departamento,Canelones,Canelones,2022,F,5-14,18655
+departamento,Canelones,Canelones,2022,F,65+,25829
+departamento,Canelones,Canelones,2022,M,0-4,8610
+departamento,Canelones,Canelones,2022,M,15-64,90403
+departamento,Canelones,Canelones,2022,M,5-14,18655
+departamento,Canelones,Canelones,2022,M,65+,25829
+departamento,Canelones,Canelones,2023,F,0-4,8573
+departamento,Canelones,Canelones,2023,F,15-64,90012
+departamento,Canelones,Canelones,2023,F,5-14,18574
+departamento,Canelones,Canelones,2023,F,65+,25718
+departamento,Canelones,Canelones,2023,M,0-4,8573
+departamento,Canelones,Canelones,2023,M,15-64,90012
+departamento,Canelones,Canelones,2023,M,5-14,18574
+departamento,Canelones,Canelones,2023,M,65+,25718
+departamento,Canelones,Canelones,2024,F,0-4,8713
+departamento,Canelones,Canelones,2024,F,15-64,91483
+departamento,Canelones,Canelones,2024,F,5-14,18877
+departamento,Canelones,Canelones,2024,F,65+,26138
+departamento,Canelones,Canelones,2024,M,0-4,8713
+departamento,Canelones,Canelones,2024,M,15-64,91483
+departamento,Canelones,Canelones,2024,M,5-14,18877
+departamento,Canelones,Canelones,2024,M,65+,26138
+departamento,Cerro Largo,Cerro Largo,2015,F,0-4,758
+departamento,Cerro Largo,Cerro Largo,2015,F,15-64,7960
+departamento,Cerro Largo,Cerro Largo,2015,F,5-14,1643
+departamento,Cerro Largo,Cerro Largo,2015,F,65+,2274
+departamento,Cerro Largo,Cerro Largo,2015,M,0-4,758
+departamento,Cerro Largo,Cerro Largo,2015,M,15-64,7960
+departamento,Cerro Largo,Cerro Largo,2015,M,5-14,1643
+departamento,Cerro Largo,Cerro Largo,2015,M,65+,2274
+departamento,Cerro Largo,Cerro Largo,2016,F,0-4,769
+departamento,Cerro Largo,Cerro Largo,2016,F,15-64,8074
+departamento,Cerro Largo,Cerro Largo,2016,F,5-14,1666
+departamento,Cerro Largo,Cerro Largo,2016,F,65+,2307
+departamento,Cerro Largo,Cerro Largo,2016,M,0-4,769
+departamento,Cerro Largo,Cerro Largo,2016,M,15-64,8074
+departamento,Cerro Largo,Cerro Largo,2016,M,5-14,1666
+departamento,Cerro Largo,Cerro Largo,2016,M,65+,2307
+departamento,Cerro Largo,Cerro Largo,2017,F,0-4,770
+departamento,Cerro Largo,Cerro Largo,2017,F,15-64,8081
+departamento,Cerro Largo,Cerro Largo,2017,F,5-14,1668
+departamento,Cerro Largo,Cerro Largo,2017,F,65+,2309
+departamento,Cerro Largo,Cerro Largo,2017,M,0-4,770
+departamento,Cerro Largo,Cerro Largo,2017,M,15-64,8081
+departamento,Cerro Largo,Cerro Largo,2017,M,5-14,1668
+departamento,Cerro Largo,Cerro Largo,2017,M,65+,2309
+departamento,Cerro Largo,Cerro Largo,2018,F,0-4,777
+departamento,Cerro Largo,Cerro Largo,2018,F,15-64,8160
+departamento,Cerro Largo,Cerro Largo,2018,F,5-14,1684
+departamento,Cerro Largo,Cerro Largo,2018,F,65+,2332
+departamento,Cerro Largo,Cerro Largo,2018,M,0-4,777
+departamento,Cerro Largo,Cerro Largo,2018,M,15-64,8160
+departamento,Cerro Largo,Cerro Largo,2018,M,5-14,1684
+departamento,Cerro Largo,Cerro Largo,2018,M,65+,2332
+departamento,Cerro Largo,Cerro Largo,2019,F,0-4,796
+departamento,Cerro Largo,Cerro Largo,2019,F,15-64,8359
+departamento,Cerro Largo,Cerro Largo,2019,F,5-14,1725
+departamento,Cerro Largo,Cerro Largo,2019,F,65+,2388
+departamento,Cerro Largo,Cerro Largo,2019,M,0-4,796
+departamento,Cerro Largo,Cerro Largo,2019,M,15-64,8359
+departamento,Cerro Largo,Cerro Largo,2019,M,5-14,1725
+departamento,Cerro Largo,Cerro Largo,2019,M,65+,2388
+departamento,Cerro Largo,Cerro Largo,2020,F,0-4,796
+departamento,Cerro Largo,Cerro Largo,2020,F,15-64,8361
+departamento,Cerro Largo,Cerro Largo,2020,F,5-14,1725
+departamento,Cerro Largo,Cerro Largo,2020,F,65+,2389
+departamento,Cerro Largo,Cerro Largo,2020,M,0-4,796
+departamento,Cerro Largo,Cerro Largo,2020,M,15-64,8361
+departamento,Cerro Largo,Cerro Largo,2020,M,5-14,1725
+departamento,Cerro Largo,Cerro Largo,2020,M,65+,2389
+departamento,Cerro Largo,Cerro Largo,2021,F,0-4,803
+departamento,Cerro Largo,Cerro Largo,2021,F,15-64,8434
+departamento,Cerro Largo,Cerro Largo,2021,F,5-14,1740
+departamento,Cerro Largo,Cerro Largo,2021,F,65+,2410
+departamento,Cerro Largo,Cerro Largo,2021,M,0-4,803
+departamento,Cerro Largo,Cerro Largo,2021,M,15-64,8434
+departamento,Cerro Largo,Cerro Largo,2021,M,5-14,1740
+departamento,Cerro Largo,Cerro Largo,2021,M,65+,2410
+departamento,Cerro Largo,Cerro Largo,2022,F,0-4,813
+departamento,Cerro Largo,Cerro Largo,2022,F,15-64,8541
+departamento,Cerro Largo,Cerro Largo,2022,F,5-14,1762
+departamento,Cerro Largo,Cerro Largo,2022,F,65+,2440
+departamento,Cerro Largo,Cerro Largo,2022,M,0-4,813
+departamento,Cerro Largo,Cerro Largo,2022,M,15-64,8541
+departamento,Cerro Largo,Cerro Largo,2022,M,5-14,1762
+departamento,Cerro Largo,Cerro Largo,2022,M,65+,2440
+departamento,Cerro Largo,Cerro Largo,2023,F,0-4,830
+departamento,Cerro Largo,Cerro Largo,2023,F,15-64,8711
+departamento,Cerro Largo,Cerro Largo,2023,F,5-14,1798
+departamento,Cerro Largo,Cerro Largo,2023,F,65+,2489
+departamento,Cerro Largo,Cerro Largo,2023,M,0-4,830
+departamento,Cerro Largo,Cerro Largo,2023,M,15-64,8711
+departamento,Cerro Largo,Cerro Largo,2023,M,5-14,1798
+departamento,Cerro Largo,Cerro Largo,2023,M,65+,2489
+departamento,Cerro Largo,Cerro Largo,2024,F,0-4,835
+departamento,Cerro Largo,Cerro Largo,2024,F,15-64,8768
+departamento,Cerro Largo,Cerro Largo,2024,F,5-14,1809
+departamento,Cerro Largo,Cerro Largo,2024,F,65+,2505
+departamento,Cerro Largo,Cerro Largo,2024,M,0-4,835
+departamento,Cerro Largo,Cerro Largo,2024,M,15-64,8768
+departamento,Cerro Largo,Cerro Largo,2024,M,5-14,1809
+departamento,Cerro Largo,Cerro Largo,2024,M,65+,2505
+departamento,Colonia,Colonia,2015,F,0-4,1164
+departamento,Colonia,Colonia,2015,F,15-64,12222
+departamento,Colonia,Colonia,2015,F,5-14,2522
+departamento,Colonia,Colonia,2015,F,65+,3492
+departamento,Colonia,Colonia,2015,M,0-4,1164
+departamento,Colonia,Colonia,2015,M,15-64,12222
+departamento,Colonia,Colonia,2015,M,5-14,2522
+departamento,Colonia,Colonia,2015,M,65+,3492
+departamento,Colonia,Colonia,2016,F,0-4,1189
+departamento,Colonia,Colonia,2016,F,15-64,12481
+departamento,Colonia,Colonia,2016,F,5-14,2575
+departamento,Colonia,Colonia,2016,F,65+,3566
+departamento,Colonia,Colonia,2016,M,0-4,1189
+departamento,Colonia,Colonia,2016,M,15-64,12481
+departamento,Colonia,Colonia,2016,M,5-14,2575
+departamento,Colonia,Colonia,2016,M,65+,3566
+departamento,Colonia,Colonia,2017,F,0-4,1200
+departamento,Colonia,Colonia,2017,F,15-64,12596
+departamento,Colonia,Colonia,2017,F,5-14,2599
+departamento,Colonia,Colonia,2017,F,65+,3599
+departamento,Colonia,Colonia,2017,M,0-4,1200
+departamento,Colonia,Colonia,2017,M,15-64,12596
+departamento,Colonia,Colonia,2017,M,5-14,2599
+departamento,Colonia,Colonia,2017,M,65+,3599
+departamento,Colonia,Colonia,2018,F,0-4,1198
+departamento,Colonia,Colonia,2018,F,15-64,12579
+departamento,Colonia,Colonia,2018,F,5-14,2596
+departamento,Colonia,Colonia,2018,F,65+,3594
+departamento,Colonia,Colonia,2018,M,0-4,1198
+departamento,Colonia,Colonia,2018,M,15-64,12579
+departamento,Colonia,Colonia,2018,M,5-14,2596
+departamento,Colonia,Colonia,2018,M,65+,3594
+departamento,Colonia,Colonia,2019,F,0-4,1214
+departamento,Colonia,Colonia,2019,F,15-64,12748
+departamento,Colonia,Colonia,2019,F,5-14,2630
+departamento,Colonia,Colonia,2019,F,65+,3642
+departamento,Colonia,Colonia,2019,M,0-4,1214
+departamento,Colonia,Colonia,2019,M,15-64,12748
+departamento,Colonia,Colonia,2019,M,5-14,2630
+departamento,Colonia,Colonia,2019,M,65+,3642
+departamento,Colonia,Colonia,2020,F,0-4,1224
+departamento,Colonia,Colonia,2020,F,15-64,12856
+departamento,Colonia,Colonia,2020,F,5-14,2653
+departamento,Colonia,Colonia,2020,F,65+,3673
+departamento,Colonia,Colonia,2020,M,0-4,1224
+departamento,Colonia,Colonia,2020,M,15-64,12856
+departamento,Colonia,Colonia,2020,M,5-14,2653
+departamento,Colonia,Colonia,2020,M,65+,3673
+departamento,Colonia,Colonia,2021,F,0-4,1245
+departamento,Colonia,Colonia,2021,F,15-64,13070
+departamento,Colonia,Colonia,2021,F,5-14,2697
+departamento,Colonia,Colonia,2021,F,65+,3734
+departamento,Colonia,Colonia,2021,M,0-4,1245
+departamento,Colonia,Colonia,2021,M,15-64,13070
+departamento,Colonia,Colonia,2021,M,5-14,2697
+departamento,Colonia,Colonia,2021,M,65+,3734
+departamento,Colonia,Colonia,2022,F,0-4,1248
+departamento,Colonia,Colonia,2022,F,15-64,13109
+departamento,Colonia,Colonia,2022,F,5-14,2705
+departamento,Colonia,Colonia,2022,F,65+,3745
+departamento,Colonia,Colonia,2022,M,0-4,1248
+departamento,Colonia,Colonia,2022,M,15-64,13109
+departamento,Colonia,Colonia,2022,M,5-14,2705
+departamento,Colonia,Colonia,2022,M,65+,3745
+departamento,Colonia,Colonia,2023,F,0-4,1261
+departamento,Colonia,Colonia,2023,F,15-64,13240
+departamento,Colonia,Colonia,2023,F,5-14,2732
+departamento,Colonia,Colonia,2023,F,65+,3783
+departamento,Colonia,Colonia,2023,M,0-4,1261
+departamento,Colonia,Colonia,2023,M,15-64,13240
+departamento,Colonia,Colonia,2023,M,5-14,2732
+departamento,Colonia,Colonia,2023,M,65+,3783
+departamento,Colonia,Colonia,2024,F,0-4,1276
+departamento,Colonia,Colonia,2024,F,15-64,13402
+departamento,Colonia,Colonia,2024,F,5-14,2765
+departamento,Colonia,Colonia,2024,F,65+,3829
+departamento,Colonia,Colonia,2024,M,0-4,1276
+departamento,Colonia,Colonia,2024,M,15-64,13402
+departamento,Colonia,Colonia,2024,M,5-14,2765
+departamento,Colonia,Colonia,2024,M,65+,3829
+departamento,Durazno,Durazno,2015,F,0-4,633
+departamento,Durazno,Durazno,2015,F,15-64,6648
+departamento,Durazno,Durazno,2015,F,5-14,1372
+departamento,Durazno,Durazno,2015,F,65+,1900
+departamento,Durazno,Durazno,2015,M,0-4,633
+departamento,Durazno,Durazno,2015,M,15-64,6648
+departamento,Durazno,Durazno,2015,M,5-14,1372
+departamento,Durazno,Durazno,2015,M,65+,1900
+departamento,Durazno,Durazno,2016,F,0-4,640
+departamento,Durazno,Durazno,2016,F,15-64,6722
+departamento,Durazno,Durazno,2016,F,5-14,1387
+departamento,Durazno,Durazno,2016,F,65+,1921
+departamento,Durazno,Durazno,2016,M,0-4,640
+departamento,Durazno,Durazno,2016,M,15-64,6722
+departamento,Durazno,Durazno,2016,M,5-14,1387
+departamento,Durazno,Durazno,2016,M,65+,1921
+departamento,Durazno,Durazno,2017,F,0-4,643
+departamento,Durazno,Durazno,2017,F,15-64,6749
+departamento,Durazno,Durazno,2017,F,5-14,1393
+departamento,Durazno,Durazno,2017,F,65+,1928
+departamento,Durazno,Durazno,2017,M,0-4,643
+departamento,Durazno,Durazno,2017,M,15-64,6749
+departamento,Durazno,Durazno,2017,M,5-14,1393
+departamento,Durazno,Durazno,2017,M,65+,1928
+departamento,Durazno,Durazno,2018,F,0-4,644
+departamento,Durazno,Durazno,2018,F,15-64,6767
+departamento,Durazno,Durazno,2018,F,5-14,1396
+departamento,Durazno,Durazno,2018,F,65+,1933
+departamento,Durazno,Durazno,2018,M,0-4,644
+departamento,Durazno,Durazno,2018,M,15-64,6767
+departamento,Durazno,Durazno,2018,M,5-14,1396
+departamento,Durazno,Durazno,2018,M,65+,1933
+departamento,Durazno,Durazno,2019,F,0-4,650
+departamento,Durazno,Durazno,2019,F,15-64,6824
+departamento,Durazno,Durazno,2019,F,5-14,1408
+departamento,Durazno,Durazno,2019,F,65+,1950
+departamento,Durazno,Durazno,2019,M,0-4,650
+departamento,Durazno,Durazno,2019,M,15-64,6824
+departamento,Durazno,Durazno,2019,M,5-14,1408
+departamento,Durazno,Durazno,2019,M,65+,1950
+departamento,Durazno,Durazno,2020,F,0-4,662
+departamento,Durazno,Durazno,2020,F,15-64,6955
+departamento,Durazno,Durazno,2020,F,5-14,1435
+departamento,Durazno,Durazno,2020,F,65+,1987
+departamento,Durazno,Durazno,2020,M,0-4,662
+departamento,Durazno,Durazno,2020,M,15-64,6955
+departamento,Durazno,Durazno,2020,M,5-14,1435
+departamento,Durazno,Durazno,2020,M,65+,1987
+departamento,Durazno,Durazno,2021,F,0-4,667
+departamento,Durazno,Durazno,2021,F,15-64,7001
+departamento,Durazno,Durazno,2021,F,5-14,1445
+departamento,Durazno,Durazno,2021,F,65+,2000
+departamento,Durazno,Durazno,2021,M,0-4,667
+departamento,Durazno,Durazno,2021,M,15-64,7001
+departamento,Durazno,Durazno,2021,M,5-14,1445
+departamento,Durazno,Durazno,2021,M,65+,2000
+departamento,Durazno,Durazno,2022,F,0-4,672
+departamento,Durazno,Durazno,2022,F,15-64,7058
+departamento,Durazno,Durazno,2022,F,5-14,1456
+departamento,Durazno,Durazno,2022,F,65+,2016
+departamento,Durazno,Durazno,2022,M,0-4,672
+departamento,Durazno,Durazno,2022,M,15-64,7058
+departamento,Durazno,Durazno,2022,M,5-14,1456
+departamento,Durazno,Durazno,2022,M,65+,2016
+departamento,Durazno,Durazno,2023,F,0-4,676
+departamento,Durazno,Durazno,2023,F,15-64,7100
+departamento,Durazno,Durazno,2023,F,5-14,1465
+departamento,Durazno,Durazno,2023,F,65+,2029
+departamento,Durazno,Durazno,2023,M,0-4,676
+departamento,Durazno,Durazno,2023,M,15-64,7100
+departamento,Durazno,Durazno,2023,M,5-14,1465
+departamento,Durazno,Durazno,2023,M,65+,2029
+departamento,Durazno,Durazno,2024,F,0-4,684
+departamento,Durazno,Durazno,2024,F,15-64,7178
+departamento,Durazno,Durazno,2024,F,5-14,1481
+departamento,Durazno,Durazno,2024,F,65+,2051
+departamento,Durazno,Durazno,2024,M,0-4,684
+departamento,Durazno,Durazno,2024,M,15-64,7178
+departamento,Durazno,Durazno,2024,M,5-14,1481
+departamento,Durazno,Durazno,2024,M,65+,2051
+departamento,Flores,Flores,2015,F,0-4,241
+departamento,Flores,Flores,2015,F,15-64,2529
+departamento,Flores,Flores,2015,F,5-14,522
+departamento,Flores,Flores,2015,F,65+,723
+departamento,Flores,Flores,2015,M,0-4,241
+departamento,Flores,Flores,2015,M,15-64,2529
+departamento,Flores,Flores,2015,M,5-14,522
+departamento,Flores,Flores,2015,M,65+,723
+departamento,Flores,Flores,2016,F,0-4,244
+departamento,Flores,Flores,2016,F,15-64,2564
+departamento,Flores,Flores,2016,F,5-14,529
+departamento,Flores,Flores,2016,F,65+,733
+departamento,Flores,Flores,2016,M,0-4,244
+departamento,Flores,Flores,2016,M,15-64,2564
+departamento,Flores,Flores,2016,M,5-14,529
+departamento,Flores,Flores,2016,M,65+,733
+departamento,Flores,Flores,2017,F,0-4,247
+departamento,Flores,Flores,2017,F,15-64,2590
+departamento,Flores,Flores,2017,F,5-14,534
+departamento,Flores,Flores,2017,F,65+,740
+departamento,Flores,Flores,2017,M,0-4,247
+departamento,Flores,Flores,2017,M,15-64,2590
+departamento,Flores,Flores,2017,M,5-14,534
+departamento,Flores,Flores,2017,M,65+,740
+departamento,Flores,Flores,2018,F,0-4,248
+departamento,Flores,Flores,2018,F,15-64,2607
+departamento,Flores,Flores,2018,F,5-14,538
+departamento,Flores,Flores,2018,F,65+,745
+departamento,Flores,Flores,2018,M,0-4,248
+departamento,Flores,Flores,2018,M,15-64,2607
+departamento,Flores,Flores,2018,M,5-14,538
+departamento,Flores,Flores,2018,M,65+,745
+departamento,Flores,Flores,2019,F,0-4,249
+departamento,Flores,Flores,2019,F,15-64,2617
+departamento,Flores,Flores,2019,F,5-14,540
+departamento,Flores,Flores,2019,F,65+,748
+departamento,Flores,Flores,2019,M,0-4,249
+departamento,Flores,Flores,2019,M,15-64,2617
+departamento,Flores,Flores,2019,M,5-14,540
+departamento,Flores,Flores,2019,M,65+,748
+departamento,Flores,Flores,2020,F,0-4,252
+departamento,Flores,Flores,2020,F,15-64,2644
+departamento,Flores,Flores,2020,F,5-14,545
+departamento,Flores,Flores,2020,F,65+,755
+departamento,Flores,Flores,2020,M,0-4,252
+departamento,Flores,Flores,2020,M,15-64,2644
+departamento,Flores,Flores,2020,M,5-14,545
+departamento,Flores,Flores,2020,M,65+,755
+departamento,Flores,Flores,2021,F,0-4,255
+departamento,Flores,Flores,2021,F,15-64,2677
+departamento,Flores,Flores,2021,F,5-14,552
+departamento,Flores,Flores,2021,F,65+,765
+departamento,Flores,Flores,2021,M,0-4,255
+departamento,Flores,Flores,2021,M,15-64,2677
+departamento,Flores,Flores,2021,M,5-14,552
+departamento,Flores,Flores,2021,M,65+,765
+departamento,Flores,Flores,2022,F,0-4,258
+departamento,Flores,Flores,2022,F,15-64,2713
+departamento,Flores,Flores,2022,F,5-14,560
+departamento,Flores,Flores,2022,F,65+,775
+departamento,Flores,Flores,2022,M,0-4,258
+departamento,Flores,Flores,2022,M,15-64,2713
+departamento,Flores,Flores,2022,M,5-14,560
+departamento,Flores,Flores,2022,M,65+,775
+departamento,Flores,Flores,2023,F,0-4,260
+departamento,Flores,Flores,2023,F,15-64,2725
+departamento,Flores,Flores,2023,F,5-14,562
+departamento,Flores,Flores,2023,F,65+,779
+departamento,Flores,Flores,2023,M,0-4,260
+departamento,Flores,Flores,2023,M,15-64,2725
+departamento,Flores,Flores,2023,M,5-14,562
+departamento,Flores,Flores,2023,M,65+,779
+departamento,Flores,Flores,2024,F,0-4,261
+departamento,Flores,Flores,2024,F,15-64,2739
+departamento,Flores,Flores,2024,F,5-14,565
+departamento,Flores,Flores,2024,F,65+,782
+departamento,Flores,Flores,2024,M,0-4,261
+departamento,Flores,Flores,2024,M,15-64,2739
+departamento,Flores,Flores,2024,M,5-14,565
+departamento,Flores,Flores,2024,M,65+,782
+departamento,Florida,Florida,2015,F,0-4,918
+departamento,Florida,Florida,2015,F,15-64,9641
+departamento,Florida,Florida,2015,F,5-14,1989
+departamento,Florida,Florida,2015,F,65+,2755
+departamento,Florida,Florida,2015,M,0-4,918
+departamento,Florida,Florida,2015,M,15-64,9641
+departamento,Florida,Florida,2015,M,5-14,1989
+departamento,Florida,Florida,2015,M,65+,2755
+departamento,Florida,Florida,2016,F,0-4,938
+departamento,Florida,Florida,2016,F,15-64,9850
+departamento,Florida,Florida,2016,F,5-14,2032
+departamento,Florida,Florida,2016,F,65+,2814
+departamento,Florida,Florida,2016,M,0-4,938
+departamento,Florida,Florida,2016,M,15-64,9850
+departamento,Florida,Florida,2016,M,5-14,2032
+departamento,Florida,Florida,2016,M,65+,2814
+departamento,Florida,Florida,2017,F,0-4,934
+departamento,Florida,Florida,2017,F,15-64,9806
+departamento,Florida,Florida,2017,F,5-14,2023
+departamento,Florida,Florida,2017,F,65+,2802
+departamento,Florida,Florida,2017,M,0-4,934
+departamento,Florida,Florida,2017,M,15-64,9806
+departamento,Florida,Florida,2017,M,5-14,2023
+departamento,Florida,Florida,2017,M,65+,2802
+departamento,Florida,Florida,2018,F,0-4,957
+departamento,Florida,Florida,2018,F,15-64,10051
+departamento,Florida,Florida,2018,F,5-14,2074
+departamento,Florida,Florida,2018,F,65+,2872
+departamento,Florida,Florida,2018,M,0-4,957
+departamento,Florida,Florida,2018,M,15-64,10051
+departamento,Florida,Florida,2018,M,5-14,2074
+departamento,Florida,Florida,2018,M,65+,2872
+departamento,Florida,Florida,2019,F,0-4,956
+departamento,Florida,Florida,2019,F,15-64,10042
+departamento,Florida,Florida,2019,F,5-14,2072
+departamento,Florida,Florida,2019,F,65+,2869
+departamento,Florida,Florida,2019,M,0-4,956
+departamento,Florida,Florida,2019,M,15-64,10042
+departamento,Florida,Florida,2019,M,5-14,2072
+departamento,Florida,Florida,2019,M,65+,2869
+departamento,Florida,Florida,2020,F,0-4,975
+departamento,Florida,Florida,2020,F,15-64,10237
+departamento,Florida,Florida,2020,F,5-14,2112
+departamento,Florida,Florida,2020,F,65+,2925
+departamento,Florida,Florida,2020,M,0-4,975
+departamento,Florida,Florida,2020,M,15-64,10237
+departamento,Florida,Florida,2020,M,5-14,2112
+departamento,Florida,Florida,2020,M,65+,2925
+departamento,Florida,Florida,2021,F,0-4,987
+departamento,Florida,Florida,2021,F,15-64,10361
+departamento,Florida,Florida,2021,F,5-14,2138
+departamento,Florida,Florida,2021,F,65+,2960
+departamento,Florida,Florida,2021,M,0-4,987
+departamento,Florida,Florida,2021,M,15-64,10361
+departamento,Florida,Florida,2021,M,5-14,2138
+departamento,Florida,Florida,2021,M,65+,2960
+departamento,Florida,Florida,2022,F,0-4,982
+departamento,Florida,Florida,2022,F,15-64,10316
+departamento,Florida,Florida,2022,F,5-14,2129
+departamento,Florida,Florida,2022,F,65+,2947
+departamento,Florida,Florida,2022,M,0-4,982
+departamento,Florida,Florida,2022,M,15-64,10316
+departamento,Florida,Florida,2022,M,5-14,2129
+departamento,Florida,Florida,2022,M,65+,2947
+departamento,Florida,Florida,2023,F,0-4,993
+departamento,Florida,Florida,2023,F,15-64,10425
+departamento,Florida,Florida,2023,F,5-14,2151
+departamento,Florida,Florida,2023,F,65+,2979
+departamento,Florida,Florida,2023,M,0-4,993
+departamento,Florida,Florida,2023,M,15-64,10425
+departamento,Florida,Florida,2023,M,5-14,2151
+departamento,Florida,Florida,2023,M,65+,2979
+departamento,Florida,Florida,2024,F,0-4,1012
+departamento,Florida,Florida,2024,F,15-64,10630
+departamento,Florida,Florida,2024,F,5-14,2193
+departamento,Florida,Florida,2024,F,65+,3037
+departamento,Florida,Florida,2024,M,0-4,1012
+departamento,Florida,Florida,2024,M,15-64,10630
+departamento,Florida,Florida,2024,M,5-14,2193
+departamento,Florida,Florida,2024,M,65+,3037
+departamento,Lavalleja,Lavalleja,2015,F,0-4,814
+departamento,Lavalleja,Lavalleja,2015,F,15-64,8548
+departamento,Lavalleja,Lavalleja,2015,F,5-14,1764
+departamento,Lavalleja,Lavalleja,2015,F,65+,2442
+departamento,Lavalleja,Lavalleja,2015,M,0-4,814
+departamento,Lavalleja,Lavalleja,2015,M,15-64,8548
+departamento,Lavalleja,Lavalleja,2015,M,5-14,1764
+departamento,Lavalleja,Lavalleja,2015,M,65+,2442
+departamento,Lavalleja,Lavalleja,2016,F,0-4,820
+departamento,Lavalleja,Lavalleja,2016,F,15-64,8605
+departamento,Lavalleja,Lavalleja,2016,F,5-14,1776
+departamento,Lavalleja,Lavalleja,2016,F,65+,2459
+departamento,Lavalleja,Lavalleja,2016,M,0-4,820
+departamento,Lavalleja,Lavalleja,2016,M,15-64,8605
+departamento,Lavalleja,Lavalleja,2016,M,5-14,1776
+departamento,Lavalleja,Lavalleja,2016,M,65+,2459
+departamento,Lavalleja,Lavalleja,2017,F,0-4,826
+departamento,Lavalleja,Lavalleja,2017,F,15-64,8669
+departamento,Lavalleja,Lavalleja,2017,F,5-14,1789
+departamento,Lavalleja,Lavalleja,2017,F,65+,2477
+departamento,Lavalleja,Lavalleja,2017,M,0-4,826
+departamento,Lavalleja,Lavalleja,2017,M,15-64,8669
+departamento,Lavalleja,Lavalleja,2017,M,5-14,1789
+departamento,Lavalleja,Lavalleja,2017,M,65+,2477
+departamento,Lavalleja,Lavalleja,2018,F,0-4,836
+departamento,Lavalleja,Lavalleja,2018,F,15-64,8779
+departamento,Lavalleja,Lavalleja,2018,F,5-14,1812
+departamento,Lavalleja,Lavalleja,2018,F,65+,2508
+departamento,Lavalleja,Lavalleja,2018,M,0-4,836
+departamento,Lavalleja,Lavalleja,2018,M,15-64,8779
+departamento,Lavalleja,Lavalleja,2018,M,5-14,1812
+departamento,Lavalleja,Lavalleja,2018,M,65+,2508
+departamento,Lavalleja,Lavalleja,2019,F,0-4,846
+departamento,Lavalleja,Lavalleja,2019,F,15-64,8885
+departamento,Lavalleja,Lavalleja,2019,F,5-14,1833
+departamento,Lavalleja,Lavalleja,2019,F,65+,2538
+departamento,Lavalleja,Lavalleja,2019,M,0-4,846
+departamento,Lavalleja,Lavalleja,2019,M,15-64,8885
+departamento,Lavalleja,Lavalleja,2019,M,5-14,1833
+departamento,Lavalleja,Lavalleja,2019,M,65+,2538
+departamento,Lavalleja,Lavalleja,2020,F,0-4,856
+departamento,Lavalleja,Lavalleja,2020,F,15-64,8988
+departamento,Lavalleja,Lavalleja,2020,F,5-14,1855
+departamento,Lavalleja,Lavalleja,2020,F,65+,2568
+departamento,Lavalleja,Lavalleja,2020,M,0-4,856
+departamento,Lavalleja,Lavalleja,2020,M,15-64,8988
+departamento,Lavalleja,Lavalleja,2020,M,5-14,1855
+departamento,Lavalleja,Lavalleja,2020,M,65+,2568
+departamento,Lavalleja,Lavalleja,2021,F,0-4,857
+departamento,Lavalleja,Lavalleja,2021,F,15-64,8999
+departamento,Lavalleja,Lavalleja,2021,F,5-14,1857
+departamento,Lavalleja,Lavalleja,2021,F,65+,2571
+departamento,Lavalleja,Lavalleja,2021,M,0-4,857
+departamento,Lavalleja,Lavalleja,2021,M,15-64,8999
+departamento,Lavalleja,Lavalleja,2021,M,5-14,1857
+departamento,Lavalleja,Lavalleja,2021,M,65+,2571
+departamento,Lavalleja,Lavalleja,2022,F,0-4,869
+departamento,Lavalleja,Lavalleja,2022,F,15-64,9127
+departamento,Lavalleja,Lavalleja,2022,F,5-14,1883
+departamento,Lavalleja,Lavalleja,2022,F,65+,2608
+departamento,Lavalleja,Lavalleja,2022,M,0-4,869
+departamento,Lavalleja,Lavalleja,2022,M,15-64,9127
+departamento,Lavalleja,Lavalleja,2022,M,5-14,1883
+departamento,Lavalleja,Lavalleja,2022,M,65+,2608
+departamento,Lavalleja,Lavalleja,2023,F,0-4,871
+departamento,Lavalleja,Lavalleja,2023,F,15-64,9147
+departamento,Lavalleja,Lavalleja,2023,F,5-14,1887
+departamento,Lavalleja,Lavalleja,2023,F,65+,2613
+departamento,Lavalleja,Lavalleja,2023,M,0-4,871
+departamento,Lavalleja,Lavalleja,2023,M,15-64,9147
+departamento,Lavalleja,Lavalleja,2023,M,5-14,1887
+departamento,Lavalleja,Lavalleja,2023,M,65+,2613
+departamento,Lavalleja,Lavalleja,2024,F,0-4,888
+departamento,Lavalleja,Lavalleja,2024,F,15-64,9319
+departamento,Lavalleja,Lavalleja,2024,F,5-14,1923
+departamento,Lavalleja,Lavalleja,2024,F,65+,2663
+departamento,Lavalleja,Lavalleja,2024,M,0-4,888
+departamento,Lavalleja,Lavalleja,2024,M,15-64,9319
+departamento,Lavalleja,Lavalleja,2024,M,5-14,1923
+departamento,Lavalleja,Lavalleja,2024,M,65+,2663
+departamento,Maldonado,Maldonado,2015,F,0-4,2729
+departamento,Maldonado,Maldonado,2015,F,15-64,28653
+departamento,Maldonado,Maldonado,2015,F,5-14,5912
+departamento,Maldonado,Maldonado,2015,F,65+,8187
+departamento,Maldonado,Maldonado,2015,M,0-4,2729
+departamento,Maldonado,Maldonado,2015,M,15-64,28653
+departamento,Maldonado,Maldonado,2015,M,5-14,5912
+departamento,Maldonado,Maldonado,2015,M,65+,8187
+departamento,Maldonado,Maldonado,2016,F,0-4,2780
+departamento,Maldonado,Maldonado,2016,F,15-64,29193
+departamento,Maldonado,Maldonado,2016,F,5-14,6024
+departamento,Maldonado,Maldonado,2016,F,65+,8341
+departamento,Maldonado,Maldonado,2016,M,0-4,2780
+departamento,Maldonado,Maldonado,2016,M,15-64,29193
+departamento,Maldonado,Maldonado,2016,M,5-14,6024
+departamento,Maldonado,Maldonado,2016,M,65+,8341
+departamento,Maldonado,Maldonado,2017,F,0-4,2774
+departamento,Maldonado,Maldonado,2017,F,15-64,29131
+departamento,Maldonado,Maldonado,2017,F,5-14,6011
+departamento,Maldonado,Maldonado,2017,F,65+,8323
+departamento,Maldonado,Maldonado,2017,M,0-4,2774
+departamento,Maldonado,Maldonado,2017,M,15-64,29131
+departamento,Maldonado,Maldonado,2017,M,5-14,6011
+departamento,Maldonado,Maldonado,2017,M,65+,8323
+departamento,Maldonado,Maldonado,2018,F,0-4,2797
+departamento,Maldonado,Maldonado,2018,F,15-64,29365
+departamento,Maldonado,Maldonado,2018,F,5-14,6059
+departamento,Maldonado,Maldonado,2018,F,65+,8390
+departamento,Maldonado,Maldonado,2018,M,0-4,2797
+departamento,Maldonado,Maldonado,2018,M,15-64,29365
+departamento,Maldonado,Maldonado,2018,M,5-14,6059
+departamento,Maldonado,Maldonado,2018,M,65+,8390
+departamento,Maldonado,Maldonado,2019,F,0-4,2855
+departamento,Maldonado,Maldonado,2019,F,15-64,29976
+departamento,Maldonado,Maldonado,2019,F,5-14,6186
+departamento,Maldonado,Maldonado,2019,F,65+,8565
+departamento,Maldonado,Maldonado,2019,M,0-4,2855
+departamento,Maldonado,Maldonado,2019,M,15-64,29976
+departamento,Maldonado,Maldonado,2019,M,5-14,6186
+departamento,Maldonado,Maldonado,2019,M,65+,8565
+departamento,Maldonado,Maldonado,2020,F,0-4,2888
+departamento,Maldonado,Maldonado,2020,F,15-64,30320
+departamento,Maldonado,Maldonado,2020,F,5-14,6256
+departamento,Maldonado,Maldonado,2020,F,65+,8663
+departamento,Maldonado,Maldonado,2020,M,0-4,2888
+departamento,Maldonado,Maldonado,2020,M,15-64,30320
+departamento,Maldonado,Maldonado,2020,M,5-14,6256
+departamento,Maldonado,Maldonado,2020,M,65+,8663
+departamento,Maldonado,Maldonado,2021,F,0-4,2884
+departamento,Maldonado,Maldonado,2021,F,15-64,30284
+departamento,Maldonado,Maldonado,2021,F,5-14,6249
+departamento,Maldonado,Maldonado,2021,F,65+,8652
+departamento,Maldonado,Maldonado,2021,M,0-4,2884
+departamento,Maldonado,Maldonado,2021,M,15-64,30284
+departamento,Maldonado,Maldonado,2021,M,5-14,6249
+departamento,Maldonado,Maldonado,2021,M,65+,8652
+departamento,Maldonado,Maldonado,2022,F,0-4,2911
+departamento,Maldonado,Maldonado,2022,F,15-64,30571
+departamento,Maldonado,Maldonado,2022,F,5-14,6308
+departamento,Maldonado,Maldonado,2022,F,65+,8734
+departamento,Maldonado,Maldonado,2022,M,0-4,2911
+departamento,Maldonado,Maldonado,2022,M,15-64,30571
+departamento,Maldonado,Maldonado,2022,M,5-14,6308
+departamento,Maldonado,Maldonado,2022,M,65+,8734
+departamento,Maldonado,Maldonado,2023,F,0-4,2952
+departamento,Maldonado,Maldonado,2023,F,15-64,30995
+departamento,Maldonado,Maldonado,2023,F,5-14,6396
+departamento,Maldonado,Maldonado,2023,F,65+,8856
+departamento,Maldonado,Maldonado,2023,M,0-4,2952
+departamento,Maldonado,Maldonado,2023,M,15-64,30995
+departamento,Maldonado,Maldonado,2023,M,5-14,6396
+departamento,Maldonado,Maldonado,2023,M,65+,8856
+departamento,Maldonado,Maldonado,2024,F,0-4,2977
+departamento,Maldonado,Maldonado,2024,F,15-64,31256
+departamento,Maldonado,Maldonado,2024,F,5-14,6450
+departamento,Maldonado,Maldonado,2024,F,65+,8930
+departamento,Maldonado,Maldonado,2024,M,0-4,2977
+departamento,Maldonado,Maldonado,2024,M,15-64,31256
+departamento,Maldonado,Maldonado,2024,M,5-14,6450
+departamento,Maldonado,Maldonado,2024,M,65+,8930
+departamento,Montevideo,Montevideo,2015,F,0-4,13654
+departamento,Montevideo,Montevideo,2015,F,15-64,143365
+departamento,Montevideo,Montevideo,2015,F,5-14,29583
+departamento,Montevideo,Montevideo,2015,F,65+,40961
+departamento,Montevideo,Montevideo,2015,M,0-4,13654
+departamento,Montevideo,Montevideo,2015,M,15-64,143365
+departamento,Montevideo,Montevideo,2015,M,5-14,29583
+departamento,Montevideo,Montevideo,2015,M,65+,40961
+departamento,Montevideo,Montevideo,2016,F,0-4,13819
+departamento,Montevideo,Montevideo,2016,F,15-64,145104
+departamento,Montevideo,Montevideo,2016,F,5-14,29942
+departamento,Montevideo,Montevideo,2016,F,65+,41458
+departamento,Montevideo,Montevideo,2016,M,0-4,13819
+departamento,Montevideo,Montevideo,2016,M,15-64,145104
+departamento,Montevideo,Montevideo,2016,M,5-14,29942
+departamento,Montevideo,Montevideo,2016,M,65+,41458
+departamento,Montevideo,Montevideo,2017,F,0-4,14001
+departamento,Montevideo,Montevideo,2017,F,15-64,147015
+departamento,Montevideo,Montevideo,2017,F,5-14,30337
+departamento,Montevideo,Montevideo,2017,F,65+,42004
+departamento,Montevideo,Montevideo,2017,M,0-4,14001
+departamento,Montevideo,Montevideo,2017,M,15-64,147015
+departamento,Montevideo,Montevideo,2017,M,5-14,30337
+departamento,Montevideo,Montevideo,2017,M,65+,42004
+departamento,Montevideo,Montevideo,2018,F,0-4,14049
+departamento,Montevideo,Montevideo,2018,F,15-64,147518
+departamento,Montevideo,Montevideo,2018,F,5-14,30440
+departamento,Montevideo,Montevideo,2018,F,65+,42148
+departamento,Montevideo,Montevideo,2018,M,0-4,14049
+departamento,Montevideo,Montevideo,2018,M,15-64,147518
+departamento,Montevideo,Montevideo,2018,M,5-14,30440
+departamento,Montevideo,Montevideo,2018,M,65+,42148
+departamento,Montevideo,Montevideo,2019,F,0-4,14091
+departamento,Montevideo,Montevideo,2019,F,15-64,147953
+departamento,Montevideo,Montevideo,2019,F,5-14,30530
+departamento,Montevideo,Montevideo,2019,F,65+,42272
+departamento,Montevideo,Montevideo,2019,M,0-4,14091
+departamento,Montevideo,Montevideo,2019,M,15-64,147953
+departamento,Montevideo,Montevideo,2019,M,5-14,30530
+departamento,Montevideo,Montevideo,2019,M,65+,42272
+departamento,Montevideo,Montevideo,2020,F,0-4,14385
+departamento,Montevideo,Montevideo,2020,F,15-64,151043
+departamento,Montevideo,Montevideo,2020,F,5-14,31168
+departamento,Montevideo,Montevideo,2020,F,65+,43155
+departamento,Montevideo,Montevideo,2020,M,0-4,14385
+departamento,Montevideo,Montevideo,2020,M,15-64,151043
+departamento,Montevideo,Montevideo,2020,M,5-14,31168
+departamento,Montevideo,Montevideo,2020,M,65+,43155
+departamento,Montevideo,Montevideo,2021,F,0-4,14545
+departamento,Montevideo,Montevideo,2021,F,15-64,152719
+departamento,Montevideo,Montevideo,2021,F,5-14,31514
+departamento,Montevideo,Montevideo,2021,F,65+,43634
+departamento,Montevideo,Montevideo,2021,M,0-4,14545
+departamento,Montevideo,Montevideo,2021,M,15-64,152719
+departamento,Montevideo,Montevideo,2021,M,5-14,31514
+departamento,Montevideo,Montevideo,2021,M,65+,43634
+departamento,Montevideo,Montevideo,2022,F,0-4,14463
+departamento,Montevideo,Montevideo,2022,F,15-64,151864
+departamento,Montevideo,Montevideo,2022,F,5-14,31337
+departamento,Montevideo,Montevideo,2022,F,65+,43390
+departamento,Montevideo,Montevideo,2022,M,0-4,14463
+departamento,Montevideo,Montevideo,2022,M,15-64,151864
+departamento,Montevideo,Montevideo,2022,M,5-14,31337
+departamento,Montevideo,Montevideo,2022,M,65+,43390
+departamento,Montevideo,Montevideo,2023,F,0-4,14881
+departamento,Montevideo,Montevideo,2023,F,15-64,156250
+departamento,Montevideo,Montevideo,2023,F,5-14,32242
+departamento,Montevideo,Montevideo,2023,F,65+,44643
+departamento,Montevideo,Montevideo,2023,M,0-4,14881
+departamento,Montevideo,Montevideo,2023,M,15-64,156250
+departamento,Montevideo,Montevideo,2023,M,5-14,32242
+departamento,Montevideo,Montevideo,2023,M,65+,44643
+departamento,Montevideo,Montevideo,2024,F,0-4,14837
+departamento,Montevideo,Montevideo,2024,F,15-64,155792
+departamento,Montevideo,Montevideo,2024,F,5-14,32148
+departamento,Montevideo,Montevideo,2024,F,65+,44512
+departamento,Montevideo,Montevideo,2024,M,0-4,14837
+departamento,Montevideo,Montevideo,2024,M,15-64,155792
+departamento,Montevideo,Montevideo,2024,M,5-14,32148
+departamento,Montevideo,Montevideo,2024,M,65+,44512
+departamento,Paysandú,Paysandú,2015,F,0-4,1277
+departamento,Paysandú,Paysandú,2015,F,15-64,13407
+departamento,Paysandú,Paysandú,2015,F,5-14,2767
+departamento,Paysandú,Paysandú,2015,F,65+,3831
+departamento,Paysandú,Paysandú,2015,M,0-4,1277
+departamento,Paysandú,Paysandú,2015,M,15-64,13407
+departamento,Paysandú,Paysandú,2015,M,5-14,2767
+departamento,Paysandú,Paysandú,2015,M,65+,3831
+departamento,Paysandú,Paysandú,2016,F,0-4,1285
+departamento,Paysandú,Paysandú,2016,F,15-64,13494
+departamento,Paysandú,Paysandú,2016,F,5-14,2785
+departamento,Paysandú,Paysandú,2016,F,65+,3855
+departamento,Paysandú,Paysandú,2016,M,0-4,1285
+departamento,Paysandú,Paysandú,2016,M,15-64,13494
+departamento,Paysandú,Paysandú,2016,M,5-14,2785
+departamento,Paysandú,Paysandú,2016,M,65+,3855
+departamento,Paysandú,Paysandú,2017,F,0-4,1304
+departamento,Paysandú,Paysandú,2017,F,15-64,13688
+departamento,Paysandú,Paysandú,2017,F,5-14,2825
+departamento,Paysandú,Paysandú,2017,F,65+,3911
+departamento,Paysandú,Paysandú,2017,M,0-4,1304
+departamento,Paysandú,Paysandú,2017,M,15-64,13688
+departamento,Paysandú,Paysandú,2017,M,5-14,2825
+departamento,Paysandú,Paysandú,2017,M,65+,3911
+departamento,Paysandú,Paysandú,2018,F,0-4,1313
+departamento,Paysandú,Paysandú,2018,F,15-64,13781
+departamento,Paysandú,Paysandú,2018,F,5-14,2844
+departamento,Paysandú,Paysandú,2018,F,65+,3938
+departamento,Paysandú,Paysandú,2018,M,0-4,1313
+departamento,Paysandú,Paysandú,2018,M,15-64,13781
+departamento,Paysandú,Paysandú,2018,M,5-14,2844
+departamento,Paysandú,Paysandú,2018,M,65+,3938
+departamento,Paysandú,Paysandú,2019,F,0-4,1329
+departamento,Paysandú,Paysandú,2019,F,15-64,13957
+departamento,Paysandú,Paysandú,2019,F,5-14,2880
+departamento,Paysandú,Paysandú,2019,F,65+,3988
+departamento,Paysandú,Paysandú,2019,M,0-4,1329
+departamento,Paysandú,Paysandú,2019,M,15-64,13957
+departamento,Paysandú,Paysandú,2019,M,5-14,2880
+departamento,Paysandú,Paysandú,2019,M,65+,3988
+departamento,Paysandú,Paysandú,2020,F,0-4,1327
+departamento,Paysandú,Paysandú,2020,F,15-64,13931
+departamento,Paysandú,Paysandú,2020,F,5-14,2875
+departamento,Paysandú,Paysandú,2020,F,65+,3980
+departamento,Paysandú,Paysandú,2020,M,0-4,1327
+departamento,Paysandú,Paysandú,2020,M,15-64,13931
+departamento,Paysandú,Paysandú,2020,M,5-14,2875
+departamento,Paysandú,Paysandú,2020,M,65+,3980
+departamento,Paysandú,Paysandú,2021,F,0-4,1352
+departamento,Paysandú,Paysandú,2021,F,15-64,14195
+departamento,Paysandú,Paysandú,2021,F,5-14,2929
+departamento,Paysandú,Paysandú,2021,F,65+,4056
+departamento,Paysandú,Paysandú,2021,M,0-4,1352
+departamento,Paysandú,Paysandú,2021,M,15-64,14195
+departamento,Paysandú,Paysandú,2021,M,5-14,2929
+departamento,Paysandú,Paysandú,2021,M,65+,4056
+departamento,Paysandú,Paysandú,2022,F,0-4,1368
+departamento,Paysandú,Paysandú,2022,F,15-64,14364
+departamento,Paysandú,Paysandú,2022,F,5-14,2964
+departamento,Paysandú,Paysandú,2022,F,65+,4104
+departamento,Paysandú,Paysandú,2022,M,0-4,1368
+departamento,Paysandú,Paysandú,2022,M,15-64,14364
+departamento,Paysandú,Paysandú,2022,M,5-14,2964
+departamento,Paysandú,Paysandú,2022,M,65+,4104
+departamento,Paysandú,Paysandú,2023,F,0-4,1381
+departamento,Paysandú,Paysandú,2023,F,15-64,14496
+departamento,Paysandú,Paysandú,2023,F,5-14,2991
+departamento,Paysandú,Paysandú,2023,F,65+,4142
+departamento,Paysandú,Paysandú,2023,M,0-4,1381
+departamento,Paysandú,Paysandú,2023,M,15-64,14496
+departamento,Paysandú,Paysandú,2023,M,5-14,2991
+departamento,Paysandú,Paysandú,2023,M,65+,4142
+departamento,Paysandú,Paysandú,2024,F,0-4,1382
+departamento,Paysandú,Paysandú,2024,F,15-64,14513
+departamento,Paysandú,Paysandú,2024,F,5-14,2995
+departamento,Paysandú,Paysandú,2024,F,65+,4146
+departamento,Paysandú,Paysandú,2024,M,0-4,1382
+departamento,Paysandú,Paysandú,2024,M,15-64,14513
+departamento,Paysandú,Paysandú,2024,M,5-14,2995
+departamento,Paysandú,Paysandú,2024,M,65+,4146
+departamento,Río Negro,Río Negro,2015,F,0-4,554
+departamento,Río Negro,Río Negro,2015,F,15-64,5819
+departamento,Río Negro,Río Negro,2015,F,5-14,1201
+departamento,Río Negro,Río Negro,2015,F,65+,1663
+departamento,Río Negro,Río Negro,2015,M,0-4,554
+departamento,Río Negro,Río Negro,2015,M,15-64,5819
+departamento,Río Negro,Río Negro,2015,M,5-14,1201
+departamento,Río Negro,Río Negro,2015,M,65+,1663
+departamento,Río Negro,Río Negro,2016,F,0-4,554
+departamento,Río Negro,Río Negro,2016,F,15-64,5817
+departamento,Río Negro,Río Negro,2016,F,5-14,1200
+departamento,Río Negro,Río Negro,2016,F,65+,1662
+departamento,Río Negro,Río Negro,2016,M,0-4,554
+departamento,Río Negro,Río Negro,2016,M,15-64,5817
+departamento,Río Negro,Río Negro,2016,M,5-14,1200
+departamento,Río Negro,Río Negro,2016,M,65+,1662
+departamento,Río Negro,Río Negro,2017,F,0-4,556
+departamento,Río Negro,Río Negro,2017,F,15-64,5841
+departamento,Río Negro,Río Negro,2017,F,5-14,1205
+departamento,Río Negro,Río Negro,2017,F,65+,1669
+departamento,Río Negro,Río Negro,2017,M,0-4,556
+departamento,Río Negro,Río Negro,2017,M,15-64,5841
+departamento,Río Negro,Río Negro,2017,M,5-14,1205
+departamento,Río Negro,Río Negro,2017,M,65+,1669
+departamento,Río Negro,Río Negro,2018,F,0-4,569
+departamento,Río Negro,Río Negro,2018,F,15-64,5971
+departamento,Río Negro,Río Negro,2018,F,5-14,1232
+departamento,Río Negro,Río Negro,2018,F,65+,1706
+departamento,Río Negro,Río Negro,2018,M,0-4,569
+departamento,Río Negro,Río Negro,2018,M,15-64,5971
+departamento,Río Negro,Río Negro,2018,M,5-14,1232
+departamento,Río Negro,Río Negro,2018,M,65+,1706
+departamento,Río Negro,Río Negro,2019,F,0-4,574
+departamento,Río Negro,Río Negro,2019,F,15-64,6029
+departamento,Río Negro,Río Negro,2019,F,5-14,1244
+departamento,Río Negro,Río Negro,2019,F,65+,1722
+departamento,Río Negro,Río Negro,2019,M,0-4,574
+departamento,Río Negro,Río Negro,2019,M,15-64,6029
+departamento,Río Negro,Río Negro,2019,M,5-14,1244
+departamento,Río Negro,Río Negro,2019,M,65+,1722
+departamento,Río Negro,Río Negro,2020,F,0-4,576
+departamento,Río Negro,Río Negro,2020,F,15-64,6044
+departamento,Río Negro,Río Negro,2020,F,5-14,1247
+departamento,Río Negro,Río Negro,2020,F,65+,1727
+departamento,Río Negro,Río Negro,2020,M,0-4,576
+departamento,Río Negro,Río Negro,2020,M,15-64,6044
+departamento,Río Negro,Río Negro,2020,M,5-14,1247
+departamento,Río Negro,Río Negro,2020,M,65+,1727
+departamento,Río Negro,Río Negro,2021,F,0-4,581
+departamento,Río Negro,Río Negro,2021,F,15-64,6102
+departamento,Río Negro,Río Negro,2021,F,5-14,1259
+departamento,Río Negro,Río Negro,2021,F,65+,1743
+departamento,Río Negro,Río Negro,2021,M,0-4,581
+departamento,Río Negro,Río Negro,2021,M,15-64,6102
+departamento,Río Negro,Río Negro,2021,M,5-14,1259
+departamento,Río Negro,Río Negro,2021,M,65+,1743
+departamento,Río Negro,Río Negro,2022,F,0-4,593
+departamento,Río Negro,Río Negro,2022,F,15-64,6228
+departamento,Río Negro,Río Negro,2022,F,5-14,1285
+departamento,Río Negro,Río Negro,2022,F,65+,1779
+departamento,Río Negro,Río Negro,2022,M,0-4,593
+departamento,Río Negro,Río Negro,2022,M,15-64,6228
+departamento,Río Negro,Río Negro,2022,M,5-14,1285
+departamento,Río Negro,Río Negro,2022,M,65+,1779
+departamento,Río Negro,Río Negro,2023,F,0-4,599
+departamento,Río Negro,Río Negro,2023,F,15-64,6293
+departamento,Río Negro,Río Negro,2023,F,5-14,1299
+departamento,Río Negro,Río Negro,2023,F,65+,1798
+departamento,Río Negro,Río Negro,2023,M,0-4,599
+departamento,Río Negro,Río Negro,2023,M,15-64,6293
+departamento,Río Negro,Río Negro,2023,M,5-14,1299
+departamento,Río Negro,Río Negro,2023,M,65+,1798
+departamento,Río Negro,Río Negro,2024,F,0-4,603
+departamento,Río Negro,Río Negro,2024,F,15-64,6334
+departamento,Río Negro,Río Negro,2024,F,5-14,1307
+departamento,Río Negro,Río Negro,2024,F,65+,1810
+departamento,Río Negro,Río Negro,2024,M,0-4,603
+departamento,Río Negro,Río Negro,2024,M,15-64,6334
+departamento,Río Negro,Río Negro,2024,M,5-14,1307
+departamento,Río Negro,Río Negro,2024,M,65+,1810
+departamento,Rivera,Rivera,2015,F,0-4,1011
+departamento,Rivera,Rivera,2015,F,15-64,10614
+departamento,Rivera,Rivera,2015,F,5-14,2190
+departamento,Rivera,Rivera,2015,F,65+,3033
+departamento,Rivera,Rivera,2015,M,0-4,1011
+departamento,Rivera,Rivera,2015,M,15-64,10614
+departamento,Rivera,Rivera,2015,M,5-14,2190
+departamento,Rivera,Rivera,2015,M,65+,3033
+departamento,Rivera,Rivera,2016,F,0-4,1024
+departamento,Rivera,Rivera,2016,F,15-64,10749
+departamento,Rivera,Rivera,2016,F,5-14,2218
+departamento,Rivera,Rivera,2016,F,65+,3071
+departamento,Rivera,Rivera,2016,M,0-4,1024
+departamento,Rivera,Rivera,2016,M,15-64,10749
+departamento,Rivera,Rivera,2016,M,5-14,2218
+departamento,Rivera,Rivera,2016,M,65+,3071
+departamento,Rivera,Rivera,2017,F,0-4,1049
+departamento,Rivera,Rivera,2017,F,15-64,11009
+departamento,Rivera,Rivera,2017,F,5-14,2272
+departamento,Rivera,Rivera,2017,F,65+,3146
+departamento,Rivera,Rivera,2017,M,0-4,1049
+departamento,Rivera,Rivera,2017,M,15-64,11009
+departamento,Rivera,Rivera,2017,M,5-14,2272
+departamento,Rivera,Rivera,2017,M,65+,3146
+departamento,Rivera,Rivera,2018,F,0-4,1060
+departamento,Rivera,Rivera,2018,F,15-64,11127
+departamento,Rivera,Rivera,2018,F,5-14,2296
+departamento,Rivera,Rivera,2018,F,65+,3179
+departamento,Rivera,Rivera,2018,M,0-4,1060
+departamento,Rivera,Rivera,2018,M,15-64,11127
+departamento,Rivera,Rivera,2018,M,5-14,2296
+departamento,Rivera,Rivera,2018,M,65+,3179
+departamento,Rivera,Rivera,2019,F,0-4,1073
+departamento,Rivera,Rivera,2019,F,15-64,11265
+departamento,Rivera,Rivera,2019,F,5-14,2325
+departamento,Rivera,Rivera,2019,F,65+,3219
+departamento,Rivera,Rivera,2019,M,0-4,1073
+departamento,Rivera,Rivera,2019,M,15-64,11265
+departamento,Rivera,Rivera,2019,M,5-14,2325
+departamento,Rivera,Rivera,2019,M,65+,3219
+departamento,Rivera,Rivera,2020,F,0-4,1064
+departamento,Rivera,Rivera,2020,F,15-64,11176
+departamento,Rivera,Rivera,2020,F,5-14,2306
+departamento,Rivera,Rivera,2020,F,65+,3193
+departamento,Rivera,Rivera,2020,M,0-4,1064
+departamento,Rivera,Rivera,2020,M,15-64,11176
+departamento,Rivera,Rivera,2020,M,5-14,2306
+departamento,Rivera,Rivera,2020,M,65+,3193
+departamento,Rivera,Rivera,2021,F,0-4,1084
+departamento,Rivera,Rivera,2021,F,15-64,11382
+departamento,Rivera,Rivera,2021,F,5-14,2349
+departamento,Rivera,Rivera,2021,F,65+,3252
+departamento,Rivera,Rivera,2021,M,0-4,1084
+departamento,Rivera,Rivera,2021,M,15-64,11382
+departamento,Rivera,Rivera,2021,M,5-14,2349
+departamento,Rivera,Rivera,2021,M,65+,3252
+departamento,Rivera,Rivera,2022,F,0-4,1091
+departamento,Rivera,Rivera,2022,F,15-64,11455
+departamento,Rivera,Rivera,2022,F,5-14,2364
+departamento,Rivera,Rivera,2022,F,65+,3273
+departamento,Rivera,Rivera,2022,M,0-4,1091
+departamento,Rivera,Rivera,2022,M,15-64,11455
+departamento,Rivera,Rivera,2022,M,5-14,2364
+departamento,Rivera,Rivera,2022,M,65+,3273
+departamento,Rivera,Rivera,2023,F,0-4,1103
+departamento,Rivera,Rivera,2023,F,15-64,11585
+departamento,Rivera,Rivera,2023,F,5-14,2390
+departamento,Rivera,Rivera,2023,F,65+,3310
+departamento,Rivera,Rivera,2023,M,0-4,1103
+departamento,Rivera,Rivera,2023,M,15-64,11585
+departamento,Rivera,Rivera,2023,M,5-14,2390
+departamento,Rivera,Rivera,2023,M,65+,3310
+departamento,Rivera,Rivera,2024,F,0-4,1124
+departamento,Rivera,Rivera,2024,F,15-64,11806
+departamento,Rivera,Rivera,2024,F,5-14,2436
+departamento,Rivera,Rivera,2024,F,65+,3373
+departamento,Rivera,Rivera,2024,M,0-4,1124
+departamento,Rivera,Rivera,2024,M,15-64,11806
+departamento,Rivera,Rivera,2024,M,5-14,2436
+departamento,Rivera,Rivera,2024,M,65+,3373
+departamento,Rocha,Rocha,2015,F,0-4,622
+departamento,Rocha,Rocha,2015,F,15-64,6529
+departamento,Rocha,Rocha,2015,F,5-14,1347
+departamento,Rocha,Rocha,2015,F,65+,1866
+departamento,Rocha,Rocha,2015,M,0-4,622
+departamento,Rocha,Rocha,2015,M,15-64,6529
+departamento,Rocha,Rocha,2015,M,5-14,1347
+departamento,Rocha,Rocha,2015,M,65+,1866
+departamento,Rocha,Rocha,2016,F,0-4,624
+departamento,Rocha,Rocha,2016,F,15-64,6552
+departamento,Rocha,Rocha,2016,F,5-14,1352
+departamento,Rocha,Rocha,2016,F,65+,1872
+departamento,Rocha,Rocha,2016,M,0-4,624
+departamento,Rocha,Rocha,2016,M,15-64,6552
+departamento,Rocha,Rocha,2016,M,5-14,1352
+departamento,Rocha,Rocha,2016,M,65+,1872
+departamento,Rocha,Rocha,2017,F,0-4,631
+departamento,Rocha,Rocha,2017,F,15-64,6621
+departamento,Rocha,Rocha,2017,F,5-14,1366
+departamento,Rocha,Rocha,2017,F,65+,1892
+departamento,Rocha,Rocha,2017,M,0-4,631
+departamento,Rocha,Rocha,2017,M,15-64,6621
+departamento,Rocha,Rocha,2017,M,5-14,1366
+departamento,Rocha,Rocha,2017,M,65+,1892
+departamento,Rocha,Rocha,2018,F,0-4,646
+departamento,Rocha,Rocha,2018,F,15-64,6788
+departamento,Rocha,Rocha,2018,F,5-14,1401
+departamento,Rocha,Rocha,2018,F,65+,1939
+departamento,Rocha,Rocha,2018,M,0-4,646
+departamento,Rocha,Rocha,2018,M,15-64,6788
+departamento,Rocha,Rocha,2018,M,5-14,1401
+departamento,Rocha,Rocha,2018,M,65+,1939
+departamento,Rocha,Rocha,2019,F,0-4,654
+departamento,Rocha,Rocha,2019,F,15-64,6871
+departamento,Rocha,Rocha,2019,F,5-14,1418
+departamento,Rocha,Rocha,2019,F,65+,1963
+departamento,Rocha,Rocha,2019,M,0-4,654
+departamento,Rocha,Rocha,2019,M,15-64,6871
+departamento,Rocha,Rocha,2019,M,5-14,1418
+departamento,Rocha,Rocha,2019,M,65+,1963
+departamento,Rocha,Rocha,2020,F,0-4,657
+departamento,Rocha,Rocha,2020,F,15-64,6895
+departamento,Rocha,Rocha,2020,F,5-14,1423
+departamento,Rocha,Rocha,2020,F,65+,1970
+departamento,Rocha,Rocha,2020,M,0-4,657
+departamento,Rocha,Rocha,2020,M,15-64,6895
+departamento,Rocha,Rocha,2020,M,5-14,1423
+departamento,Rocha,Rocha,2020,M,65+,1970
+departamento,Rocha,Rocha,2021,F,0-4,656
+departamento,Rocha,Rocha,2021,F,15-64,6891
+departamento,Rocha,Rocha,2021,F,5-14,1422
+departamento,Rocha,Rocha,2021,F,65+,1969
+departamento,Rocha,Rocha,2021,M,0-4,656
+departamento,Rocha,Rocha,2021,M,15-64,6891
+departamento,Rocha,Rocha,2021,M,5-14,1422
+departamento,Rocha,Rocha,2021,M,65+,1969
+departamento,Rocha,Rocha,2022,F,0-4,666
+departamento,Rocha,Rocha,2022,F,15-64,6996
+departamento,Rocha,Rocha,2022,F,5-14,1444
+departamento,Rocha,Rocha,2022,F,65+,1999
+departamento,Rocha,Rocha,2022,M,0-4,666
+departamento,Rocha,Rocha,2022,M,15-64,6996
+departamento,Rocha,Rocha,2022,M,5-14,1444
+departamento,Rocha,Rocha,2022,M,65+,1999
+departamento,Rocha,Rocha,2023,F,0-4,679
+departamento,Rocha,Rocha,2023,F,15-64,7127
+departamento,Rocha,Rocha,2023,F,5-14,1471
+departamento,Rocha,Rocha,2023,F,65+,2036
+departamento,Rocha,Rocha,2023,M,0-4,679
+departamento,Rocha,Rocha,2023,M,15-64,7127
+departamento,Rocha,Rocha,2023,M,5-14,1471
+departamento,Rocha,Rocha,2023,M,65+,2036
+departamento,Rocha,Rocha,2024,F,0-4,688
+departamento,Rocha,Rocha,2024,F,15-64,7219
+departamento,Rocha,Rocha,2024,F,5-14,1490
+departamento,Rocha,Rocha,2024,F,65+,2063
+departamento,Rocha,Rocha,2024,M,0-4,688
+departamento,Rocha,Rocha,2024,M,15-64,7219
+departamento,Rocha,Rocha,2024,M,5-14,1490
+departamento,Rocha,Rocha,2024,M,65+,2063
+departamento,Salto,Salto,2015,F,0-4,1292
+departamento,Salto,Salto,2015,F,15-64,13564
+departamento,Salto,Salto,2015,F,5-14,2799
+departamento,Salto,Salto,2015,F,65+,3876
+departamento,Salto,Salto,2015,M,0-4,1292
+departamento,Salto,Salto,2015,M,15-64,13564
+departamento,Salto,Salto,2015,M,5-14,2799
+departamento,Salto,Salto,2015,M,65+,3876
+departamento,Salto,Salto,2016,F,0-4,1313
+departamento,Salto,Salto,2016,F,15-64,13787
+departamento,Salto,Salto,2016,F,5-14,2845
+departamento,Salto,Salto,2016,F,65+,3939
+departamento,Salto,Salto,2016,M,0-4,1313
+departamento,Salto,Salto,2016,M,15-64,13787
+departamento,Salto,Salto,2016,M,5-14,2845
+departamento,Salto,Salto,2016,M,65+,3939
+departamento,Salto,Salto,2017,F,0-4,1326
+departamento,Salto,Salto,2017,F,15-64,13926
+departamento,Salto,Salto,2017,F,5-14,2874
+departamento,Salto,Salto,2017,F,65+,3979
+departamento,Salto,Salto,2017,M,0-4,1326
+departamento,Salto,Salto,2017,M,15-64,13926
+departamento,Salto,Salto,2017,M,5-14,2874
+departamento,Salto,Salto,2017,M,65+,3979
+departamento,Salto,Salto,2018,F,0-4,1332
+departamento,Salto,Salto,2018,F,15-64,13987
+departamento,Salto,Salto,2018,F,5-14,2886
+departamento,Salto,Salto,2018,F,65+,3996
+departamento,Salto,Salto,2018,M,0-4,1332
+departamento,Salto,Salto,2018,M,15-64,13987
+departamento,Salto,Salto,2018,M,5-14,2886
+departamento,Salto,Salto,2018,M,65+,3996
+departamento,Salto,Salto,2019,F,0-4,1339
+departamento,Salto,Salto,2019,F,15-64,14057
+departamento,Salto,Salto,2019,F,5-14,2901
+departamento,Salto,Salto,2019,F,65+,4016
+departamento,Salto,Salto,2019,M,0-4,1339
+departamento,Salto,Salto,2019,M,15-64,14057
+departamento,Salto,Salto,2019,M,5-14,2901
+departamento,Salto,Salto,2019,M,65+,4016
+departamento,Salto,Salto,2020,F,0-4,1346
+departamento,Salto,Salto,2020,F,15-64,14132
+departamento,Salto,Salto,2020,F,5-14,2916
+departamento,Salto,Salto,2020,F,65+,4038
+departamento,Salto,Salto,2020,M,0-4,1346
+departamento,Salto,Salto,2020,M,15-64,14132
+departamento,Salto,Salto,2020,M,5-14,2916
+departamento,Salto,Salto,2020,M,65+,4038
+departamento,Salto,Salto,2021,F,0-4,1375
+departamento,Salto,Salto,2021,F,15-64,14441
+departamento,Salto,Salto,2021,F,5-14,2980
+departamento,Salto,Salto,2021,F,65+,4126
+departamento,Salto,Salto,2021,M,0-4,1375
+departamento,Salto,Salto,2021,M,15-64,14441
+departamento,Salto,Salto,2021,M,5-14,2980
+departamento,Salto,Salto,2021,M,65+,4126
+departamento,Salto,Salto,2022,F,0-4,1393
+departamento,Salto,Salto,2022,F,15-64,14621
+departamento,Salto,Salto,2022,F,5-14,3017
+departamento,Salto,Salto,2022,F,65+,4178
+departamento,Salto,Salto,2022,M,0-4,1393
+departamento,Salto,Salto,2022,M,15-64,14621
+departamento,Salto,Salto,2022,M,5-14,3017
+departamento,Salto,Salto,2022,M,65+,4178
+departamento,Salto,Salto,2023,F,0-4,1399
+departamento,Salto,Salto,2023,F,15-64,14693
+departamento,Salto,Salto,2023,F,5-14,3032
+departamento,Salto,Salto,2023,F,65+,4198
+departamento,Salto,Salto,2023,M,0-4,1399
+departamento,Salto,Salto,2023,M,15-64,14693
+departamento,Salto,Salto,2023,M,5-14,3032
+departamento,Salto,Salto,2023,M,65+,4198
+departamento,Salto,Salto,2024,F,0-4,1402
+departamento,Salto,Salto,2024,F,15-64,14726
+departamento,Salto,Salto,2024,F,5-14,3039
+departamento,Salto,Salto,2024,F,65+,4207
+departamento,Salto,Salto,2024,M,0-4,1402
+departamento,Salto,Salto,2024,M,15-64,14726
+departamento,Salto,Salto,2024,M,5-14,3039
+departamento,Salto,Salto,2024,M,65+,4207
+departamento,San José,San José,2015,F,0-4,1388
+departamento,San José,San José,2015,F,15-64,14570
+departamento,San José,San José,2015,F,5-14,3006
+departamento,San José,San José,2015,F,65+,4163
+departamento,San José,San José,2015,M,0-4,1388
+departamento,San José,San José,2015,M,15-64,14570
+departamento,San José,San José,2015,M,5-14,3006
+departamento,San José,San José,2015,M,65+,4163
+departamento,San José,San José,2016,F,0-4,1412
+departamento,San José,San José,2016,F,15-64,14826
+departamento,San José,San José,2016,F,5-14,3059
+departamento,San José,San José,2016,F,65+,4236
+departamento,San José,San José,2016,M,0-4,1412
+departamento,San José,San José,2016,M,15-64,14826
+departamento,San José,San José,2016,M,5-14,3059
+departamento,San José,San José,2016,M,65+,4236
+departamento,San José,San José,2017,F,0-4,1440
+departamento,San José,San José,2017,F,15-64,15123
+departamento,San José,San José,2017,F,5-14,3121
+departamento,San José,San José,2017,F,65+,4321
+departamento,San José,San José,2017,M,0-4,1440
+departamento,San José,San José,2017,M,15-64,15123
+departamento,San José,San José,2017,M,5-14,3121
+departamento,San José,San José,2017,M,65+,4321
+departamento,San José,San José,2018,F,0-4,1441
+departamento,San José,San José,2018,F,15-64,15126
+departamento,San José,San José,2018,F,5-14,3121
+departamento,San José,San José,2018,F,65+,4322
+departamento,San José,San José,2018,M,0-4,1441
+departamento,San José,San José,2018,M,15-64,15126
+departamento,San José,San José,2018,M,5-14,3121
+departamento,San José,San José,2018,M,65+,4322
+departamento,San José,San José,2019,F,0-4,1464
+departamento,San José,San José,2019,F,15-64,15373
+departamento,San José,San José,2019,F,5-14,3172
+departamento,San José,San José,2019,F,65+,4392
+departamento,San José,San José,2019,M,0-4,1464
+departamento,San José,San José,2019,M,15-64,15373
+departamento,San José,San José,2019,M,5-14,3172
+departamento,San José,San José,2019,M,65+,4392
+departamento,San José,San José,2020,F,0-4,1482
+departamento,San José,San José,2020,F,15-64,15556
+departamento,San José,San José,2020,F,5-14,3210
+departamento,San José,San José,2020,F,65+,4445
+departamento,San José,San José,2020,M,0-4,1482
+departamento,San José,San José,2020,M,15-64,15556
+departamento,San José,San José,2020,M,5-14,3210
+departamento,San José,San José,2020,M,65+,4445
+departamento,San José,San José,2021,F,0-4,1496
+departamento,San José,San José,2021,F,15-64,15705
+departamento,San José,San José,2021,F,5-14,3241
+departamento,San José,San José,2021,F,65+,4487
+departamento,San José,San José,2021,M,0-4,1496
+departamento,San José,San José,2021,M,15-64,15705
+departamento,San José,San José,2021,M,5-14,3241
+departamento,San José,San José,2021,M,65+,4487
+departamento,San José,San José,2022,F,0-4,1492
+departamento,San José,San José,2022,F,15-64,15670
+departamento,San José,San José,2022,F,5-14,3233
+departamento,San José,San José,2022,F,65+,4477
+departamento,San José,San José,2022,M,0-4,1492
+departamento,San José,San José,2022,M,15-64,15670
+departamento,San José,San José,2022,M,5-14,3233
+departamento,San José,San José,2022,M,65+,4477
+departamento,San José,San José,2023,F,0-4,1506
+departamento,San José,San José,2023,F,15-64,15810
+departamento,San José,San José,2023,F,5-14,3262
+departamento,San José,San José,2023,F,65+,4517
+departamento,San José,San José,2023,M,0-4,1506
+departamento,San José,San José,2023,M,15-64,15810
+departamento,San José,San José,2023,M,5-14,3262
+departamento,San José,San José,2023,M,65+,4517
+departamento,San José,San José,2024,F,0-4,1528
+departamento,San José,San José,2024,F,15-64,16041
+departamento,San José,San José,2024,F,5-14,3310
+departamento,San José,San José,2024,F,65+,4583
+departamento,San José,San José,2024,M,0-4,1528
+departamento,San José,San José,2024,M,15-64,16041
+departamento,San José,San José,2024,M,5-14,3310
+departamento,San José,San José,2024,M,65+,4583
+departamento,Soriano,Soriano,2015,F,0-4,1155
+departamento,Soriano,Soriano,2015,F,15-64,12125
+departamento,Soriano,Soriano,2015,F,5-14,2502
+departamento,Soriano,Soriano,2015,F,65+,3464
+departamento,Soriano,Soriano,2015,M,0-4,1155
+departamento,Soriano,Soriano,2015,M,15-64,12125
+departamento,Soriano,Soriano,2015,M,5-14,2502
+departamento,Soriano,Soriano,2015,M,65+,3464
+departamento,Soriano,Soriano,2016,F,0-4,1162
+departamento,Soriano,Soriano,2016,F,15-64,12205
+departamento,Soriano,Soriano,2016,F,5-14,2518
+departamento,Soriano,Soriano,2016,F,65+,3487
+departamento,Soriano,Soriano,2016,M,0-4,1162
+departamento,Soriano,Soriano,2016,M,15-64,12205
+departamento,Soriano,Soriano,2016,M,5-14,2518
+departamento,Soriano,Soriano,2016,M,65+,3487
+departamento,Soriano,Soriano,2017,F,0-4,1174
+departamento,Soriano,Soriano,2017,F,15-64,12327
+departamento,Soriano,Soriano,2017,F,5-14,2544
+departamento,Soriano,Soriano,2017,F,65+,3522
+departamento,Soriano,Soriano,2017,M,0-4,1174
+departamento,Soriano,Soriano,2017,M,15-64,12327
+departamento,Soriano,Soriano,2017,M,5-14,2544
+departamento,Soriano,Soriano,2017,M,65+,3522
+departamento,Soriano,Soriano,2018,F,0-4,1184
+departamento,Soriano,Soriano,2018,F,15-64,12427
+departamento,Soriano,Soriano,2018,F,5-14,2564
+departamento,Soriano,Soriano,2018,F,65+,3551
+departamento,Soriano,Soriano,2018,M,0-4,1184
+departamento,Soriano,Soriano,2018,M,15-64,12427
+departamento,Soriano,Soriano,2018,M,5-14,2564
+departamento,Soriano,Soriano,2018,M,65+,3551
+departamento,Soriano,Soriano,2019,F,0-4,1212
+departamento,Soriano,Soriano,2019,F,15-64,12724
+departamento,Soriano,Soriano,2019,F,5-14,2626
+departamento,Soriano,Soriano,2019,F,65+,3635
+departamento,Soriano,Soriano,2019,M,0-4,1212
+departamento,Soriano,Soriano,2019,M,15-64,12724
+departamento,Soriano,Soriano,2019,M,5-14,2626
+departamento,Soriano,Soriano,2019,M,65+,3635
+departamento,Soriano,Soriano,2020,F,0-4,1216
+departamento,Soriano,Soriano,2020,F,15-64,12764
+departamento,Soriano,Soriano,2020,F,5-14,2634
+departamento,Soriano,Soriano,2020,F,65+,3647
+departamento,Soriano,Soriano,2020,M,0-4,1216
+departamento,Soriano,Soriano,2020,M,15-64,12764
+departamento,Soriano,Soriano,2020,M,5-14,2634
+departamento,Soriano,Soriano,2020,M,65+,3647
+departamento,Soriano,Soriano,2021,F,0-4,1231
+departamento,Soriano,Soriano,2021,F,15-64,12921
+departamento,Soriano,Soriano,2021,F,5-14,2666
+departamento,Soriano,Soriano,2021,F,65+,3692
+departamento,Soriano,Soriano,2021,M,0-4,1231
+departamento,Soriano,Soriano,2021,M,15-64,12921
+departamento,Soriano,Soriano,2021,M,5-14,2666
+departamento,Soriano,Soriano,2021,M,65+,3692
+departamento,Soriano,Soriano,2022,F,0-4,1244
+departamento,Soriano,Soriano,2022,F,15-64,13065
+departamento,Soriano,Soriano,2022,F,5-14,2696
+departamento,Soriano,Soriano,2022,F,65+,3733
+departamento,Soriano,Soriano,2022,M,0-4,1244
+departamento,Soriano,Soriano,2022,M,15-64,13065
+departamento,Soriano,Soriano,2022,M,5-14,2696
+departamento,Soriano,Soriano,2022,M,65+,3733
+departamento,Soriano,Soriano,2023,F,0-4,1245
+departamento,Soriano,Soriano,2023,F,15-64,13073
+departamento,Soriano,Soriano,2023,F,5-14,2698
+departamento,Soriano,Soriano,2023,F,65+,3735
+departamento,Soriano,Soriano,2023,M,0-4,1245
+departamento,Soriano,Soriano,2023,M,15-64,13073
+departamento,Soriano,Soriano,2023,M,5-14,2698
+departamento,Soriano,Soriano,2023,M,65+,3735
+departamento,Soriano,Soriano,2024,F,0-4,1258
+departamento,Soriano,Soriano,2024,F,15-64,13207
+departamento,Soriano,Soriano,2024,F,5-14,2725
+departamento,Soriano,Soriano,2024,F,65+,3773
+departamento,Soriano,Soriano,2024,M,0-4,1258
+departamento,Soriano,Soriano,2024,M,15-64,13207
+departamento,Soriano,Soriano,2024,M,5-14,2725
+departamento,Soriano,Soriano,2024,M,65+,3773
+departamento,Tacuarembó,Tacuarembó,2015,F,0-4,897
+departamento,Tacuarembó,Tacuarembó,2015,F,15-64,9417
+departamento,Tacuarembó,Tacuarembó,2015,F,5-14,1943
+departamento,Tacuarembó,Tacuarembó,2015,F,65+,2691
+departamento,Tacuarembó,Tacuarembó,2015,M,0-4,897
+departamento,Tacuarembó,Tacuarembó,2015,M,15-64,9417
+departamento,Tacuarembó,Tacuarembó,2015,M,5-14,1943
+departamento,Tacuarembó,Tacuarembó,2015,M,65+,2691
+departamento,Tacuarembó,Tacuarembó,2016,F,0-4,919
+departamento,Tacuarembó,Tacuarembó,2016,F,15-64,9648
+departamento,Tacuarembó,Tacuarembó,2016,F,5-14,1991
+departamento,Tacuarembó,Tacuarembó,2016,F,65+,2756
+departamento,Tacuarembó,Tacuarembó,2016,M,0-4,919
+departamento,Tacuarembó,Tacuarembó,2016,M,15-64,9648
+departamento,Tacuarembó,Tacuarembó,2016,M,5-14,1991
+departamento,Tacuarembó,Tacuarembó,2016,M,65+,2756
+departamento,Tacuarembó,Tacuarembó,2017,F,0-4,924
+departamento,Tacuarembó,Tacuarembó,2017,F,15-64,9704
+departamento,Tacuarembó,Tacuarembó,2017,F,5-14,2002
+departamento,Tacuarembó,Tacuarembó,2017,F,65+,2772
+departamento,Tacuarembó,Tacuarembó,2017,M,0-4,924
+departamento,Tacuarembó,Tacuarembó,2017,M,15-64,9704
+departamento,Tacuarembó,Tacuarembó,2017,M,5-14,2002
+departamento,Tacuarembó,Tacuarembó,2017,M,65+,2772
+departamento,Tacuarembó,Tacuarembó,2018,F,0-4,932
+departamento,Tacuarembó,Tacuarembó,2018,F,15-64,9785
+departamento,Tacuarembó,Tacuarembó,2018,F,5-14,2019
+departamento,Tacuarembó,Tacuarembó,2018,F,65+,2796
+departamento,Tacuarembó,Tacuarembó,2018,M,0-4,932
+departamento,Tacuarembó,Tacuarembó,2018,M,15-64,9785
+departamento,Tacuarembó,Tacuarembó,2018,M,5-14,2019
+departamento,Tacuarembó,Tacuarembó,2018,M,65+,2796
+departamento,Tacuarembó,Tacuarembó,2019,F,0-4,940
+departamento,Tacuarembó,Tacuarembó,2019,F,15-64,9865
+departamento,Tacuarembó,Tacuarembó,2019,F,5-14,2036
+departamento,Tacuarembó,Tacuarembó,2019,F,65+,2819
+departamento,Tacuarembó,Tacuarembó,2019,M,0-4,940
+departamento,Tacuarembó,Tacuarembó,2019,M,15-64,9865
+departamento,Tacuarembó,Tacuarembó,2019,M,5-14,2036
+departamento,Tacuarembó,Tacuarembó,2019,M,65+,2819
+departamento,Tacuarembó,Tacuarembó,2020,F,0-4,949
+departamento,Tacuarembó,Tacuarembó,2020,F,15-64,9962
+departamento,Tacuarembó,Tacuarembó,2020,F,5-14,2056
+departamento,Tacuarembó,Tacuarembó,2020,F,65+,2846
+departamento,Tacuarembó,Tacuarembó,2020,M,0-4,949
+departamento,Tacuarembó,Tacuarembó,2020,M,15-64,9962
+departamento,Tacuarembó,Tacuarembó,2020,M,5-14,2056
+departamento,Tacuarembó,Tacuarembó,2020,M,65+,2846
+departamento,Tacuarembó,Tacuarembó,2021,F,0-4,960
+departamento,Tacuarembó,Tacuarembó,2021,F,15-64,10085
+departamento,Tacuarembó,Tacuarembó,2021,F,5-14,2081
+departamento,Tacuarembó,Tacuarembó,2021,F,65+,2881
+departamento,Tacuarembó,Tacuarembó,2021,M,0-4,960
+departamento,Tacuarembó,Tacuarembó,2021,M,15-64,10085
+departamento,Tacuarembó,Tacuarembó,2021,M,5-14,2081
+departamento,Tacuarembó,Tacuarembó,2021,M,65+,2881
+departamento,Tacuarembó,Tacuarembó,2022,F,0-4,973
+departamento,Tacuarembó,Tacuarembó,2022,F,15-64,10219
+departamento,Tacuarembó,Tacuarembó,2022,F,5-14,2109
+departamento,Tacuarembó,Tacuarembó,2022,F,65+,2920
+departamento,Tacuarembó,Tacuarembó,2022,M,0-4,973
+departamento,Tacuarembó,Tacuarembó,2022,M,15-64,10219
+departamento,Tacuarembó,Tacuarembó,2022,M,5-14,2109
+departamento,Tacuarembó,Tacuarembó,2022,M,65+,2920
+departamento,Tacuarembó,Tacuarembó,2023,F,0-4,973
+departamento,Tacuarembó,Tacuarembó,2023,F,15-64,10215
+departamento,Tacuarembó,Tacuarembó,2023,F,5-14,2108
+departamento,Tacuarembó,Tacuarembó,2023,F,65+,2919
+departamento,Tacuarembó,Tacuarembó,2023,M,0-4,973
+departamento,Tacuarembó,Tacuarembó,2023,M,15-64,10215
+departamento,Tacuarembó,Tacuarembó,2023,M,5-14,2108
+departamento,Tacuarembó,Tacuarembó,2023,M,65+,2919
+departamento,Tacuarembó,Tacuarembó,2024,F,0-4,982
+departamento,Tacuarembó,Tacuarembó,2024,F,15-64,10307
+departamento,Tacuarembó,Tacuarembó,2024,F,5-14,2127
+departamento,Tacuarembó,Tacuarembó,2024,F,65+,2945
+departamento,Tacuarembó,Tacuarembó,2024,M,0-4,982
+departamento,Tacuarembó,Tacuarembó,2024,M,15-64,10307
+departamento,Tacuarembó,Tacuarembó,2024,M,5-14,2127
+departamento,Tacuarembó,Tacuarembó,2024,M,65+,2945
+departamento,Treinta y Tres,Treinta y Tres,2015,F,0-4,633
+departamento,Treinta y Tres,Treinta y Tres,2015,F,15-64,6648
+departamento,Treinta y Tres,Treinta y Tres,2015,F,5-14,1372
+departamento,Treinta y Tres,Treinta y Tres,2015,F,65+,1899
+departamento,Treinta y Tres,Treinta y Tres,2015,M,0-4,633
+departamento,Treinta y Tres,Treinta y Tres,2015,M,15-64,6648
+departamento,Treinta y Tres,Treinta y Tres,2015,M,5-14,1372
+departamento,Treinta y Tres,Treinta y Tres,2015,M,65+,1899
+departamento,Treinta y Tres,Treinta y Tres,2016,F,0-4,651
+departamento,Treinta y Tres,Treinta y Tres,2016,F,15-64,6838
+departamento,Treinta y Tres,Treinta y Tres,2016,F,5-14,1411
+departamento,Treinta y Tres,Treinta y Tres,2016,F,65+,1954
+departamento,Treinta y Tres,Treinta y Tres,2016,M,0-4,651
+departamento,Treinta y Tres,Treinta y Tres,2016,M,15-64,6838
+departamento,Treinta y Tres,Treinta y Tres,2016,M,5-14,1411
+departamento,Treinta y Tres,Treinta y Tres,2016,M,65+,1954
+departamento,Treinta y Tres,Treinta y Tres,2017,F,0-4,659
+departamento,Treinta y Tres,Treinta y Tres,2017,F,15-64,6914
+departamento,Treinta y Tres,Treinta y Tres,2017,F,5-14,1427
+departamento,Treinta y Tres,Treinta y Tres,2017,F,65+,1976
+departamento,Treinta y Tres,Treinta y Tres,2017,M,0-4,659
+departamento,Treinta y Tres,Treinta y Tres,2017,M,15-64,6914
+departamento,Treinta y Tres,Treinta y Tres,2017,M,5-14,1427
+departamento,Treinta y Tres,Treinta y Tres,2017,M,65+,1976
+departamento,Treinta y Tres,Treinta y Tres,2018,F,0-4,654
+departamento,Treinta y Tres,Treinta y Tres,2018,F,15-64,6872
+departamento,Treinta y Tres,Treinta y Tres,2018,F,5-14,1418
+departamento,Treinta y Tres,Treinta y Tres,2018,F,65+,1963
+departamento,Treinta y Tres,Treinta y Tres,2018,M,0-4,654
+departamento,Treinta y Tres,Treinta y Tres,2018,M,15-64,6872
+departamento,Treinta y Tres,Treinta y Tres,2018,M,5-14,1418
+departamento,Treinta y Tres,Treinta y Tres,2018,M,65+,1963
+departamento,Treinta y Tres,Treinta y Tres,2019,F,0-4,672
+departamento,Treinta y Tres,Treinta y Tres,2019,F,15-64,7056
+departamento,Treinta y Tres,Treinta y Tres,2019,F,5-14,1456
+departamento,Treinta y Tres,Treinta y Tres,2019,F,65+,2016
+departamento,Treinta y Tres,Treinta y Tres,2019,M,0-4,672
+departamento,Treinta y Tres,Treinta y Tres,2019,M,15-64,7056
+departamento,Treinta y Tres,Treinta y Tres,2019,M,5-14,1456
+departamento,Treinta y Tres,Treinta y Tres,2019,M,65+,2016
+departamento,Treinta y Tres,Treinta y Tres,2020,F,0-4,678
+departamento,Treinta y Tres,Treinta y Tres,2020,F,15-64,7121
+departamento,Treinta y Tres,Treinta y Tres,2020,F,5-14,1469
+departamento,Treinta y Tres,Treinta y Tres,2020,F,65+,2035
+departamento,Treinta y Tres,Treinta y Tres,2020,M,0-4,678
+departamento,Treinta y Tres,Treinta y Tres,2020,M,15-64,7121
+departamento,Treinta y Tres,Treinta y Tres,2020,M,5-14,1469
+departamento,Treinta y Tres,Treinta y Tres,2020,M,65+,2035
+departamento,Treinta y Tres,Treinta y Tres,2021,F,0-4,685
+departamento,Treinta y Tres,Treinta y Tres,2021,F,15-64,7190
+departamento,Treinta y Tres,Treinta y Tres,2021,F,5-14,1484
+departamento,Treinta y Tres,Treinta y Tres,2021,F,65+,2054
+departamento,Treinta y Tres,Treinta y Tres,2021,M,0-4,685
+departamento,Treinta y Tres,Treinta y Tres,2021,M,15-64,7190
+departamento,Treinta y Tres,Treinta y Tres,2021,M,5-14,1484
+departamento,Treinta y Tres,Treinta y Tres,2021,M,65+,2054
+departamento,Treinta y Tres,Treinta y Tres,2022,F,0-4,688
+departamento,Treinta y Tres,Treinta y Tres,2022,F,15-64,7224
+departamento,Treinta y Tres,Treinta y Tres,2022,F,5-14,1491
+departamento,Treinta y Tres,Treinta y Tres,2022,F,65+,2064
+departamento,Treinta y Tres,Treinta y Tres,2022,M,0-4,688
+departamento,Treinta y Tres,Treinta y Tres,2022,M,15-64,7224
+departamento,Treinta y Tres,Treinta y Tres,2022,M,5-14,1491
+departamento,Treinta y Tres,Treinta y Tres,2022,M,65+,2064
+departamento,Treinta y Tres,Treinta y Tres,2023,F,0-4,695
+departamento,Treinta y Tres,Treinta y Tres,2023,F,15-64,7301
+departamento,Treinta y Tres,Treinta y Tres,2023,F,5-14,1507
+departamento,Treinta y Tres,Treinta y Tres,2023,F,65+,2086
+departamento,Treinta y Tres,Treinta y Tres,2023,M,0-4,695
+departamento,Treinta y Tres,Treinta y Tres,2023,M,15-64,7301
+departamento,Treinta y Tres,Treinta y Tres,2023,M,5-14,1507
+departamento,Treinta y Tres,Treinta y Tres,2023,M,65+,2086
+departamento,Treinta y Tres,Treinta y Tres,2024,F,0-4,701
+departamento,Treinta y Tres,Treinta y Tres,2024,F,15-64,7366
+departamento,Treinta y Tres,Treinta y Tres,2024,F,5-14,1520
+departamento,Treinta y Tres,Treinta y Tres,2024,F,65+,2104
+departamento,Treinta y Tres,Treinta y Tres,2024,M,0-4,701
+departamento,Treinta y Tres,Treinta y Tres,2024,M,15-64,7366
+departamento,Treinta y Tres,Treinta y Tres,2024,M,5-14,1520
+departamento,Treinta y Tres,Treinta y Tres,2024,M,65+,2104
+localidad,Guichón,Paysandú,2015,F,0-4,97
+localidad,Guichón,Paysandú,2015,F,15-64,1021
+localidad,Guichón,Paysandú,2015,F,5-14,211
+localidad,Guichón,Paysandú,2015,F,65+,292
+localidad,Guichón,Paysandú,2015,M,0-4,97
+localidad,Guichón,Paysandú,2015,M,15-64,1021
+localidad,Guichón,Paysandú,2015,M,5-14,211
+localidad,Guichón,Paysandú,2015,M,65+,292
+localidad,Guichón,Paysandú,2016,F,0-4,98
+localidad,Guichón,Paysandú,2016,F,15-64,1029
+localidad,Guichón,Paysandú,2016,F,5-14,212
+localidad,Guichón,Paysandú,2016,F,65+,294
+localidad,Guichón,Paysandú,2016,M,0-4,98
+localidad,Guichón,Paysandú,2016,M,15-64,1029
+localidad,Guichón,Paysandú,2016,M,5-14,212
+localidad,Guichón,Paysandú,2016,M,65+,294
+localidad,Guichón,Paysandú,2017,F,0-4,99
+localidad,Guichón,Paysandú,2017,F,15-64,1036
+localidad,Guichón,Paysandú,2017,F,5-14,214
+localidad,Guichón,Paysandú,2017,F,65+,296
+localidad,Guichón,Paysandú,2017,M,0-4,99
+localidad,Guichón,Paysandú,2017,M,15-64,1036
+localidad,Guichón,Paysandú,2017,M,5-14,214
+localidad,Guichón,Paysandú,2017,M,65+,296
+localidad,Guichón,Paysandú,2018,F,0-4,100
+localidad,Guichón,Paysandú,2018,F,15-64,1047
+localidad,Guichón,Paysandú,2018,F,5-14,216
+localidad,Guichón,Paysandú,2018,F,65+,299
+localidad,Guichón,Paysandú,2018,M,0-4,100
+localidad,Guichón,Paysandú,2018,M,15-64,1047
+localidad,Guichón,Paysandú,2018,M,5-14,216
+localidad,Guichón,Paysandú,2018,M,65+,299
+localidad,Guichón,Paysandú,2019,F,0-4,102
+localidad,Guichón,Paysandú,2019,F,15-64,1073
+localidad,Guichón,Paysandú,2019,F,5-14,221
+localidad,Guichón,Paysandú,2019,F,65+,307
+localidad,Guichón,Paysandú,2019,M,0-4,102
+localidad,Guichón,Paysandú,2019,M,15-64,1073
+localidad,Guichón,Paysandú,2019,M,5-14,221
+localidad,Guichón,Paysandú,2019,M,65+,307
+localidad,Guichón,Paysandú,2020,F,0-4,102
+localidad,Guichón,Paysandú,2020,F,15-64,1070
+localidad,Guichón,Paysandú,2020,F,5-14,221
+localidad,Guichón,Paysandú,2020,F,65+,306
+localidad,Guichón,Paysandú,2020,M,0-4,102
+localidad,Guichón,Paysandú,2020,M,15-64,1070
+localidad,Guichón,Paysandú,2020,M,5-14,221
+localidad,Guichón,Paysandú,2020,M,65+,306
+localidad,Guichón,Paysandú,2021,F,0-4,104
+localidad,Guichón,Paysandú,2021,F,15-64,1089
+localidad,Guichón,Paysandú,2021,F,5-14,225
+localidad,Guichón,Paysandú,2021,F,65+,311
+localidad,Guichón,Paysandú,2021,M,0-4,104
+localidad,Guichón,Paysandú,2021,M,15-64,1089
+localidad,Guichón,Paysandú,2021,M,5-14,225
+localidad,Guichón,Paysandú,2021,M,65+,311
+localidad,Guichón,Paysandú,2022,F,0-4,104
+localidad,Guichón,Paysandú,2022,F,15-64,1090
+localidad,Guichón,Paysandú,2022,F,5-14,225
+localidad,Guichón,Paysandú,2022,F,65+,312
+localidad,Guichón,Paysandú,2022,M,0-4,104
+localidad,Guichón,Paysandú,2022,M,15-64,1090
+localidad,Guichón,Paysandú,2022,M,5-14,225
+localidad,Guichón,Paysandú,2022,M,65+,312
+localidad,Guichón,Paysandú,2023,F,0-4,105
+localidad,Guichón,Paysandú,2023,F,15-64,1101
+localidad,Guichón,Paysandú,2023,F,5-14,227
+localidad,Guichón,Paysandú,2023,F,65+,315
+localidad,Guichón,Paysandú,2023,M,0-4,105
+localidad,Guichón,Paysandú,2023,M,15-64,1101
+localidad,Guichón,Paysandú,2023,M,5-14,227
+localidad,Guichón,Paysandú,2023,M,65+,315
+localidad,Guichón,Paysandú,2024,F,0-4,106
+localidad,Guichón,Paysandú,2024,F,15-64,1117
+localidad,Guichón,Paysandú,2024,F,5-14,230
+localidad,Guichón,Paysandú,2024,F,65+,319
+localidad,Guichón,Paysandú,2024,M,0-4,106
+localidad,Guichón,Paysandú,2024,M,15-64,1117
+localidad,Guichón,Paysandú,2024,M,5-14,230
+localidad,Guichón,Paysandú,2024,M,65+,319
+localidad,Bella Unión,Artigas,2015,F,0-4,222
+localidad,Bella Unión,Artigas,2015,F,15-64,2332
+localidad,Bella Unión,Artigas,2015,F,5-14,481
+localidad,Bella Unión,Artigas,2015,F,65+,666
+localidad,Bella Unión,Artigas,2015,M,0-4,222
+localidad,Bella Unión,Artigas,2015,M,15-64,2332
+localidad,Bella Unión,Artigas,2015,M,5-14,481
+localidad,Bella Unión,Artigas,2015,M,65+,666
+localidad,Bella Unión,Artigas,2016,F,0-4,226
+localidad,Bella Unión,Artigas,2016,F,15-64,2376
+localidad,Bella Unión,Artigas,2016,F,5-14,490
+localidad,Bella Unión,Artigas,2016,F,65+,679
+localidad,Bella Unión,Artigas,2016,M,0-4,226
+localidad,Bella Unión,Artigas,2016,M,15-64,2376
+localidad,Bella Unión,Artigas,2016,M,5-14,490
+localidad,Bella Unión,Artigas,2016,M,65+,679
+localidad,Bella Unión,Artigas,2017,F,0-4,231
+localidad,Bella Unión,Artigas,2017,F,15-64,2424
+localidad,Bella Unión,Artigas,2017,F,5-14,500
+localidad,Bella Unión,Artigas,2017,F,65+,693
+localidad,Bella Unión,Artigas,2017,M,0-4,231
+localidad,Bella Unión,Artigas,2017,M,15-64,2424
+localidad,Bella Unión,Artigas,2017,M,5-14,500
+localidad,Bella Unión,Artigas,2017,M,65+,693
+localidad,Bella Unión,Artigas,2018,F,0-4,233
+localidad,Bella Unión,Artigas,2018,F,15-64,2450
+localidad,Bella Unión,Artigas,2018,F,5-14,505
+localidad,Bella Unión,Artigas,2018,F,65+,700
+localidad,Bella Unión,Artigas,2018,M,0-4,233
+localidad,Bella Unión,Artigas,2018,M,15-64,2450
+localidad,Bella Unión,Artigas,2018,M,5-14,505
+localidad,Bella Unión,Artigas,2018,M,65+,700
+localidad,Bella Unión,Artigas,2019,F,0-4,236
+localidad,Bella Unión,Artigas,2019,F,15-64,2476
+localidad,Bella Unión,Artigas,2019,F,5-14,511
+localidad,Bella Unión,Artigas,2019,F,65+,707
+localidad,Bella Unión,Artigas,2019,M,0-4,236
+localidad,Bella Unión,Artigas,2019,M,15-64,2476
+localidad,Bella Unión,Artigas,2019,M,5-14,511
+localidad,Bella Unión,Artigas,2019,M,65+,707
+localidad,Bella Unión,Artigas,2020,F,0-4,234
+localidad,Bella Unión,Artigas,2020,F,15-64,2457
+localidad,Bella Unión,Artigas,2020,F,5-14,507
+localidad,Bella Unión,Artigas,2020,F,65+,702
+localidad,Bella Unión,Artigas,2020,M,0-4,234
+localidad,Bella Unión,Artigas,2020,M,15-64,2457
+localidad,Bella Unión,Artigas,2020,M,5-14,507
+localidad,Bella Unión,Artigas,2020,M,65+,702
+localidad,Bella Unión,Artigas,2021,F,0-4,240
+localidad,Bella Unión,Artigas,2021,F,15-64,2524
+localidad,Bella Unión,Artigas,2021,F,5-14,521
+localidad,Bella Unión,Artigas,2021,F,65+,721
+localidad,Bella Unión,Artigas,2021,M,0-4,240
+localidad,Bella Unión,Artigas,2021,M,15-64,2524
+localidad,Bella Unión,Artigas,2021,M,5-14,521
+localidad,Bella Unión,Artigas,2021,M,65+,721
+localidad,Bella Unión,Artigas,2022,F,0-4,241
+localidad,Bella Unión,Artigas,2022,F,15-64,2534
+localidad,Bella Unión,Artigas,2022,F,5-14,523
+localidad,Bella Unión,Artigas,2022,F,65+,724
+localidad,Bella Unión,Artigas,2022,M,0-4,241
+localidad,Bella Unión,Artigas,2022,M,15-64,2534
+localidad,Bella Unión,Artigas,2022,M,5-14,523
+localidad,Bella Unión,Artigas,2022,M,65+,724
+localidad,Bella Unión,Artigas,2023,F,0-4,244
+localidad,Bella Unión,Artigas,2023,F,15-64,2561
+localidad,Bella Unión,Artigas,2023,F,5-14,528
+localidad,Bella Unión,Artigas,2023,F,65+,732
+localidad,Bella Unión,Artigas,2023,M,0-4,244
+localidad,Bella Unión,Artigas,2023,M,15-64,2561
+localidad,Bella Unión,Artigas,2023,M,5-14,528
+localidad,Bella Unión,Artigas,2023,M,65+,732
+localidad,Bella Unión,Artigas,2024,F,0-4,248
+localidad,Bella Unión,Artigas,2024,F,15-64,2599
+localidad,Bella Unión,Artigas,2024,F,5-14,536
+localidad,Bella Unión,Artigas,2024,F,65+,743
+localidad,Bella Unión,Artigas,2024,M,0-4,248
+localidad,Bella Unión,Artigas,2024,M,15-64,2599
+localidad,Bella Unión,Artigas,2024,M,5-14,536
+localidad,Bella Unión,Artigas,2024,M,65+,743
+localidad,José Batlle y Ordóñez,Lavalleja,2015,F,0-4,34
+localidad,José Batlle y Ordóñez,Lavalleja,2015,F,15-64,359
+localidad,José Batlle y Ordóñez,Lavalleja,2015,F,5-14,74
+localidad,José Batlle y Ordóñez,Lavalleja,2015,F,65+,103
+localidad,José Batlle y Ordóñez,Lavalleja,2015,M,0-4,34
+localidad,José Batlle y Ordóñez,Lavalleja,2015,M,15-64,359
+localidad,José Batlle y Ordóñez,Lavalleja,2015,M,5-14,74
+localidad,José Batlle y Ordóñez,Lavalleja,2015,M,65+,103
+localidad,José Batlle y Ordóñez,Lavalleja,2016,F,0-4,35
+localidad,José Batlle y Ordóñez,Lavalleja,2016,F,15-64,366
+localidad,José Batlle y Ordóñez,Lavalleja,2016,F,5-14,76
+localidad,José Batlle y Ordóñez,Lavalleja,2016,F,65+,105
+localidad,José Batlle y Ordóñez,Lavalleja,2016,M,0-4,35
+localidad,José Batlle y Ordóñez,Lavalleja,2016,M,15-64,366
+localidad,José Batlle y Ordóñez,Lavalleja,2016,M,5-14,76
+localidad,José Batlle y Ordóñez,Lavalleja,2016,M,65+,105
+localidad,José Batlle y Ordóñez,Lavalleja,2017,F,0-4,35
+localidad,José Batlle y Ordóñez,Lavalleja,2017,F,15-64,364
+localidad,José Batlle y Ordóñez,Lavalleja,2017,F,5-14,75
+localidad,José Batlle y Ordóñez,Lavalleja,2017,F,65+,104
+localidad,José Batlle y Ordóñez,Lavalleja,2017,M,0-4,35
+localidad,José Batlle y Ordóñez,Lavalleja,2017,M,15-64,364
+localidad,José Batlle y Ordóñez,Lavalleja,2017,M,5-14,75
+localidad,José Batlle y Ordóñez,Lavalleja,2017,M,65+,104
+localidad,José Batlle y Ordóñez,Lavalleja,2018,F,0-4,35
+localidad,José Batlle y Ordóñez,Lavalleja,2018,F,15-64,367
+localidad,José Batlle y Ordóñez,Lavalleja,2018,F,5-14,76
+localidad,José Batlle y Ordóñez,Lavalleja,2018,F,65+,105
+localidad,José Batlle y Ordóñez,Lavalleja,2018,M,0-4,35
+localidad,José Batlle y Ordóñez,Lavalleja,2018,M,15-64,367
+localidad,José Batlle y Ordóñez,Lavalleja,2018,M,5-14,76
+localidad,José Batlle y Ordóñez,Lavalleja,2018,M,65+,105
+localidad,José Batlle y Ordóñez,Lavalleja,2019,F,0-4,35
+localidad,José Batlle y Ordóñez,Lavalleja,2019,F,15-64,371
+localidad,José Batlle y Ordóñez,Lavalleja,2019,F,5-14,76
+localidad,José Batlle y Ordóñez,Lavalleja,2019,F,65+,106
+localidad,José Batlle y Ordóñez,Lavalleja,2019,M,0-4,35
+localidad,José Batlle y Ordóñez,Lavalleja,2019,M,15-64,371
+localidad,José Batlle y Ordóñez,Lavalleja,2019,M,5-14,76
+localidad,José Batlle y Ordóñez,Lavalleja,2019,M,65+,106
+localidad,José Batlle y Ordóñez,Lavalleja,2020,F,0-4,36
+localidad,José Batlle y Ordóñez,Lavalleja,2020,F,15-64,381
+localidad,José Batlle y Ordóñez,Lavalleja,2020,F,5-14,79
+localidad,José Batlle y Ordóñez,Lavalleja,2020,F,65+,109
+localidad,José Batlle y Ordóñez,Lavalleja,2020,M,0-4,36
+localidad,José Batlle y Ordóñez,Lavalleja,2020,M,15-64,381
+localidad,José Batlle y Ordóñez,Lavalleja,2020,M,5-14,79
+localidad,José Batlle y Ordóñez,Lavalleja,2020,M,65+,109
+localidad,José Batlle y Ordóñez,Lavalleja,2021,F,0-4,36
+localidad,José Batlle y Ordóñez,Lavalleja,2021,F,15-64,379
+localidad,José Batlle y Ordóñez,Lavalleja,2021,F,5-14,78
+localidad,José Batlle y Ordóñez,Lavalleja,2021,F,65+,108
+localidad,José Batlle y Ordóñez,Lavalleja,2021,M,0-4,36
+localidad,José Batlle y Ordóñez,Lavalleja,2021,M,15-64,379
+localidad,José Batlle y Ordóñez,Lavalleja,2021,M,5-14,78
+localidad,José Batlle y Ordóñez,Lavalleja,2021,M,65+,108
+localidad,José Batlle y Ordóñez,Lavalleja,2022,F,0-4,37
+localidad,José Batlle y Ordóñez,Lavalleja,2022,F,15-64,389
+localidad,José Batlle y Ordóñez,Lavalleja,2022,F,5-14,80
+localidad,José Batlle y Ordóñez,Lavalleja,2022,F,65+,111
+localidad,José Batlle y Ordóñez,Lavalleja,2022,M,0-4,37
+localidad,José Batlle y Ordóñez,Lavalleja,2022,M,15-64,389
+localidad,José Batlle y Ordóñez,Lavalleja,2022,M,5-14,80
+localidad,José Batlle y Ordóñez,Lavalleja,2022,M,65+,111
+localidad,José Batlle y Ordóñez,Lavalleja,2023,F,0-4,37
+localidad,José Batlle y Ordóñez,Lavalleja,2023,F,15-64,386
+localidad,José Batlle y Ordóñez,Lavalleja,2023,F,5-14,80
+localidad,José Batlle y Ordóñez,Lavalleja,2023,F,65+,110
+localidad,José Batlle y Ordóñez,Lavalleja,2023,M,0-4,37
+localidad,José Batlle y Ordóñez,Lavalleja,2023,M,15-64,386
+localidad,José Batlle y Ordóñez,Lavalleja,2023,M,5-14,80
+localidad,José Batlle y Ordóñez,Lavalleja,2023,M,65+,110
+localidad,José Batlle y Ordóñez,Lavalleja,2024,F,0-4,38
+localidad,José Batlle y Ordóñez,Lavalleja,2024,F,15-64,394
+localidad,José Batlle y Ordóñez,Lavalleja,2024,F,5-14,81
+localidad,José Batlle y Ordóñez,Lavalleja,2024,F,65+,113
+localidad,José Batlle y Ordóñez,Lavalleja,2024,M,0-4,38
+localidad,José Batlle y Ordóñez,Lavalleja,2024,M,15-64,394
+localidad,José Batlle y Ordóñez,Lavalleja,2024,M,5-14,81
+localidad,José Batlle y Ordóñez,Lavalleja,2024,M,65+,113
+localidad,Villa Serrana,Lavalleja,2015,F,0-4,6
+localidad,Villa Serrana,Lavalleja,2015,F,15-64,63
+localidad,Villa Serrana,Lavalleja,2015,F,5-14,13
+localidad,Villa Serrana,Lavalleja,2015,F,65+,18
+localidad,Villa Serrana,Lavalleja,2015,M,0-4,6
+localidad,Villa Serrana,Lavalleja,2015,M,15-64,63
+localidad,Villa Serrana,Lavalleja,2015,M,5-14,13
+localidad,Villa Serrana,Lavalleja,2015,M,65+,18
+localidad,Villa Serrana,Lavalleja,2016,F,0-4,6
+localidad,Villa Serrana,Lavalleja,2016,F,15-64,63
+localidad,Villa Serrana,Lavalleja,2016,F,5-14,13
+localidad,Villa Serrana,Lavalleja,2016,F,65+,18
+localidad,Villa Serrana,Lavalleja,2016,M,0-4,6
+localidad,Villa Serrana,Lavalleja,2016,M,15-64,63
+localidad,Villa Serrana,Lavalleja,2016,M,5-14,13
+localidad,Villa Serrana,Lavalleja,2016,M,65+,18
+localidad,Villa Serrana,Lavalleja,2017,F,0-4,6
+localidad,Villa Serrana,Lavalleja,2017,F,15-64,65
+localidad,Villa Serrana,Lavalleja,2017,F,5-14,13
+localidad,Villa Serrana,Lavalleja,2017,F,65+,18
+localidad,Villa Serrana,Lavalleja,2017,M,0-4,6
+localidad,Villa Serrana,Lavalleja,2017,M,15-64,65
+localidad,Villa Serrana,Lavalleja,2017,M,5-14,13
+localidad,Villa Serrana,Lavalleja,2017,M,65+,18
+localidad,Villa Serrana,Lavalleja,2018,F,0-4,6
+localidad,Villa Serrana,Lavalleja,2018,F,15-64,64
+localidad,Villa Serrana,Lavalleja,2018,F,5-14,13
+localidad,Villa Serrana,Lavalleja,2018,F,65+,18
+localidad,Villa Serrana,Lavalleja,2018,M,0-4,6
+localidad,Villa Serrana,Lavalleja,2018,M,15-64,64
+localidad,Villa Serrana,Lavalleja,2018,M,5-14,13
+localidad,Villa Serrana,Lavalleja,2018,M,65+,18
+localidad,Villa Serrana,Lavalleja,2019,F,0-4,6
+localidad,Villa Serrana,Lavalleja,2019,F,15-64,66
+localidad,Villa Serrana,Lavalleja,2019,F,5-14,14
+localidad,Villa Serrana,Lavalleja,2019,F,65+,19
+localidad,Villa Serrana,Lavalleja,2019,M,0-4,6
+localidad,Villa Serrana,Lavalleja,2019,M,15-64,66
+localidad,Villa Serrana,Lavalleja,2019,M,5-14,14
+localidad,Villa Serrana,Lavalleja,2019,M,65+,19
+localidad,Villa Serrana,Lavalleja,2020,F,0-4,6
+localidad,Villa Serrana,Lavalleja,2020,F,15-64,65
+localidad,Villa Serrana,Lavalleja,2020,F,5-14,13
+localidad,Villa Serrana,Lavalleja,2020,F,65+,19
+localidad,Villa Serrana,Lavalleja,2020,M,0-4,6
+localidad,Villa Serrana,Lavalleja,2020,M,15-64,65
+localidad,Villa Serrana,Lavalleja,2020,M,5-14,13
+localidad,Villa Serrana,Lavalleja,2020,M,65+,19
+localidad,Villa Serrana,Lavalleja,2021,F,0-4,6
+localidad,Villa Serrana,Lavalleja,2021,F,15-64,67
+localidad,Villa Serrana,Lavalleja,2021,F,5-14,14
+localidad,Villa Serrana,Lavalleja,2021,F,65+,19
+localidad,Villa Serrana,Lavalleja,2021,M,0-4,6
+localidad,Villa Serrana,Lavalleja,2021,M,15-64,67
+localidad,Villa Serrana,Lavalleja,2021,M,5-14,14
+localidad,Villa Serrana,Lavalleja,2021,M,65+,19
+localidad,Villa Serrana,Lavalleja,2022,F,0-4,6
+localidad,Villa Serrana,Lavalleja,2022,F,15-64,67
+localidad,Villa Serrana,Lavalleja,2022,F,5-14,14
+localidad,Villa Serrana,Lavalleja,2022,F,65+,19
+localidad,Villa Serrana,Lavalleja,2022,M,0-4,6
+localidad,Villa Serrana,Lavalleja,2022,M,15-64,67
+localidad,Villa Serrana,Lavalleja,2022,M,5-14,14
+localidad,Villa Serrana,Lavalleja,2022,M,65+,19
+localidad,Villa Serrana,Lavalleja,2023,F,0-4,6
+localidad,Villa Serrana,Lavalleja,2023,F,15-64,68
+localidad,Villa Serrana,Lavalleja,2023,F,5-14,14
+localidad,Villa Serrana,Lavalleja,2023,F,65+,19
+localidad,Villa Serrana,Lavalleja,2023,M,0-4,6
+localidad,Villa Serrana,Lavalleja,2023,M,15-64,68
+localidad,Villa Serrana,Lavalleja,2023,M,5-14,14
+localidad,Villa Serrana,Lavalleja,2023,M,65+,19
+localidad,Villa Serrana,Lavalleja,2024,F,0-4,7
+localidad,Villa Serrana,Lavalleja,2024,F,15-64,69
+localidad,Villa Serrana,Lavalleja,2024,F,5-14,14
+localidad,Villa Serrana,Lavalleja,2024,F,65+,20
+localidad,Villa Serrana,Lavalleja,2024,M,0-4,7
+localidad,Villa Serrana,Lavalleja,2024,M,15-64,69
+localidad,Villa Serrana,Lavalleja,2024,M,5-14,14
+localidad,Villa Serrana,Lavalleja,2024,M,65+,20
+localidad,Lascano,Rocha,2015,F,0-4,148
+localidad,Lascano,Rocha,2015,F,15-64,1559
+localidad,Lascano,Rocha,2015,F,5-14,322
+localidad,Lascano,Rocha,2015,F,65+,445
+localidad,Lascano,Rocha,2015,M,0-4,148
+localidad,Lascano,Rocha,2015,M,15-64,1559
+localidad,Lascano,Rocha,2015,M,5-14,322
+localidad,Lascano,Rocha,2015,M,65+,445
+localidad,Lascano,Rocha,2016,F,0-4,150
+localidad,Lascano,Rocha,2016,F,15-64,1571
+localidad,Lascano,Rocha,2016,F,5-14,324
+localidad,Lascano,Rocha,2016,F,65+,449
+localidad,Lascano,Rocha,2016,M,0-4,150
+localidad,Lascano,Rocha,2016,M,15-64,1571
+localidad,Lascano,Rocha,2016,M,5-14,324
+localidad,Lascano,Rocha,2016,M,65+,449
+localidad,Lascano,Rocha,2017,F,0-4,154
+localidad,Lascano,Rocha,2017,F,15-64,1614
+localidad,Lascano,Rocha,2017,F,5-14,333
+localidad,Lascano,Rocha,2017,F,65+,461
+localidad,Lascano,Rocha,2017,M,0-4,154
+localidad,Lascano,Rocha,2017,M,15-64,1614
+localidad,Lascano,Rocha,2017,M,5-14,333
+localidad,Lascano,Rocha,2017,M,65+,461
+localidad,Lascano,Rocha,2018,F,0-4,154
+localidad,Lascano,Rocha,2018,F,15-64,1616
+localidad,Lascano,Rocha,2018,F,5-14,333
+localidad,Lascano,Rocha,2018,F,65+,462
+localidad,Lascano,Rocha,2018,M,0-4,154
+localidad,Lascano,Rocha,2018,M,15-64,1616
+localidad,Lascano,Rocha,2018,M,5-14,333
+localidad,Lascano,Rocha,2018,M,65+,462
+localidad,Lascano,Rocha,2019,F,0-4,156
+localidad,Lascano,Rocha,2019,F,15-64,1633
+localidad,Lascano,Rocha,2019,F,5-14,337
+localidad,Lascano,Rocha,2019,F,65+,467
+localidad,Lascano,Rocha,2019,M,0-4,156
+localidad,Lascano,Rocha,2019,M,15-64,1633
+localidad,Lascano,Rocha,2019,M,5-14,337
+localidad,Lascano,Rocha,2019,M,65+,467
+localidad,Lascano,Rocha,2020,F,0-4,158
+localidad,Lascano,Rocha,2020,F,15-64,1655
+localidad,Lascano,Rocha,2020,F,5-14,341
+localidad,Lascano,Rocha,2020,F,65+,473
+localidad,Lascano,Rocha,2020,M,0-4,158
+localidad,Lascano,Rocha,2020,M,15-64,1655
+localidad,Lascano,Rocha,2020,M,5-14,341
+localidad,Lascano,Rocha,2020,M,65+,473
+localidad,Lascano,Rocha,2021,F,0-4,158
+localidad,Lascano,Rocha,2021,F,15-64,1656
+localidad,Lascano,Rocha,2021,F,5-14,342
+localidad,Lascano,Rocha,2021,F,65+,473
+localidad,Lascano,Rocha,2021,M,0-4,158
+localidad,Lascano,Rocha,2021,M,15-64,1656
+localidad,Lascano,Rocha,2021,M,5-14,342
+localidad,Lascano,Rocha,2021,M,65+,473
+localidad,Lascano,Rocha,2022,F,0-4,162
+localidad,Lascano,Rocha,2022,F,15-64,1697
+localidad,Lascano,Rocha,2022,F,5-14,350
+localidad,Lascano,Rocha,2022,F,65+,485
+localidad,Lascano,Rocha,2022,M,0-4,162
+localidad,Lascano,Rocha,2022,M,15-64,1697
+localidad,Lascano,Rocha,2022,M,5-14,350
+localidad,Lascano,Rocha,2022,M,65+,485
+localidad,Lascano,Rocha,2023,F,0-4,160
+localidad,Lascano,Rocha,2023,F,15-64,1682
+localidad,Lascano,Rocha,2023,F,5-14,347
+localidad,Lascano,Rocha,2023,F,65+,481
+localidad,Lascano,Rocha,2023,M,0-4,160
+localidad,Lascano,Rocha,2023,M,15-64,1682
+localidad,Lascano,Rocha,2023,M,5-14,347
+localidad,Lascano,Rocha,2023,M,65+,481
+localidad,Lascano,Rocha,2024,F,0-4,164
+localidad,Lascano,Rocha,2024,F,15-64,1722
+localidad,Lascano,Rocha,2024,F,5-14,355
+localidad,Lascano,Rocha,2024,F,65+,492
+localidad,Lascano,Rocha,2024,M,0-4,164
+localidad,Lascano,Rocha,2024,M,15-64,1722
+localidad,Lascano,Rocha,2024,M,5-14,355
+localidad,Lascano,Rocha,2024,M,65+,492
+localidad,18 de Julio,Rocha,2015,F,0-4,16
+localidad,18 de Julio,Rocha,2015,F,15-64,164
+localidad,18 de Julio,Rocha,2015,F,5-14,34
+localidad,18 de Julio,Rocha,2015,F,65+,47
+localidad,18 de Julio,Rocha,2015,M,0-4,16
+localidad,18 de Julio,Rocha,2015,M,15-64,164
+localidad,18 de Julio,Rocha,2015,M,5-14,34
+localidad,18 de Julio,Rocha,2015,M,65+,47
+localidad,18 de Julio,Rocha,2016,F,0-4,16
+localidad,18 de Julio,Rocha,2016,F,15-64,165
+localidad,18 de Julio,Rocha,2016,F,5-14,34
+localidad,18 de Julio,Rocha,2016,F,65+,47
+localidad,18 de Julio,Rocha,2016,M,0-4,16
+localidad,18 de Julio,Rocha,2016,M,15-64,165
+localidad,18 de Julio,Rocha,2016,M,5-14,34
+localidad,18 de Julio,Rocha,2016,M,65+,47
+localidad,18 de Julio,Rocha,2017,F,0-4,16
+localidad,18 de Julio,Rocha,2017,F,15-64,166
+localidad,18 de Julio,Rocha,2017,F,5-14,34
+localidad,18 de Julio,Rocha,2017,F,65+,47
+localidad,18 de Julio,Rocha,2017,M,0-4,16
+localidad,18 de Julio,Rocha,2017,M,15-64,166
+localidad,18 de Julio,Rocha,2017,M,5-14,34
+localidad,18 de Julio,Rocha,2017,M,65+,47
+localidad,18 de Julio,Rocha,2018,F,0-4,16
+localidad,18 de Julio,Rocha,2018,F,15-64,169
+localidad,18 de Julio,Rocha,2018,F,5-14,35
+localidad,18 de Julio,Rocha,2018,F,65+,48
+localidad,18 de Julio,Rocha,2018,M,0-4,16
+localidad,18 de Julio,Rocha,2018,M,15-64,169
+localidad,18 de Julio,Rocha,2018,M,5-14,35
+localidad,18 de Julio,Rocha,2018,M,65+,48
+localidad,18 de Julio,Rocha,2019,F,0-4,16
+localidad,18 de Julio,Rocha,2019,F,15-64,170
+localidad,18 de Julio,Rocha,2019,F,5-14,35
+localidad,18 de Julio,Rocha,2019,F,65+,48
+localidad,18 de Julio,Rocha,2019,M,0-4,16
+localidad,18 de Julio,Rocha,2019,M,15-64,170
+localidad,18 de Julio,Rocha,2019,M,5-14,35
+localidad,18 de Julio,Rocha,2019,M,65+,48
+localidad,18 de Julio,Rocha,2020,F,0-4,16
+localidad,18 de Julio,Rocha,2020,F,15-64,172
+localidad,18 de Julio,Rocha,2020,F,5-14,36
+localidad,18 de Julio,Rocha,2020,F,65+,49
+localidad,18 de Julio,Rocha,2020,M,0-4,16
+localidad,18 de Julio,Rocha,2020,M,15-64,172
+localidad,18 de Julio,Rocha,2020,M,5-14,36
+localidad,18 de Julio,Rocha,2020,M,65+,49
+localidad,18 de Julio,Rocha,2021,F,0-4,17
+localidad,18 de Julio,Rocha,2021,F,15-64,173
+localidad,18 de Julio,Rocha,2021,F,5-14,36
+localidad,18 de Julio,Rocha,2021,F,65+,50
+localidad,18 de Julio,Rocha,2021,M,0-4,17
+localidad,18 de Julio,Rocha,2021,M,15-64,173
+localidad,18 de Julio,Rocha,2021,M,5-14,36
+localidad,18 de Julio,Rocha,2021,M,65+,50
+localidad,18 de Julio,Rocha,2022,F,0-4,17
+localidad,18 de Julio,Rocha,2022,F,15-64,176
+localidad,18 de Julio,Rocha,2022,F,5-14,36
+localidad,18 de Julio,Rocha,2022,F,65+,50
+localidad,18 de Julio,Rocha,2022,M,0-4,17
+localidad,18 de Julio,Rocha,2022,M,15-64,176
+localidad,18 de Julio,Rocha,2022,M,5-14,36
+localidad,18 de Julio,Rocha,2022,M,65+,50
+localidad,18 de Julio,Rocha,2023,F,0-4,17
+localidad,18 de Julio,Rocha,2023,F,15-64,176
+localidad,18 de Julio,Rocha,2023,F,5-14,36
+localidad,18 de Julio,Rocha,2023,F,65+,50
+localidad,18 de Julio,Rocha,2023,M,0-4,17
+localidad,18 de Julio,Rocha,2023,M,15-64,176
+localidad,18 de Julio,Rocha,2023,M,5-14,36
+localidad,18 de Julio,Rocha,2023,M,65+,50
+localidad,18 de Julio,Rocha,2024,F,0-4,17
+localidad,18 de Julio,Rocha,2024,F,15-64,181
+localidad,18 de Julio,Rocha,2024,F,5-14,37
+localidad,18 de Julio,Rocha,2024,F,65+,52
+localidad,18 de Julio,Rocha,2024,M,0-4,17
+localidad,18 de Julio,Rocha,2024,M,15-64,181
+localidad,18 de Julio,Rocha,2024,M,5-14,37
+localidad,18 de Julio,Rocha,2024,M,65+,52
+localidad,Carmelo,Colonia,2015,F,0-4,373
+localidad,Carmelo,Colonia,2015,F,15-64,3919
+localidad,Carmelo,Colonia,2015,F,5-14,809
+localidad,Carmelo,Colonia,2015,F,65+,1120
+localidad,Carmelo,Colonia,2015,M,0-4,373
+localidad,Carmelo,Colonia,2015,M,15-64,3919
+localidad,Carmelo,Colonia,2015,M,5-14,809
+localidad,Carmelo,Colonia,2015,M,65+,1120
+localidad,Carmelo,Colonia,2016,F,0-4,375
+localidad,Carmelo,Colonia,2016,F,15-64,3941
+localidad,Carmelo,Colonia,2016,F,5-14,813
+localidad,Carmelo,Colonia,2016,F,65+,1126
+localidad,Carmelo,Colonia,2016,M,0-4,375
+localidad,Carmelo,Colonia,2016,M,15-64,3941
+localidad,Carmelo,Colonia,2016,M,5-14,813
+localidad,Carmelo,Colonia,2016,M,65+,1126
+localidad,Carmelo,Colonia,2017,F,0-4,386
+localidad,Carmelo,Colonia,2017,F,15-64,4048
+localidad,Carmelo,Colonia,2017,F,5-14,835
+localidad,Carmelo,Colonia,2017,F,65+,1157
+localidad,Carmelo,Colonia,2017,M,0-4,386
+localidad,Carmelo,Colonia,2017,M,15-64,4048
+localidad,Carmelo,Colonia,2017,M,5-14,835
+localidad,Carmelo,Colonia,2017,M,65+,1157
+localidad,Carmelo,Colonia,2018,F,0-4,390
+localidad,Carmelo,Colonia,2018,F,15-64,4090
+localidad,Carmelo,Colonia,2018,F,5-14,844
+localidad,Carmelo,Colonia,2018,F,65+,1169
+localidad,Carmelo,Colonia,2018,M,0-4,390
+localidad,Carmelo,Colonia,2018,M,15-64,4090
+localidad,Carmelo,Colonia,2018,M,5-14,844
+localidad,Carmelo,Colonia,2018,M,65+,1169
+localidad,Carmelo,Colonia,2019,F,0-4,392
+localidad,Carmelo,Colonia,2019,F,15-64,4118
+localidad,Carmelo,Colonia,2019,F,5-14,850
+localidad,Carmelo,Colonia,2019,F,65+,1177
+localidad,Carmelo,Colonia,2019,M,0-4,392
+localidad,Carmelo,Colonia,2019,M,15-64,4118
+localidad,Carmelo,Colonia,2019,M,5-14,850
+localidad,Carmelo,Colonia,2019,M,65+,1177
+localidad,Carmelo,Colonia,2020,F,0-4,397
+localidad,Carmelo,Colonia,2020,F,15-64,4165
+localidad,Carmelo,Colonia,2020,F,5-14,859
+localidad,Carmelo,Colonia,2020,F,65+,1190
+localidad,Carmelo,Colonia,2020,M,0-4,397
+localidad,Carmelo,Colonia,2020,M,15-64,4165
+localidad,Carmelo,Colonia,2020,M,5-14,859
+localidad,Carmelo,Colonia,2020,M,65+,1190
+localidad,Carmelo,Colonia,2021,F,0-4,400
+localidad,Carmelo,Colonia,2021,F,15-64,4200
+localidad,Carmelo,Colonia,2021,F,5-14,867
+localidad,Carmelo,Colonia,2021,F,65+,1200
+localidad,Carmelo,Colonia,2021,M,0-4,400
+localidad,Carmelo,Colonia,2021,M,15-64,4200
+localidad,Carmelo,Colonia,2021,M,5-14,867
+localidad,Carmelo,Colonia,2021,M,65+,1200
+localidad,Carmelo,Colonia,2022,F,0-4,399
+localidad,Carmelo,Colonia,2022,F,15-64,4185
+localidad,Carmelo,Colonia,2022,F,5-14,864
+localidad,Carmelo,Colonia,2022,F,65+,1196
+localidad,Carmelo,Colonia,2022,M,0-4,399
+localidad,Carmelo,Colonia,2022,M,15-64,4185
+localidad,Carmelo,Colonia,2022,M,5-14,864
+localidad,Carmelo,Colonia,2022,M,65+,1196
+localidad,Carmelo,Colonia,2023,F,0-4,408
+localidad,Carmelo,Colonia,2023,F,15-64,4283
+localidad,Carmelo,Colonia,2023,F,5-14,884
+localidad,Carmelo,Colonia,2023,F,65+,1224
+localidad,Carmelo,Colonia,2023,M,0-4,408
+localidad,Carmelo,Colonia,2023,M,15-64,4283
+localidad,Carmelo,Colonia,2023,M,5-14,884
+localidad,Carmelo,Colonia,2023,M,65+,1224
+localidad,Carmelo,Colonia,2024,F,0-4,412
+localidad,Carmelo,Colonia,2024,F,15-64,4330
+localidad,Carmelo,Colonia,2024,F,5-14,893
+localidad,Carmelo,Colonia,2024,F,65+,1237
+localidad,Carmelo,Colonia,2024,M,0-4,412
+localidad,Carmelo,Colonia,2024,M,15-64,4330
+localidad,Carmelo,Colonia,2024,M,5-14,893
+localidad,Carmelo,Colonia,2024,M,65+,1237
+localidad,Rivera,Rivera,2015,F,0-4,979
+localidad,Rivera,Rivera,2015,F,15-64,10275
+localidad,Rivera,Rivera,2015,F,5-14,2120
+localidad,Rivera,Rivera,2015,F,65+,2936
+localidad,Rivera,Rivera,2015,M,0-4,979
+localidad,Rivera,Rivera,2015,M,15-64,10275
+localidad,Rivera,Rivera,2015,M,5-14,2120
+localidad,Rivera,Rivera,2015,M,65+,2936
+localidad,Rivera,Rivera,2016,F,0-4,986
+localidad,Rivera,Rivera,2016,F,15-64,10349
+localidad,Rivera,Rivera,2016,F,5-14,2135
+localidad,Rivera,Rivera,2016,F,65+,2957
+localidad,Rivera,Rivera,2016,M,0-4,986
+localidad,Rivera,Rivera,2016,M,15-64,10349
+localidad,Rivera,Rivera,2016,M,5-14,2135
+localidad,Rivera,Rivera,2016,M,65+,2957
+localidad,Rivera,Rivera,2017,F,0-4,989
+localidad,Rivera,Rivera,2017,F,15-64,10380
+localidad,Rivera,Rivera,2017,F,5-14,2142
+localidad,Rivera,Rivera,2017,F,65+,2966
+localidad,Rivera,Rivera,2017,M,0-4,989
+localidad,Rivera,Rivera,2017,M,15-64,10380
+localidad,Rivera,Rivera,2017,M,5-14,2142
+localidad,Rivera,Rivera,2017,M,65+,2966
+localidad,Rivera,Rivera,2018,F,0-4,1012
+localidad,Rivera,Rivera,2018,F,15-64,10624
+localidad,Rivera,Rivera,2018,F,5-14,2192
+localidad,Rivera,Rivera,2018,F,65+,3035
+localidad,Rivera,Rivera,2018,M,0-4,1012
+localidad,Rivera,Rivera,2018,M,15-64,10624
+localidad,Rivera,Rivera,2018,M,5-14,2192
+localidad,Rivera,Rivera,2018,M,65+,3035
+localidad,Rivera,Rivera,2019,F,0-4,1022
+localidad,Rivera,Rivera,2019,F,15-64,10733
+localidad,Rivera,Rivera,2019,F,5-14,2215
+localidad,Rivera,Rivera,2019,F,65+,3067
+localidad,Rivera,Rivera,2019,M,0-4,1022
+localidad,Rivera,Rivera,2019,M,15-64,10733
+localidad,Rivera,Rivera,2019,M,5-14,2215
+localidad,Rivera,Rivera,2019,M,65+,3067
+localidad,Rivera,Rivera,2020,F,0-4,1028
+localidad,Rivera,Rivera,2020,F,15-64,10797
+localidad,Rivera,Rivera,2020,F,5-14,2228
+localidad,Rivera,Rivera,2020,F,65+,3085
+localidad,Rivera,Rivera,2020,M,0-4,1028
+localidad,Rivera,Rivera,2020,M,15-64,10797
+localidad,Rivera,Rivera,2020,M,5-14,2228
+localidad,Rivera,Rivera,2020,M,65+,3085
+localidad,Rivera,Rivera,2021,F,0-4,1034
+localidad,Rivera,Rivera,2021,F,15-64,10862
+localidad,Rivera,Rivera,2021,F,5-14,2241
+localidad,Rivera,Rivera,2021,F,65+,3103
+localidad,Rivera,Rivera,2021,M,0-4,1034
+localidad,Rivera,Rivera,2021,M,15-64,10862
+localidad,Rivera,Rivera,2021,M,5-14,2241
+localidad,Rivera,Rivera,2021,M,65+,3103
+localidad,Rivera,Rivera,2022,F,0-4,1043
+localidad,Rivera,Rivera,2022,F,15-64,10948
+localidad,Rivera,Rivera,2022,F,5-14,2259
+localidad,Rivera,Rivera,2022,F,65+,3128
+localidad,Rivera,Rivera,2022,M,0-4,1043
+localidad,Rivera,Rivera,2022,M,15-64,10948
+localidad,Rivera,Rivera,2022,M,5-14,2259
+localidad,Rivera,Rivera,2022,M,65+,3128
+localidad,Rivera,Rivera,2023,F,0-4,1045
+localidad,Rivera,Rivera,2023,F,15-64,10976
+localidad,Rivera,Rivera,2023,F,5-14,2265
+localidad,Rivera,Rivera,2023,F,65+,3136
+localidad,Rivera,Rivera,2023,M,0-4,1045
+localidad,Rivera,Rivera,2023,M,15-64,10976
+localidad,Rivera,Rivera,2023,M,5-14,2265
+localidad,Rivera,Rivera,2023,M,65+,3136
+localidad,Rivera,Rivera,2024,F,0-4,1070
+localidad,Rivera,Rivera,2024,F,15-64,11238
+localidad,Rivera,Rivera,2024,F,5-14,2319
+localidad,Rivera,Rivera,2024,F,65+,3211
+localidad,Rivera,Rivera,2024,M,0-4,1070
+localidad,Rivera,Rivera,2024,M,15-64,11238
+localidad,Rivera,Rivera,2024,M,5-14,2319
+localidad,Rivera,Rivera,2024,M,65+,3211
+localidad,Mercedes,Soriano,2015,F,0-4,740
+localidad,Mercedes,Soriano,2015,F,15-64,7771
+localidad,Mercedes,Soriano,2015,F,5-14,1603
+localidad,Mercedes,Soriano,2015,F,65+,2220
+localidad,Mercedes,Soriano,2015,M,0-4,740
+localidad,Mercedes,Soriano,2015,M,15-64,7771
+localidad,Mercedes,Soriano,2015,M,5-14,1603
+localidad,Mercedes,Soriano,2015,M,65+,2220
+localidad,Mercedes,Soriano,2016,F,0-4,762
+localidad,Mercedes,Soriano,2016,F,15-64,8000
+localidad,Mercedes,Soriano,2016,F,5-14,1651
+localidad,Mercedes,Soriano,2016,F,65+,2286
+localidad,Mercedes,Soriano,2016,M,0-4,762
+localidad,Mercedes,Soriano,2016,M,15-64,8000
+localidad,Mercedes,Soriano,2016,M,5-14,1651
+localidad,Mercedes,Soriano,2016,M,65+,2286
+localidad,Mercedes,Soriano,2017,F,0-4,759
+localidad,Mercedes,Soriano,2017,F,15-64,7966
+localidad,Mercedes,Soriano,2017,F,5-14,1644
+localidad,Mercedes,Soriano,2017,F,65+,2276
+localidad,Mercedes,Soriano,2017,M,0-4,759
+localidad,Mercedes,Soriano,2017,M,15-64,7966
+localidad,Mercedes,Soriano,2017,M,5-14,1644
+localidad,Mercedes,Soriano,2017,M,65+,2276
+localidad,Mercedes,Soriano,2018,F,0-4,768
+localidad,Mercedes,Soriano,2018,F,15-64,8059
+localidad,Mercedes,Soriano,2018,F,5-14,1663
+localidad,Mercedes,Soriano,2018,F,65+,2303
+localidad,Mercedes,Soriano,2018,M,0-4,768
+localidad,Mercedes,Soriano,2018,M,15-64,8059
+localidad,Mercedes,Soriano,2018,M,5-14,1663
+localidad,Mercedes,Soriano,2018,M,65+,2303
+localidad,Mercedes,Soriano,2019,F,0-4,772
+localidad,Mercedes,Soriano,2019,F,15-64,8104
+localidad,Mercedes,Soriano,2019,F,5-14,1672
+localidad,Mercedes,Soriano,2019,F,65+,2315
+localidad,Mercedes,Soriano,2019,M,0-4,772
+localidad,Mercedes,Soriano,2019,M,15-64,8104
+localidad,Mercedes,Soriano,2019,M,5-14,1672
+localidad,Mercedes,Soriano,2019,M,65+,2315
+localidad,Mercedes,Soriano,2020,F,0-4,786
+localidad,Mercedes,Soriano,2020,F,15-64,8256
+localidad,Mercedes,Soriano,2020,F,5-14,1704
+localidad,Mercedes,Soriano,2020,F,65+,2359
+localidad,Mercedes,Soriano,2020,M,0-4,786
+localidad,Mercedes,Soriano,2020,M,15-64,8256
+localidad,Mercedes,Soriano,2020,M,5-14,1704
+localidad,Mercedes,Soriano,2020,M,65+,2359
+localidad,Mercedes,Soriano,2021,F,0-4,793
+localidad,Mercedes,Soriano,2021,F,15-64,8325
+localidad,Mercedes,Soriano,2021,F,5-14,1718
+localidad,Mercedes,Soriano,2021,F,65+,2379
+localidad,Mercedes,Soriano,2021,M,0-4,793
+localidad,Mercedes,Soriano,2021,M,15-64,8325
+localidad,Mercedes,Soriano,2021,M,5-14,1718
+localidad,Mercedes,Soriano,2021,M,65+,2379
+localidad,Mercedes,Soriano,2022,F,0-4,804
+localidad,Mercedes,Soriano,2022,F,15-64,8439
+localidad,Mercedes,Soriano,2022,F,5-14,1741
+localidad,Mercedes,Soriano,2022,F,65+,2411
+localidad,Mercedes,Soriano,2022,M,0-4,804
+localidad,Mercedes,Soriano,2022,M,15-64,8439
+localidad,Mercedes,Soriano,2022,M,5-14,1741
+localidad,Mercedes,Soriano,2022,M,65+,2411
+localidad,Mercedes,Soriano,2023,F,0-4,809
+localidad,Mercedes,Soriano,2023,F,15-64,8497
+localidad,Mercedes,Soriano,2023,F,5-14,1753
+localidad,Mercedes,Soriano,2023,F,65+,2428
+localidad,Mercedes,Soriano,2023,M,0-4,809
+localidad,Mercedes,Soriano,2023,M,15-64,8497
+localidad,Mercedes,Soriano,2023,M,5-14,1753
+localidad,Mercedes,Soriano,2023,M,65+,2428
+localidad,Mercedes,Soriano,2024,F,0-4,813
+localidad,Mercedes,Soriano,2024,F,15-64,8531
+localidad,Mercedes,Soriano,2024,F,5-14,1760
+localidad,Mercedes,Soriano,2024,F,65+,2438
+localidad,Mercedes,Soriano,2024,M,0-4,813
+localidad,Mercedes,Soriano,2024,M,15-64,8531
+localidad,Mercedes,Soriano,2024,M,5-14,1760
+localidad,Mercedes,Soriano,2024,M,65+,2438
+localidad,Dolores,Soriano,2015,F,0-4,316
+localidad,Dolores,Soriano,2015,F,15-64,3318
+localidad,Dolores,Soriano,2015,F,5-14,685
+localidad,Dolores,Soriano,2015,F,65+,948
+localidad,Dolores,Soriano,2015,M,0-4,316
+localidad,Dolores,Soriano,2015,M,15-64,3318
+localidad,Dolores,Soriano,2015,M,5-14,685
+localidad,Dolores,Soriano,2015,M,65+,948
+localidad,Dolores,Soriano,2016,F,0-4,318
+localidad,Dolores,Soriano,2016,F,15-64,3343
+localidad,Dolores,Soriano,2016,F,5-14,690
+localidad,Dolores,Soriano,2016,F,65+,955
+localidad,Dolores,Soriano,2016,M,0-4,318
+localidad,Dolores,Soriano,2016,M,15-64,3343
+localidad,Dolores,Soriano,2016,M,5-14,690
+localidad,Dolores,Soriano,2016,M,65+,955
+localidad,Dolores,Soriano,2017,F,0-4,317
+localidad,Dolores,Soriano,2017,F,15-64,3328
+localidad,Dolores,Soriano,2017,F,5-14,687
+localidad,Dolores,Soriano,2017,F,65+,951
+localidad,Dolores,Soriano,2017,M,0-4,317
+localidad,Dolores,Soriano,2017,M,15-64,3328
+localidad,Dolores,Soriano,2017,M,5-14,687
+localidad,Dolores,Soriano,2017,M,65+,951
+localidad,Dolores,Soriano,2018,F,0-4,320
+localidad,Dolores,Soriano,2018,F,15-64,3356
+localidad,Dolores,Soriano,2018,F,5-14,692
+localidad,Dolores,Soriano,2018,F,65+,959
+localidad,Dolores,Soriano,2018,M,0-4,320
+localidad,Dolores,Soriano,2018,M,15-64,3356
+localidad,Dolores,Soriano,2018,M,5-14,692
+localidad,Dolores,Soriano,2018,M,65+,959
+localidad,Dolores,Soriano,2019,F,0-4,328
+localidad,Dolores,Soriano,2019,F,15-64,3444
+localidad,Dolores,Soriano,2019,F,5-14,711
+localidad,Dolores,Soriano,2019,F,65+,984
+localidad,Dolores,Soriano,2019,M,0-4,328
+localidad,Dolores,Soriano,2019,M,15-64,3444
+localidad,Dolores,Soriano,2019,M,5-14,711
+localidad,Dolores,Soriano,2019,M,65+,984
+localidad,Dolores,Soriano,2020,F,0-4,328
+localidad,Dolores,Soriano,2020,F,15-64,3444
+localidad,Dolores,Soriano,2020,F,5-14,711
+localidad,Dolores,Soriano,2020,F,65+,984
+localidad,Dolores,Soriano,2020,M,0-4,328
+localidad,Dolores,Soriano,2020,M,15-64,3444
+localidad,Dolores,Soriano,2020,M,5-14,711
+localidad,Dolores,Soriano,2020,M,65+,984
+localidad,Dolores,Soriano,2021,F,0-4,331
+localidad,Dolores,Soriano,2021,F,15-64,3477
+localidad,Dolores,Soriano,2021,F,5-14,717
+localidad,Dolores,Soriano,2021,F,65+,993
+localidad,Dolores,Soriano,2021,M,0-4,331
+localidad,Dolores,Soriano,2021,M,15-64,3477
+localidad,Dolores,Soriano,2021,M,5-14,717
+localidad,Dolores,Soriano,2021,M,65+,993
+localidad,Dolores,Soriano,2022,F,0-4,339
+localidad,Dolores,Soriano,2022,F,15-64,3558
+localidad,Dolores,Soriano,2022,F,5-14,734
+localidad,Dolores,Soriano,2022,F,65+,1016
+localidad,Dolores,Soriano,2022,M,0-4,339
+localidad,Dolores,Soriano,2022,M,15-64,3558
+localidad,Dolores,Soriano,2022,M,5-14,734
+localidad,Dolores,Soriano,2022,M,65+,1016
+localidad,Dolores,Soriano,2023,F,0-4,341
+localidad,Dolores,Soriano,2023,F,15-64,3578
+localidad,Dolores,Soriano,2023,F,5-14,738
+localidad,Dolores,Soriano,2023,F,65+,1022
+localidad,Dolores,Soriano,2023,M,0-4,341
+localidad,Dolores,Soriano,2023,M,15-64,3578
+localidad,Dolores,Soriano,2023,M,5-14,738
+localidad,Dolores,Soriano,2023,M,65+,1022
+localidad,Dolores,Soriano,2024,F,0-4,339
+localidad,Dolores,Soriano,2024,F,15-64,3564
+localidad,Dolores,Soriano,2024,F,5-14,735
+localidad,Dolores,Soriano,2024,F,65+,1018
+localidad,Dolores,Soriano,2024,M,0-4,339
+localidad,Dolores,Soriano,2024,M,15-64,3564
+localidad,Dolores,Soriano,2024,M,5-14,735
+localidad,Dolores,Soriano,2024,M,65+,1018
