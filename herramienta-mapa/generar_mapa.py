@@ -11,7 +11,8 @@ D = os.path.join(AQUI, "datos")
 p = argparse.ArgumentParser()
 p.add_argument("--anual", default=os.path.join(D, "anual_SIMULADO.csv"))
 p.add_argument("--mensual", default=os.path.join(D, "mensual_SIMULADO.csv"), help="opcional: '' si no hay datos por mes")
-p.add_argument("--usuarios", default=os.path.join(D, "usuarios_SIMULADO.csv"))
+p.add_argument("--usuarios", default=os.path.join(D, "usuarios_SIMULADO.csv"),
+               help="denominador: usuarios ASSE (columna usuarios_asse) o población del censo (columna poblacion)")
 p.add_argument("--eventos", default=os.path.join(D, "eventos.csv"))
 p.add_argument("--localidades", default=os.path.join(D, "localidades.csv"))
 p.add_argument("--salida", default=os.path.join(AQUI, "mapa_agua_salud_SIMULADO.html"))
@@ -21,11 +22,12 @@ p.add_argument("--evento-inicial", default="E03")
 a = p.parse_args()
 
 COLS = {
-    "anual": ["criterio", "nivel", "area", "anio", "sexo", "edad", "evento", "registro", "n_especifico", "n_ampliado"],
+    "anual": ["criterio", "nivel", "area", "anio", "fecha", "sexo", "edad", "evento", "registro", "n_especifico", "n_ampliado"],
     "mensual": ["criterio", "nivel", "area", "anio", "mes", "evento", "registro", "n_especifico", "n_ampliado"],
     "usuarios": ["nivel", "area", "anio", "sexo", "edad", "usuarios_asse"],
+    "poblacion": ["nivel", "area", "anio", "sexo", "edad", "poblacion"],
 }
-OPCIONAL = {"n_ampliado", "registro"}
+OPCIONAL = {"n_ampliado", "registro", "fecha"}
 
 
 def leer(r):
@@ -45,7 +47,10 @@ def tabla(r, tipo):
         cab = {c.strip().lower(): c for c in lector.fieldnames}
         if "n_especifico" not in cab and "n" in cab:
             cab["n_especifico"] = cab["n"]
-        faltan = [c for c in COLS[tipo] if c not in cab and c not in OPCIONAL]
+        if tipo == "usuarios" and "usuarios_asse" not in cab and "poblacion" in cab:
+            tipo = "poblacion"   # población del censo como denominador
+        opc = OPCIONAL | ({"anio"} if tipo == "poblacion" or (tipo == "anual" and "fecha" in cab) else set())
+        faltan = [c for c in COLS[tipo] if c not in cab and c not in opc]
         if faltan:
             raise SystemExit("Faltan columnas en " + r + ": " + ", ".join(faltan))
         out = io.StringIO()
@@ -59,7 +64,8 @@ def tabla(r, tipo):
     return t
 
 
-meta = {"simulado": not a.reales, "fecha": datetime.date.today().isoformat(),
+# Con los datos simulados (que vienen por año) el mapa reparte los casos en días para probar el período por fecha.
+meta = {"simulado": not a.reales, "dias_simulados": not a.reales, "fecha": datetime.date.today().isoformat(),
         "fuente": a.fuente, "evento_inicial": a.evento_inicial}
 lineas = []
 for l in open(os.path.join(AQUI, "plantilla", "plantilla_mapa.html"), encoding="utf-8").read().split("\n"):

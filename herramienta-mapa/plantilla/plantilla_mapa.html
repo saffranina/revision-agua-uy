@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-UY">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,8 @@
   .controles { display:flex; flex-wrap:wrap; gap:10px 18px; padding:12px 22px; border-bottom:1px solid var(--linea); background:var(--fondo); font-size:13px; }
   .controles label { display:flex; flex-direction:column; gap:3px; color:var(--suave); }
   .controles select { font-size:13px; padding:4px 6px; min-width:110px; color:var(--tinta); }
+  .controles input.fecha { font-size:13px; padding:4px 6px; width:8.5em; color:var(--tinta); border:1px solid #999; border-radius:3px; }
+  .controles input.fecha.mala { border-color:var(--aviso); background:#fdecea; }
   .controles .chk { flex-direction:row; align-items:center; gap:6px; color:var(--tinta); align-self:flex-end; padding-bottom:4px; }
   .controles button { align-self:flex-end; font-size:13px; padding:5px 10px; border:1px solid #bbb; background:#fff; border-radius:4px; cursor:pointer; }
   main { display:flex; flex-wrap:wrap; gap:10px; padding:8px 14px 20px; }
@@ -41,7 +43,6 @@
   #serie-caja h2 { margin-bottom:2px; }
   #serie-caja .sub { text-align:center; color:var(--suave); font-size:12px; margin-bottom:4px; }
   #serie-caja a { color:#46039f; cursor:pointer; text-decoration:underline; }
-  .expu { color:#00796b; font-weight:bold; }
   .carga { margin:10px 22px 0; border:1px solid var(--linea); border-radius:6px; background:#f6f4fb; font-size:13px; }
   .carga summary { cursor:pointer; padding:8px 12px; font-weight:bold; color:#46039f; }
   .carga .cuerpo { padding:4px 14px 12px; }
@@ -60,6 +61,7 @@
   <h1>Agua y salud humana: eventos de atención en ASSE por departamento y localidad</h1>
   <p>Mapa interactivo basado en los mapas de consultas ASSE presentados en la plenaria y en la matriz del pedido a ASSE. Elija el evento, el período y el indicador. Haga clic en un departamento o una localidad para ver su evolución por año y por mes.</p>
 </header>
+<div class="aviso" id="aviso-censo" style="display:none"><b>Denominador: población del censo.</b> No se cargaron los usuarios de ASSE, así que las tasas se calculan sobre todos los habitantes. Como los casos son solo de ASSE, la tasa queda por debajo de la real, y la comparación entre áreas hay que tomarla con cuidado: la proporción de gente que se atiende en ASSE cambia mucho de un departamento a otro.</div>
 <div class="aviso" id="aviso-simulado" style="display:none"><b>DATOS SIMULADOS.</b> Las cifras de este archivo son ficticias y sirven solo para mostrar cómo se verá el mapa con los datos que se pidan a ASSE. No describen la realidad de ninguna localidad.</div>
 
 <details class="carga" id="panel-carga">
@@ -74,7 +76,7 @@
       <button id="carga-guardar" type="button">Guardar mapa con estos datos (.html)</button>
       <button id="carga-modelo" type="button">Descargar planilla modelo (Excel)</button>
     </div>
-    <div class="ayuda"><b>Formato de las planillas.</b> Obligatorias: casos por año (<i>criterio, nivel, area, anio, sexo, edad, evento, registro, n_especifico, n_ampliado</i>; si solo hay una columna <i>n</i>, se usa esa) y usuarios ASSE (<i>nivel, area, anio, sexo, edad, usuarios_asse</i>). Opcionales: casos por mes (<i>criterio, nivel, area, anio, mes, evento, registro, n_especifico, n_ampliado</i>), lista de eventos y lista de localidades. Se aceptan separador «;» o «,», nombres con mayúsculas o tildes, «Femenino/Masculino», miles con punto y conteos «&lt;5». Cada planilla se reconoce por sus columnas: el nombre del archivo no importa.</div>
+    <div class="ayuda"><b>Formato de las planillas.</b> Obligatorias: casos (<i>criterio, nivel, area, fecha</i> o <i>anio, sexo, edad, evento, registro, n_especifico, n_ampliado</i>; si solo hay una columna <i>n</i>, se usa esa) y un denominador: usuarios ASSE (<i>nivel, area, anio, sexo, edad, usuarios_asse</i>) o, si ASSE no los da, población del censo (<i>nivel, area, sexo, edad, poblacion</i>; con <i>anio</i> si hay más de un año). Con la <i>fecha</i> (día/mes/año, por ejemplo 15/03/2024) el período se elige por días; con solo el <i>anio</i>, por años. Registro: <i>policlinica</i> (consultas no urgentes) o <i>egreso</i>. Opcionales: casos por mes (<i>criterio, nivel, area, anio, mes, evento, registro, n_especifico, n_ampliado</i>), lista de eventos y lista de localidades. Se aceptan separador «;» o «,», nombres con mayúsculas o tildes, «Femenino/Masculino», miles con punto y conteos «&lt;5». Cada planilla se reconoce por sus columnas: el nombre del archivo no importa.</div>
     <div id="carga-estado"></div>
   </div>
 </details>
@@ -88,28 +90,24 @@
     <option value="ambos">Departamentos y localidades</option>
     <option value="departamento">Solo departamentos</option>
     <option value="localidad">Solo localidades</option></select></label>
-  <label>Desde <select id="sel-desde"></select></label>
-  <label>Hasta <select id="sel-hasta"></select></label>
+  <label>Desde <select id="sel-desde"></select><input type="text" id="fecha-desde" class="fecha" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" title="Día/mes/año, por ejemplo 15/03/2020" hidden></label>
+  <label>Hasta <select id="sel-hasta"></select><input type="text" id="fecha-hasta" class="fecha" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" title="Día/mes/año, por ejemplo 20/04/2020" hidden></label>
   <label>Sexo <select id="sel-sexo"><option value="">Todos</option><option value="F">Femenino</option><option value="M">Masculino</option></select></label>
   <label>Edad <select id="sel-edad"></select></label>
   <label>Registro <select id="sel-registro">
-    <option value="">Consultas y egresos</option>
-    <option value="consultas">Consultas (policlínica y urgencia/emergencia)</option>
-    <option value="policlinica">Policlínica, consultas no urgentes (HCEA)</option>
-    <option value="urgencia">Urgencia y emergencia (GeoSalud)</option>
-    <option value="egreso">Egresos hospitalarios (base de egresos de ASSE)</option></select></label>
+    <option value="policlinica">Consultas no urgentes (policlínica, HCEA)</option>
+    <option value="egreso">Egresos hospitalarios</option></select></label>
   <label>Códigos CIE-10 <select id="sel-codigos">
     <option value="especifico">Solo código específico</option>
     <option value="ampliado">Específico + ampliados y síntomas</option></select></label>
   <label>Indicador <select id="sel-ind">
     <option value="n">Frecuencia absoluta (n)</option>
-    <option value="tasa">Tasa cruda por 10.000 usuarios ASSE</option>
+    <option value="tasa" id="opt-tasa">Tasa cruda por 10.000 usuarios ASSE</option>
     <option value="tasa_est">Tasa estandarizada por edad (x 10.000)</option>
     <option value="rme">Razón observados / esperados (país = 1)</option>
     <option value="pct_amp">% captado solo por códigos ampliados</option></select></label>
   <label class="chk"><input type="checkbox" id="chk-duda" checked> Incluir localidades en duda</label>
   <label class="chk"><input type="checkbox" id="chk-cinco" checked> Ocultar conteos menores a 5</label>
-  <label class="chk"><input type="checkbox" id="chk-expo" checked> Marcar localidades con problema señalado para el contaminante</label>
   <button id="btn-png">Descargar imagen (PNG)</button>
   <button id="btn-csv">Descargar tabla (CSV)</button>
 </div>
@@ -245,40 +243,103 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   var LOC = {}; LOCS.forEach(function (l) { LOC[norm(l.localidad)] = l; });
   var DEP = {}; DEPTOS.forEach(function (d) { DEP[norm(d.nombre)] = d; });
 
-  var anios = {}, edades = {}, criterios = {}, sinArea = {};
+  var anios = {}, edades = {}, criterios = {}, sinArea = {}, REGS = {};
+  // Fechas como número de día (días desde 1/1/1970, en UTC: sin problemas de horario de verano)
+  function diaDe(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / 864e5); }
+  function leerFecha(v) { var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(v == null ? "" : v).trim()); return m ? diaDe(+m[1], +m[2], +m[3]) : NaN; }
+  function partes(t) { var d = new Date(t * 864e5); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }; }
+  function dos(x) { return ("0" + x).slice(-2); }
+  function iso(t) { var p = partes(t); return p.y + "-" + dos(p.m) + "-" + dos(p.d); }
+  function ddmm(t) { var p = partes(t); return dos(p.d) + "/" + dos(p.m) + "/" + p.y; }
   function leerN(v) { v = v == null ? "" : String(v); return /</.test(v) ? { n: 0, sup: 1 } : { n: +v || 0, sup: 0 }; }
   function prepN(f) {
     var e = leerN(f.n_especifico != null ? f.n_especifico : f.n), a = leerN(f.n_ampliado);
     f.ne = e.n; f.se = e.sup; f.na = a.n; f.sa = a.sup;
-    f.clave = norm(f.area); f.anio = +f.anio; f.registro = f.registro || "";
+    f.clave = norm(f.area); f.registro = f.registro || "";
+    f.dia = leerFecha(f.fecha); f.anio = isFinite(f.dia) ? partes(f.dia).y : parseInt(f.anio, 10);
     var conocido = f.nivel === "departamento" ? DEP[f.clave] : LOC[f.clave];
     if (!conocido) sinArea[f.nivel + ": " + f.area] = 1;
   }
-  FILAS.forEach(function (f) { prepN(f); anios[f.anio] = 1; if (f.edad) edades[f.edad] = 1; criterios[f.criterio] = 1; });
+  FILAS.forEach(function (f) { prepN(f); if (f.anio) anios[f.anio] = 1; if (f.edad) edades[f.edad] = 1; criterios[f.criterio] = 1; REGS[f.registro] = 1; });
+  FILAS = FILAS.filter(function (f) { return f.anio > 0; });
   MENS.forEach(function (f) { prepN(f); f.mes = +f.mes; });
-  // Denominadores: usuarios ASSE por nivel|área|año|sexo|edad
-  var DEN = {};
+  // Por día si todas las filas traen fecha; si no, por año.
+  var DIARIO = FILAS.length > 0 && FILAS.every(function (f) { return isFinite(f.dia); });
+  var HAY_REG = !!(REGS.policlinica || REGS.egreso);
+
+  // Series por evento|criterio|nivel|área|sexo|edad|registro con los casos ordenados por día y sumas acumuladas.
+  // Con datos por año, cada año queda en su 1 de enero.
+  var GL = (function () {
+    var G = {}, lista = [];
+    function grupo(f) {
+      var k = [f.evento, f.criterio, f.nivel, f.clave, f.sexo, f.edad, f.registro].join("|");
+      if (!G[k]) { G[k] = { evento: f.evento, criterio: f.criterio, nivel: f.nivel, clave: f.clave, area: f.area, sexo: f.sexo, edad: f.edad, registro: f.registro, m: {} }; lista.push(G[k]); }
+      return G[k];
+    }
+    function sumarEn(g, t, ne, na, se, sa) { var x = g.m[t] || (g.m[t] = [0, 0, 0, 0]); x[0] += ne; x[1] += na; x[2] += se; x[3] += sa; }
+    if (DIARIO) FILAS.forEach(function (f) { sumarEn(grupo(f), f.dia, f.ne, f.na, f.se, f.sa); });
+    else if (META.dias_simulados && FILAS.length) {
+      // SOLO PARA LOS DATOS SIMULADOS: reparte cada año en días (con la estacionalidad de la tabla mensual)
+      // para poder probar el período por fecha. Con datos reales nunca se inventan fechas.
+      var semilla = 18122026;
+      var azar = function () { semilla |= 0; semilla = semilla + 0x6D2B79F5 | 0; var t = Math.imul(semilla ^ semilla >>> 15, 1 | semilla);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      var pesos = {};
+      MENS.forEach(function (f) { var k = [f.nivel, f.clave, f.anio, f.evento, f.registro].join("|");
+        (pesos[k] = pesos[k] || [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])[f.mes - 1] += f.ne + f.na + 0.5; });
+      var plano = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
+      FILAS.forEach(function (f) {
+        var g = grupo(f), w = pesos[[f.nivel, f.clave, f.anio, f.evento, f.registro].join("|")] || plano, tot = 0, ac = [];
+        w.forEach(function (x) { tot += x; ac.push(tot); });
+        function unDia() { var u = azar() * tot, m = 0; while (m < 11 && u >= ac[m]) m++;
+          var largo = new Date(Date.UTC(f.anio, m + 1, 0)).getUTCDate(); return diaDe(f.anio, m + 1, 1 + Math.floor(azar() * largo)); }
+        for (var i = 0; i < f.ne; i++) sumarEn(g, unDia(), 1, 0, 0, 0);
+        for (i = 0; i < f.na; i++) sumarEn(g, unDia(), 0, 1, 0, 0);
+        if (f.se || f.sa) sumarEn(g, diaDe(f.anio, 7, 1), 0, 0, f.se, f.sa);
+      });
+      DIARIO = true;
+    } else FILAS.forEach(function (f) { sumarEn(grupo(f), diaDe(f.anio, 1, 1), f.ne, f.na, f.se, f.sa); });
+    lista.forEach(function (g) {
+      var ts = Object.keys(g.m).map(Number).sort(function (a, b) { return a - b; }), n = ts.length;
+      g.t = new Int32Array(ts); g.mes = new Uint8Array(n);
+      g.cne = new Float64Array(n + 1); g.cna = new Float64Array(n + 1); g.cse = new Float64Array(n + 1); g.csa = new Float64Array(n + 1);
+      ts.forEach(function (t, i) { var x = g.m[t]; g.mes[i] = partes(t).m;
+        g.cne[i + 1] = g.cne[i] + x[0]; g.cna[i + 1] = g.cna[i] + x[1]; g.cse[i + 1] = g.cse[i] + x[2]; g.csa[i + 1] = g.csa[i] + x[3]; });
+      delete g.m;
+    });
+    return lista;
+  })();
+  function desde(arr, x) { var lo = 0, hi = arr.length; while (lo < hi) { var m = (lo + hi) >> 1; if (arr[m] < x) lo = m + 1; else hi = m; } return lo; }
+  // Casos de un grupo entre los días t0 y t1 (inclusive)
+  function sumar(g, t0, t1) { var i = desde(g.t, t0), j = desde(g.t, t1 + 1);
+    return { ne: g.cne[j] - g.cne[i], na: g.cna[j] - g.cna[i], se: g.cse[j] - g.cse[i], sa: g.csa[j] - g.csa[i] }; }
+  var T_MIN = Infinity, T_MAX = -Infinity;
+  GL.forEach(function (g) { if (g.t.length) { T_MIN = Math.min(T_MIN, g.t[0]); T_MAX = Math.max(T_MAX, g.t[g.t.length - 1]); } });
+  // Denominadores por nivel|área|año|sexo|edad: usuarios ASSE o, si no hay, población del censo.
+  // Si el denominador tiene un solo año (por ejemplo el censo 2023), se usa para todos los años.
+  var CENSO = USU.length > 0 && USU[0].usuarios_asse == null && USU[0].poblacion != null;
+  var POB = CENSO ? { corto: "habitantes", ficha: "Habitantes (censo)", anio: "habitantes-año", prom: "Habitantes (prom.)", tabAnio: "Habitantes-año", fuente: "población del censo" }
+                  : { corto: "usuarios ASSE", ficha: "Usuarios ASSE", anio: "usuarios-año ASSE", prom: "Usuarios ASSE (prom.)", tabAnio: "Usuarios-año ASSE", fuente: "usuarios ASSE" };
+  var DEN = {}, ANIOS_DEN = {};
   USU.forEach(function (u) {
-    var k = u.nivel + "|" + norm(u.area) + "|" + (+u.anio) + "|" + u.sexo + "|" + u.edad;
-    DEN[k] = (DEN[k] || 0) + (+u.usuarios_asse || 0); anios[+u.anio] = 1; if (u.edad) edades[u.edad] = 1;
+    var y = parseInt(u.anio, 10); y = y > 0 ? y : "*"; ANIOS_DEN[y] = 1;
+    var k = u.nivel + "|" + norm(u.area) + "|" + y + "|" + u.sexo + "|" + u.edad;
+    DEN[k] = (DEN[k] || 0) + (+(CENSO ? u.poblacion : u.usuarios_asse) || 0); if (u.edad) edades[u.edad] = 1;
   });
+  var DEN_FIJO = Object.keys(ANIOS_DEN).length === 1 ? Object.keys(ANIOS_DEN)[0] : null;
+  if (!FILAS.length) Object.keys(ANIOS_DEN).forEach(function (y) { if (y !== "*") anios[y] = 1; });
+  function kDen(nivel, clave, y, s, e) { return nivel + "|" + clave + "|" + (DEN_FIJO || y) + "|" + s + "|" + e; }
   var SEXOS_D = {}, EDADES_D = {};
   USU.forEach(function (u) { SEXOS_D[u.sexo] = 1; EDADES_D[u.edad] = 1; });
   function usuarios(nivel, clave, anio, sexo, edad) {
     var t = 0;
     Object.keys(SEXOS_D).forEach(function (s) { if (sexo && s !== sexo) return;
       Object.keys(EDADES_D).forEach(function (e) { if (edad && e !== edad) return;
-        t += DEN[nivel + "|" + clave + "|" + anio + "|" + s + "|" + e] || 0; }); });
+        t += DEN[kDen(nivel, clave, anio, s, e)] || 0; }); });
     return t;
   }
-  function regOK(f, reg) {
-    if (!reg) return true;
-    if (reg === "consultas") return f.registro === "policlinica" || f.registro === "urgencia" || f.registro === "consulta";
-    if (reg === "policlinica" || reg === "urgencia") return f.registro === reg;
-    return f.registro === reg;
-  }
+  function regOK(f, reg) { return !HAY_REG || f.registro === reg; }
   function nDe(f) { var amp = $("sel-codigos").value === "ampliado"; return { n: f.ne + (amp ? f.na : 0), sup: f.se + (amp ? f.sa : 0) }; }
-  function contamina(loc, ev) { return !!(loc && ev && loc.contaminantes && norm(loc.contaminantes).split(";").map(function (x) { return x.trim(); }).indexOf(norm(ev.contaminante)) >= 0); }
   anios = Object.keys(anios).map(Number).sort();
   edades = Object.keys(edades).sort(function (a, b) { return parseInt(a) - parseInt(b); });
 
@@ -298,17 +359,62 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     [$("sel-desde"), $("sel-hasta")].forEach(function (s) { var o = document.createElement("option"); o.value = a; o.textContent = a; s.appendChild(o); });
   });
   $("sel-hasta").value = anios[anios.length - 1];
+  if (DIARIO) {
+    [$("sel-desde"), $("sel-hasta")].forEach(function (s) { s.hidden = true; });
+    $("fecha-desde").value = ddmm(T_MIN); $("fecha-hasta").value = ddmm(T_MAX);
+    [$("fecha-desde"), $("fecha-hasta")].forEach(function (s) {
+      s.hidden = false; s.dataset.dia = leerDMA(s.value);
+      s.addEventListener("input", function (e) {   // agrega las barras mientras se escribe: 15 -> 15/ -> 15/03/
+        if (e.inputType && e.inputType.indexOf("delete") === 0) return;
+        var v = s.value.replace(/\/\//g, "/");
+        if (/^\d{2}$/.test(v) || /^\d{1,2}\/\d{2}$/.test(v)) v += "/";
+        if (v !== s.value) s.value = v;
+      });
+      s.addEventListener("change", function () {
+        var t = leerDMA(s.value);
+        if (!isFinite(t)) { s.classList.add("mala"); return; }
+        t = Math.max(T_MIN, Math.min(T_MAX, t)); s.classList.remove("mala"); s.dataset.dia = t; s.value = ddmm(t);
+      });
+    });
+  }
+  // Fecha escrita como día/mes/año (también acepta - o . y año de 2 cifras)
+  function leerDMA(v) {
+    var m = /^\s*(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})\s*$/.exec(String(v || "")); if (!m) return NaN;
+    var y = +m[3] < 100 ? 2000 + +m[3] : +m[3], t = diaDe(y, +m[2], +m[1]), p = partes(t);
+    return p.y === y && p.m === +m[2] && p.d === +m[1] ? t : NaN;
+  }
+  // Período elegido, en días (con datos por año: del 1/1 del primer año al 31/12 del último)
+  function periodo() {
+    var a, b;
+    if (DIARIO) {
+      a = +$("fecha-desde").dataset.dia; b = +$("fecha-hasta").dataset.dia;   // última fecha válida escrita
+      if (!isFinite(a)) a = T_MIN; if (!isFinite(b)) b = T_MAX; if (a > b) { var t = a; a = b; b = t; }
+      a = Math.max(a, T_MIN); b = Math.min(b, T_MAX); if (a > b) b = a;
+      return { t0: a, t1: b, y0: partes(a).y, y1: partes(b).y, txt: a === b ? ddmm(a) : ddmm(a) + " al " + ddmm(b), ini: iso(a), fin: iso(b) };
+    }
+    var d0 = +$("sel-desde").value, d1 = +$("sel-hasta").value; if (d0 > d1) { var u = d0; d0 = d1; d1 = u; }
+    return { t0: diaDe(d0, 1, 1), t1: diaDe(d1, 12, 31), y0: d0, y1: d1, txt: d0 === d1 ? String(d0) : d0 + "–" + d1, ini: String(d0), fin: String(d1) };
+  }
+  // Parte de cada año que cae dentro del período (1 = el año completo)
+  function fracciones(P) {
+    var out = [];
+    for (var y = P.y0; y <= P.y1; y++) { var i = diaDe(y, 1, 1), f = diaDe(y, 12, 31);
+      out.push([y, (Math.min(f, P.t1) - Math.max(i, P.t0) + 1) / (f - i + 1)]); }
+    return out;
+  }
+  if (CENSO) { $("aviso-censo").style.display = "block"; $("opt-tasa").textContent = "Tasa cruda por 10.000 habitantes"; }
+  if (!LOCS.some(function (l) { return l.estado && l.estado !== "seleccionada"; })) $("chk-duda").parentNode.style.display = "none";
   var oe = document.createElement("option"); oe.value = ""; oe.textContent = "Todas"; $("sel-edad").appendChild(oe);
   edades.forEach(function (e) { var o = document.createElement("option"); o.value = e; o.textContent = e + " años"; $("sel-edad").appendChild(o); });
   Array.prototype.forEach.call($("sel-criterio").options, function (o) { if (!criterios[o.value]) o.disabled = true; });
   if (!criterios[$("sel-criterio").value]) $("sel-criterio").value = Object.keys(criterios)[0];
   if (META.evento_inicial && EV[META.evento_inicial]) $("sel-evento").value = META.evento_inicial;
   function ajustarRegistro() {
+    if (!HAY_REG) { $("sel-registro").disabled = true; return; }
     var e = EV[$("sel-evento").value], r = e && e.registro ? norm(e.registro) : "";
     var cons = !r || r.indexOf("CONSULTA") >= 0, egr = !r || r.indexOf("EGRESO") >= 0;
-    Array.prototype.forEach.call($("sel-registro").options, function (o) {
-      o.disabled = (o.value === "egreso" && !egr) || (o.value !== "" && o.value !== "egreso" && !cons); });
-    if ($("sel-registro").selectedOptions[0].disabled) $("sel-registro").value = "";
+    Array.prototype.forEach.call($("sel-registro").options, function (o) { o.disabled = o.value === "egreso" ? !egr : !cons; });
+    if ($("sel-registro").selectedOptions[0].disabled) $("sel-registro").value = cons ? "policlinica" : "egreso";
   }
   ajustarRegistro();
   $("sel-evento").addEventListener("change", ajustarRegistro);
@@ -337,8 +443,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     return [lo, hi];
   }
   function calcular() {
-    var ev = $("sel-evento").value, crit = $("sel-criterio").value, d0 = +$("sel-desde").value, d1 = +$("sel-hasta").value;
-    if (d0 > d1) { var t = d0; d0 = d1; d1 = t; }
+    var ev = $("sel-evento").value, crit = $("sel-criterio").value, P = periodo(), FR = fracciones(P), sumFr = 0;
+    FR.forEach(function (x) { sumFr += x[1]; });
     var sexo = $("sel-sexo").value, edad = $("sel-edad").value, duda = $("chk-duda").checked, reg = $("sel-registro").value;
     var personas = (EV[ev] && EV[ev].tipo_conteo === "personas");
     var hayAmp = !!(EV[ev] && EV[ev].cie10_ampliados);
@@ -349,19 +455,19 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       return areas[k] || (areas[k] = { nivel: nivel, clave: clave, nombre: nombre, n: 0, sup: 0, nEsp: 0, nAmp: 0, ns: {}, ds: {} }); }
     // todas las áreas con denominador aparecen, aunque tengan n = 0
     USU.forEach(function (u) { area(u.nivel, norm(u.area), u.area); });
-    FILAS.forEach(function (f) {
-      if (f.evento !== ev || f.criterio !== crit || f.anio < d0 || f.anio > d1) return;
-      if (sexo && f.sexo !== sexo) return; if (edad && f.edad !== edad) return; if (!regOK(f, reg)) return;
-      var a = area(f.nivel, f.clave, f.area), x = nDe(f);
-      a.n += x.n; a.sup += x.sup; a.nEsp += f.ne; a.nAmp += f.na;
-      var k = f.sexo + "|" + f.edad; a.ns[k] = (a.ns[k] || 0) + x.n;
+    GL.forEach(function (g) {
+      if (g.evento !== ev || g.criterio !== crit) return;
+      if (sexo && g.sexo !== sexo) return; if (edad && g.edad !== edad) return; if (!regOK(g, reg)) return;
+      var c = sumar(g, P.t0, P.t1); if (!(c.ne || c.na || c.se || c.sa)) return;
+      var a = area(g.nivel, g.clave, g.area), x = nDe(c);
+      a.n += x.n; a.sup += x.sup; a.nEsp += c.ne; a.nAmp += c.na;
+      var k = g.sexo + "|" + g.edad; a.ns[k] = (a.ns[k] || 0) + x.n;
     });
-    var nAnios = d1 - d0 + 1;
     var lista = Object.keys(areas).map(function (k) {
       var a = areas[k], suma = 0;
       SX.forEach(function (s) { ED.forEach(function (e) {
-        var d = 0; for (var y = d0; y <= d1; y++) d += DEN[a.nivel + "|" + a.clave + "|" + y + "|" + s + "|" + e] || 0;
-        if (personas) d /= nAnios;
+        var d = 0; FR.forEach(function (x) { d += (DEN[kDen(a.nivel, a.clave, x[0], s, e)] || 0) * x[1]; });
+        if (personas) d /= sumFr;
         a.ds[s + "|" + e] = d; suma += d; }); });
       a.den = suma;
       a.tasa = a.den > 0 ? a.n / a.den * 10000 : NaN;
@@ -379,7 +485,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       Object.keys(a.ns).forEach(function (k) { refN[k] = (refN[k] || 0) + a.ns[k]; }); });
     ED.forEach(function (e) { Wtot += pesoE[e] || 0; });
     lista.forEach(function (a) {
-      // Tasa estandarizada por edad (método directo; estándar: usuarios ASSE del país en el período)
+      // Tasa estandarizada por edad (método directo; estándar: denominador de todo el país en el período)
       var W = 0, dsr = 0, v = 0, O = 0;
       ED.forEach(function (e) {
         var ne = 0, de = 0; SX.forEach(function (s) { ne += a.ns[s + "|" + e] || 0; de += a.ds[s + "|" + e] || 0; });
@@ -397,7 +503,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       a.rme = a.esp > 0 ? Ob / a.esp : NaN;
       var ir = icPois(Ob); a.rmeIC = a.esp > 0 ? [ir[0] / a.esp, ir[1] / a.esp] : [NaN, NaN];
     });
-    return { lista: lista, personas: personas, ev: EV[ev], d0: d0, d1: d1, crit: crit, sexo: sexo, edad: edad, reg: reg, cod: $("sel-codigos").value, hayAmp: hayAmp };
+    return { lista: lista, personas: personas, ev: EV[ev], P: P, d0: P.y0, d1: P.y1, crit: crit, sexo: sexo, edad: edad, reg: reg, cod: $("sel-codigos").value, hayAmp: hayAmp };
   }
   var IND = {
     n: { ley: "n", dec: 0 }, tasa: { ley: "x 10.000", dec: 1 }, tasa_est: { ley: "x 10.000 (estand.)", dec: 1 },
@@ -423,10 +529,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function mostrarTip(ev, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (ev.clientX + 14) + "px"; tip.style.top = (ev.clientY + 10) + "px"; }
   function ocultarTip() { tip.style.display = "none"; }
   function fichaHTML(a, r) {
-    var unidad = r.personas ? "personas por 10.000 usuarios (promedio del período)" : "registros por 10.000 usuarios-año";
+    var unidad = r.personas ? "personas por 10.000 " + POB.corto + " (promedio del período)" : "registros por 10.000 " + POB.anio;
     return "<b>" + a.nombre + "</b>" + (a.nivel === "localidad" && a.loc ? " (" + a.loc.departamento + (a.loc.estado !== "seleccionada" ? ", en duda" : "") + ")" : "") +
       "<br>n = " + textoN(a) + (r.personas ? " personas" : " registros") +
-      "<br>Usuarios ASSE: " + fmt(a.den, 0) + "<br>" + fmt(a.tasa, 1) + " " + unidad +
+      "<br>" + POB.ficha + ": " + fmt(a.den, 0) + "<br>" + fmt(a.tasa, 1) + " " + unidad +
       (oculto(a) ? "" :
         (isFinite(a.tasa) ? " (IC95% " + textoIC(a.tasaIC, 1) + ")" : "") +
         (isFinite(a.est) ? "<br>Estandarizada por edad: " + fmt(a.est, 1) + " (IC95% " + textoIC(a.estIC, 1) + ")" : "") +
@@ -434,7 +540,6 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         (isFinite(a.pct) ? "<br>Captado solo por códigos ampliados: " + fmt(a.pct, 1) + "%" : "")) +
       (a.sup ? "<br><i>* incluye celdas menores a 5 que no se suman</i>" : "") +
       (a.nivel === "localidad" && a.loc && a.loc.problemas_senalados ? "<br><br><b>Problemas señalados (13/11):</b> " + a.loc.problemas_senalados : "") +
-      (a.nivel === "localidad" && contamina(a.loc, r.ev) ? "<br><span style='color:#7fe0d0'>Tiene problema señalado para " + r.ev.contaminante.toLowerCase() + "</span>" : "") +
       (a.nivel === "localidad" && a.loc && a.loc.fuente_coordenada === "aproximada" ? "<br><i>Ubicación aproximada del punto</i>" : "") +
       "<br><i>Clic para ver la evolución</i>";
   }
@@ -449,16 +554,16 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var sub = el("text", { x: 24, y: 64, "font-size": 15, "font-family": "Helvetica, Arial, sans-serif", fill: "#333" }, svg);
     var indTxt = {
       n: r.personas ? "Frecuencia absoluta de personas únicas con diagnóstico registrado" : "Frecuencia absoluta de registros del diagnóstico",
-      tasa: r.personas ? "Personas únicas con diagnóstico por 10.000 usuarios ASSE" : "Registros del diagnóstico por 10.000 usuarios-año ASSE",
-      tasa_est: "Tasa estandarizada por edad por 10.000 usuarios ASSE" + (r.edad ? " (un solo grupo de edad: igual a la cruda)" : ""),
+      tasa: r.personas ? "Personas únicas con diagnóstico por 10.000 " + POB.corto : "Registros del diagnóstico por 10.000 " + POB.anio,
+      tasa_est: "Tasa estandarizada por edad por 10.000 " + POB.corto + (r.edad ? " (un solo grupo de edad: igual a la cruda)" : ""),
       rme: "Casos observados / esperados según las tasas del país por edad y sexo",
       pct_amp: "% de los casos captado solo por códigos ampliados y de síntomas" + (r.hayAmp ? "" : " (este evento no tiene ampliados)")
     }[ind];
-    sub.textContent = indTxt + " · " + (r.d0 === r.d1 ? r.d0 : r.d0 + "–" + r.d1) + " · " + (r.crit === "residencia" ? "por residencia" : "por unidad ejecutora") +
+    sub.textContent = indTxt + " · " + r.P.txt + " · " + (r.crit === "residencia" ? "por residencia" : "por unidad ejecutora") +
       (r.sexo ? " · sexo " + r.sexo : "") + (r.edad ? " · " + r.edad + " años" : "");
     var sub2 = el("text", { x: 24, y: 82, "font-size": 13, "font-family": "Helvetica, Arial, sans-serif", fill: "#555" }, svg);
     var sinAmp = r.ev && !r.ev.cie10_ampliados;
-    sub2.textContent = "Registro: " + (r.reg === "" && r.ev && r.ev.registro ? "todo lo pedido (" + r.ev.registro + ")" : textoRegistro(r.reg)) +
+    sub2.textContent = "Registro: " + textoRegistro(r.reg) +
       " · Códigos: " + (r.cod === "ampliado" && !sinAmp ? "específico + ampliados y síntomas" : "solo específico" + (sinAmp ? " (no hay ampliados)" : "")) +
       (r.ev ? " · CIE-10 " + r.ev.cie10 + (r.cod === "ampliado" && r.ev.cie10_ampliados ? " + " + r.ev.cie10_ampliados : "") : "");
 
@@ -493,7 +598,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (verLoc && locs.length) {
       var vl = locs.map(function (a) { return valor(a, ind); }).filter(isFinite);
       var maxL = vl.length ? Math.max.apply(null, vl) : 1;
-      var gL = el("g", {}, svg), etiquetasLoc = [], hayExpo = false;
+      var gL = el("g", {}, svg), etiquetasLoc = [];
       locs.sort(function (a, b) { return (valor(b, ind) || 0) - (valor(a, ind) || 0); }).forEach(function (a) {
         if (!a.loc) return;
         var xy = proy(+a.loc.lon, +a.loc.lat), v = valor(a, ind);
@@ -501,45 +606,37 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         var c = el("circle", { cx: xy[0], cy: xy[1], r: rad, fill: isFinite(v) ? colorPlasma(maxL > 0 ? v / maxL : 0) : "#bbbbbb", "fill-opacity": 0.95,
           stroke: "#111", "stroke-width": 1.6, "class": "loc" }, gL);
         if (a.loc.estado !== "seleccionada") c.setAttribute("stroke-dasharray", "3,2");
-        if ($("chk-expo").checked && contamina(a.loc, r.ev)) {
-          el("circle", { cx: xy[0], cy: xy[1], r: rad + 4, fill: "none", stroke: "#00796b", "stroke-width": 3, "pointer-events": "none" }, gL);
-          hayExpo = true;
-        }
         c.addEventListener("mousemove", function (e) { mostrarTip(e, fichaHTML(a, r)); }); c.addEventListener("mouseleave", ocultarTip);
         c.addEventListener("click", function () { SEL = { nivel: a.nivel, clave: a.clave, nombre: a.nombre }; serie(); });
         etiquetasLoc.push([a.nombre, xy[0] + rad + 3, xy[1] + 4]);
       });
       etiquetasLoc.forEach(function (e) { texto(gL, e[0], e[1], e[2], { size: 12, bold: true, fill: "#111111", halo: "#ffffff", haloW: 3 }); });
       leyenda(X0 + MW + 30, verDep ? 250 : 470, maxL, IND[ind].ley, "Localidades (círculos)", false, IND[ind].dec);
-      if (hayExpo) {
-        var yA = 160, xA = X0 + MW + 30;
-        el("circle", { cx: xA + 9, cy: yA - 5, r: 8, fill: "none", stroke: "#00796b", "stroke-width": 3 }, svg);
-        texto(svg, "Problema de agua señalado para", xA + 24, yA - 8, { size: 11, fill: "#00796b" });
-        texto(svg, (r.ev ? r.ev.contaminante.toLowerCase() : ""), xA + 24, yA + 5, { size: 11, fill: "#00796b" });
-      }
     }
     if (META.simulado) {
       var w = el("text", { x: X0 + MW / 2, y: Y0 + MH / 2, "text-anchor": "middle", "font-size": 54, "font-weight": "bold", "font-family": "Helvetica, Arial, sans-serif",
         fill: "#b3261e", "fill-opacity": 0.16, transform: "rotate(-28 " + (X0 + MW / 2) + " " + (Y0 + MH / 2) + ")", "pointer-events": "none" }, svg);
       w.textContent = "DATOS SIMULADOS";
     }
-    var pie = el("text", { x: 24, y: H - 14, "font-size": 11, "font-family": "Helvetica, Arial, sans-serif", fill: "#333" }, svg);
-    pie.textContent = notaPie(r) + (META.simulado ? " DATOS SIMULADOS, NO REALES." : "");
+    var pie = el("text", { x: 24, y: H - 28, "font-size": 11, "font-family": "Helvetica, Arial, sans-serif", fill: "#333" }, svg);
+    pie.textContent = notaPie(r);
+    var pie2 = el("text", { x: 24, y: H - 12, "font-size": 11, "font-family": "Helvetica, Arial, sans-serif", fill: "#333" }, svg);
+    pie2.textContent = "Tasas por 10.000." + (CENSO ? " Casos de ASSE sobre población total: la tasa queda por debajo de la real." : "") + (META.simulado ? " DATOS SIMULADOS, NO REALES." : "");
     tablas(r, ind, deps, locs, verDep, verLoc);
     serie();
-    $("pie").innerHTML = notaPie(r) + "<br>Límites departamentales: Natural Earth (dominio público). " +
+    $("pie").innerHTML = notaPie(r) + " Tasas por 10.000." + (CENSO ? " Casos de ASSE sobre población total: la tasa queda por debajo de la real." : "") + "<br>Límites departamentales: Natural Earth (dominio público). " +
       (META.simulado ? "<b>Datos simulados</b> generados " + META.fecha + " para probar el formato del pedido a ASSE." : "Datos: " + (META.fuente || "") + " (" + META.fecha + ").") +
       (Object.keys(sinArea).length ? "<br><b>Áreas del archivo que no se pudieron ubicar en el mapa:</b> " + Object.keys(sinArea).join(", ") : "");
   }
 
   function notaPie(r) {
-    return (r.personas ? "Crónico: cada persona cuenta una vez en el período" + (r.reg === "" || r.reg === "consultas" ? " (por tipo de registro)" : "") + ". Denominador: promedio de usuarios ASSE del período."
-                       : "Agudo: n corresponde a registros. Denominador: usuarios ASSE sumados por año (usuarios-año).") +
-      " Tasas por 10.000.";
+    return (r.personas ? "Crónico: cada persona cuenta una vez en el período. Denominador: promedio de " + POB.fuente + " del período."
+                       : "Agudo: n corresponde a registros. Denominador: " + POB.fuente + " por año, en proporción a la parte del año que entra en el período (" + POB.anio + ").") +
+      "";
   }
   function textoRegistro(reg) {
-    return { "": "consultas y egresos", consultas: "consultas (policlínica y urgencia/emergencia)", policlinica: "policlínica, consultas no urgentes (HCEA)",
-             urgencia: "urgencia y emergencia (GeoSalud)", egreso: "egresos hospitalarios (base de egresos de ASSE)" }[reg] || reg;
+    if (!HAY_REG) return "sin dato de registro";
+    return { policlinica: "consultas no urgentes (policlínica, HCEA)", egreso: "egresos hospitalarios" }[reg] || reg;
   }
 
   // ---------- evolución por año y por mes ----------
@@ -569,17 +666,21 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }
     var porAnio = {}, denAnio = {}, porMes = {};
     anios.forEach(function (y) { porAnio[y] = 0; denAnio[y] = 0; });
-    FILAS.forEach(function (f) {
-      if (f.evento !== ev || f.criterio !== r.crit || !dentro(f)) return;
-      if (r.sexo && f.sexo !== r.sexo) return; if (r.edad && f.edad !== r.edad) return; if (!regOK(f, r.reg)) return;
-      porAnio[f.anio] = (porAnio[f.anio] || 0) + nDe(f).n;
+    var amp = $("sel-codigos").value === "ampliado", hayMes = false;
+    MESES_TXT.forEach(function (x, i) { porMes[i + 1] = 0; });
+    GL.forEach(function (g) {
+      if (g.evento !== ev || g.criterio !== r.crit || !dentro(g)) return;
+      if (r.sexo && g.sexo !== r.sexo) return; if (r.edad && g.edad !== r.edad) return; if (!regOK(g, r.reg)) return;
+      anios.forEach(function (y) { porAnio[y] += nDe(sumar(g, diaDe(y, 1, 1), diaDe(y, 12, 31))).n; });
+      if (DIARIO) {   // por mes, dentro del período elegido
+        for (var i = desde(g.t, r.P.t0), j = desde(g.t, r.P.t1 + 1); i < j; i++) {
+          porMes[g.mes[i]] += g.cne[i + 1] - g.cne[i] + (amp ? g.cna[i + 1] - g.cna[i] : 0); hayMes = true; }
+      }
     });
     var keysDen = {};
     USU.forEach(function (u) { if (!dentro({ nivel: u.nivel, clave: norm(u.area) })) return; keysDen[u.nivel + "|" + norm(u.area)] = [u.nivel, norm(u.area)]; });
     anios.forEach(function (y) { Object.keys(keysDen).forEach(function (k) { denAnio[y] += usuarios(keysDen[k][0], keysDen[k][1], y, r.sexo, r.edad); }); });
-    MESES_TXT.forEach(function (x, i) { porMes[i + 1] = 0; });
-    var hayMes = false;
-    MENS.forEach(function (f) {
+    if (!DIARIO) MENS.forEach(function (f) {
       if (f.evento !== ev || f.criterio !== "residencia" || !dentro(f) || f.anio < r.d0 || f.anio > r.d1 || !regOK(f, r.reg)) return;
       porMes[f.mes] += nDe(f).n; hayMes = true;
     });
@@ -587,10 +688,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var vals = anios.map(function (y) { return ind !== "n" ? (denAnio[y] > 0 ? porAnio[y] / denAnio[y] * 10000 : NaN) : porAnio[y]; });
     var html = "<h2>Evolución: " + nombre + "</h2><div class='sub'>" + r.ev.nombre + " · " + textoRegistro(r.reg) +
       (sel ? " · <a id='lnk-pais'>ver todo el país</a>" : " · clic en el mapa para elegir un área") + "</div>";
-    html += barras(ind !== "n" ? "Por año (tasa cruda por 10.000 usuarios ASSE)" : "Por año (n)", anios.map(function (y) { return "'" + String(y).slice(2); }), vals, ind !== "n" ? 1 : 0,
+    html += barras(ind !== "n" ? "Por año (tasa cruda por 10.000 " + POB.corto + ")" : "Por año (n)", anios.map(function (y) { return "'" + String(y).slice(2); }), vals, ind !== "n" ? 1 : 0,
       r.personas ? "Crónico: personas con diagnóstico en cada año." : "");
-    if (hayMes) html += barras("Por mes, suma " + (r.d0 === r.d1 ? r.d0 : r.d0 + "–" + r.d1) + " (n)", MESES_TXT, MESES_TXT.map(function (x, i) { return porMes[i + 1]; }), 0,
-      "Estacionalidad: por residencia, todas las edades y ambos sexos.");
+    if (hayMes) html += barras("Por mes, suma " + r.P.txt + " (n)", MESES_TXT, MESES_TXT.map(function (x, i) { return porMes[i + 1]; }), 0,
+      DIARIO ? "Estacionalidad en el período elegido." : "Estacionalidad: por residencia, todas las edades y ambos sexos.");
     $("serie-caja").innerHTML = html;
     var l = document.getElementById("lnk-pais"); if (l) l.addEventListener("click", function () { SEL = null; serie(); });
   }
@@ -607,7 +708,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
 
   function tablas(r, ind, deps, locs, verDep, verLoc) {
-    var html = "", den = r.personas ? "Usuarios ASSE (prom.)" : "Usuarios-año ASSE";
+    var html = "", den = r.personas ? POB.prom : POB.tabAnio;
     var extra = {
       n: [], tasa: [["IC95%", function (a) { return textoIC(a.tasaIC, 1); }]],
       tasa_est: [["Estand. x 10.000", function (a) { return fmt(a.est, 1); }], ["IC95%", function (a) { return textoIC(a.estIC, 1); }]],
@@ -622,18 +723,17 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       lista.forEach(function (a) {
         var cls = a.nivel === "localidad" && a.loc && a.loc.estado !== "seleccionada" ? " class='duda'" : "";
         var tasa = oculto(a) ? "–" : fmt(a.tasa, 1);
-        var marca = a.nivel === "localidad" && $("chk-expo").checked && contamina(a.loc, r.ev) ? " <span class='expu' title='Problema de agua señalado para este contaminante'>●</span>" : "";
-        s += "<tr" + cls + "><td>" + a.nombre + marca + "</td><td>" + textoN(a) + "</td><td>" + fmt(a.den, 0) + "</td><td>" + tasa + "</td>" +
+        s += "<tr" + cls + "><td>" + a.nombre + "</td><td>" + textoN(a) + "</td><td>" + fmt(a.den, 0) + "</td><td>" + tasa + "</td>" +
           extra.map(function (c) { return "<td>" + (oculto(a) ? "–" : c[1](a)) + "</td>"; }).join("") + "</tr>";
       });
       return s + "</tbody></table>";
     }
-    if (verLoc && locs.length) html += bloque("Localidad", locs) + "<div class='nota-tabla'>En cursiva: localidades en duda." +
-      ($("chk-expo").checked ? " <span class='expu'>●</span> problema de agua señalado para " + (r.ev ? r.ev.contaminante.toLowerCase() : "el contaminante") + " (relatoría del 13/11)." : "") + "</div>";
+    if (verLoc && locs.length) html += bloque("Localidad", locs) +
+      (locs.some(function (a) { return a.loc && a.loc.estado !== "seleccionada"; }) ? "<div class='nota-tabla'>En cursiva: localidades en duda.</div>" : "");
     if (verDep) html += bloque("Departamento", deps);
     var expl = {
       tasa: "IC95%: intervalo de confianza de Poisson (Byar). En áreas con pocos casos el intervalo es amplio.",
-      tasa_est: "Estandarización directa por edad. Población estándar: usuarios ASSE de todo el país en el período. IC95% por el método de Dobson. Solo se calcula si el área tiene denominador en todos los grupos de edad.",
+      tasa_est: "Estandarización directa por edad. Población estándar: " + POB.fuente + " de todo el país en el período. IC95% por el método de Dobson. Solo se calcula si el área tiene denominador en todos los grupos de edad.",
       rme: "Esperados: casos que tendría el área con las tasas del país por edad y sexo. O/E mayor a 1: más casos que los esperados; si el IC95% incluye el 1, la diferencia no es estadísticamente significativa.",
       pct_amp: "Parte de los casos que aparece solo con los códigos ampliados y de síntomas (no con el código específico). Un valor alto sugiere subregistro o mala codificación del código específico."
     }[ind];
@@ -644,15 +744,15 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   // ---------- descargas ----------
   $("btn-csv").addEventListener("click", function () {
     var r = ultimo; if (!r) return;
-    var lin = ["nivel,area,n,suprimidas,denominador,tasa_x10000,tasa_ic95_inf,tasa_ic95_sup,tasa_estandarizada,estand_ic95_inf,estand_ic95_sup,esperados,razon_obs_esp,oe_ic95_inf,oe_ic95_sup,pct_solo_ampliados,evento,registro,codigos,criterio,desde,hasta,sexo,edad,datos"];
+    var lin = ["nivel,area,n,suprimidas,denominador_" + (CENSO ? "censo" : "usuarios_asse") + ",tasa_x10000,tasa_ic95_inf,tasa_ic95_sup,tasa_estandarizada,estand_ic95_inf,estand_ic95_sup,esperados,razon_obs_esp,oe_ic95_inf,oe_ic95_sup,pct_solo_ampliados,evento,registro,codigos,criterio,desde,hasta,sexo,edad,datos"];
     var nf = function (x, d) { return isFinite(x) ? x.toFixed(d) : ""; };
     r.lista.forEach(function (a) {
       lin.push([a.nivel, '"' + a.nombre + '"', a.n, a.sup, Math.round(a.den), nf(a.tasa, 2), nf(a.tasaIC[0], 2), nf(a.tasaIC[1], 2), nf(a.est, 2), nf(a.estIC[0], 2), nf(a.estIC[1], 2),
         nf(a.esp, 2), nf(a.rme, 3), nf(a.rmeIC[0], 3), nf(a.rmeIC[1], 3), nf(a.pct, 1),
-        r.ev ? r.ev.evento : "", r.reg || "todos", r.cod, r.crit, r.d0, r.d1, r.sexo || "todos", r.edad || "todas", META.simulado ? "SIMULADOS" : "reales"].join(","));
+        r.ev ? r.ev.evento : "", HAY_REG ? r.reg : "sin dato", r.cod, r.crit, r.P.ini, r.P.fin, r.sexo || "todos", r.edad || "todas", META.simulado ? "SIMULADOS" : "reales"].join(","));
     });
     var b = new Blob(["﻿" + lin.join("\n")], { type: "text/csv;charset=utf-8" });
-    descargar(b, "tabla_" + (r.ev ? r.ev.evento : "evento") + "_" + r.d0 + "-" + r.d1 + (META.simulado ? "_SIMULADO" : "") + ".csv");
+    descargar(b, "tabla_" + (r.ev ? r.ev.evento : "evento") + "_" + r.P.ini + "_" + r.P.fin + (META.simulado ? "_SIMULADO" : "") + ".csv");
   });
   $("btn-png").addEventListener("click", function () {
     var r = ultimo, s = new XMLSerializer().serializeToString(svg);
@@ -669,7 +769,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
 
-  ["sel-evento", "sel-criterio", "sel-nivel", "sel-desde", "sel-hasta", "sel-sexo", "sel-edad", "sel-registro", "sel-codigos", "sel-ind", "chk-duda", "chk-cinco", "chk-expo"].forEach(function (id) { $(id).addEventListener("change", dibujar); });
+  ["sel-evento", "sel-criterio", "sel-nivel", "sel-desde", "sel-hasta", "fecha-desde", "fecha-hasta", "sel-sexo", "sel-edad", "sel-registro", "sel-codigos", "sel-ind", "chk-duda", "chk-cinco"].forEach(function (id) { $(id).addEventListener("change", dibujar); });
   dibujar();
 })();
 </script>
@@ -683,21 +783,25 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   // Nombres de columna equivalentes (se compara sin tildes y en minúsculas: «Año» llega como «ano»)
   var ALIAS = { ano: "anio", anos: "anio", year: "anio", mes_nro: "mes", casos: "n", cantidad: "n", frecuencia: "n", n_casos: "n",
     n_ampliados: "n_ampliado", usuarios: "usuarios_asse", usuarios_de_asse: "usuarios_asse", afiliados: "usuarios_asse",
-    afiliados_asse: "usuarios_asse", departamento_o_localidad: "area", localidad_o_departamento: "area" };
+    afiliados_asse: "usuarios_asse", departamento_o_localidad: "area", localidad_o_departamento: "area",
+    habitantes: "poblacion", poblacion_censo: "poblacion", poblacion_total: "poblacion", censo: "poblacion", personas_censo: "poblacion",
+    fecha_consulta: "fecha", fecha_de_consulta: "fecha", fecha_egreso: "fecha", fecha_de_egreso: "fecha", fecha_atencion: "fecha",
+    fecha_de_atencion: "fecha", fecha_ingreso: "fecha", fecha_de_ingreso: "fecha", date: "fecha", day: "dia" };
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
   var COLS = {
-    anual: ["criterio", "nivel", "area", "anio", "sexo", "edad", "evento", "registro", "n_especifico", "n_ampliado"],
+    anual: ["criterio", "nivel", "area", "anio", "fecha", "sexo", "edad", "evento", "registro", "n_especifico", "n_ampliado"],
     mensual: ["criterio", "nivel", "area", "anio", "mes", "evento", "registro", "n_especifico", "n_ampliado"],
     usuarios: ["nivel", "area", "anio", "sexo", "edad", "usuarios_asse"],
+    poblacion: ["nivel", "area", "anio", "sexo", "edad", "poblacion"],
     eventos: ["evento", "contaminante", "nombre", "fase", "cie10", "cie10_ampliados", "tipo_conteo", "registro"],
     localidades: ["localidad", "departamento", "estado", "lat", "lon", "fuente_coordenada", "contaminantes", "problemas_senalados"]
   };
   var OPCIONALES = {
-    anual: ["registro", "n_ampliado"], mensual: ["registro", "n_ampliado"], usuarios: [],
+    anual: ["registro", "n_ampliado", "anio", "fecha"], mensual: ["registro", "n_ampliado"], usuarios: [], poblacion: ["anio"],
     eventos: ["fase", "cie10_ampliados", "registro"], localidades: ["fuente_coordenada", "problemas_senalados", "estado", "departamento"]
   };
-  var NOMBRE = { anual: "casos por año", mensual: "casos por mes", usuarios: "usuarios ASSE (denominador)",
+  var NOMBRE = { anual: "casos", mensual: "casos por mes", usuarios: "usuarios ASSE (denominador)", poblacion: "población del censo (denominador)",
     eventos: "lista de eventos", localidades: "lista de localidades" };
 
   // ---------- lectura ----------
@@ -725,9 +829,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function tipoDe(cab) {
     var t = function (c) { return cab.indexOf(c) >= 0; };
     if (t("usuarios_asse")) return "usuarios";
+    if (t("poblacion") && !t("evento")) return "poblacion";
     if (t("localidad") && t("lat")) return "localidades";
     if (t("cie10") && t("contaminante")) return "eventos";
-    if (t("mes") && t("evento")) return "mensual";
+    if (t("mes") && t("evento") && !t("dia") && !t("fecha")) return "mensual";
     if (t("evento") && t("area")) return "anual";
     return null;
   }
@@ -751,7 +856,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (s.indexOf("egreso") === 0 || s.indexOf("internacion") === 0) return "egreso";
     if (s.indexOf("policlin") === 0 || s === "hcea") return "policlinica";
     if (s.indexOf("urgen") === 0 || s.indexOf("emergen") === 0 || s === "geo" || s.indexOf("geosalud") === 0 || s.indexOf("geo_salud") === 0) return "urgencia";
-    if (s.indexOf("consulta") === 0) return "consulta";
+    if (s.indexOf("consulta") === 0 || s.indexOf("no_urgente") === 0) return "policlinica";   // consultas no urgentes
     return s;
   }
   function criterio(v) { var s = clave(v); return s.indexOf("unidad") === 0 ? "unidad_ejecutora" : s.indexOf("resid") === 0 ? "residencia" : s; }
@@ -761,7 +866,18 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (/^65(y|o)?mas$/.test(s) || /^(mas)?de65$/.test(s)) return "65+";
     return s.replace(/^(\d+)a(\d+)$/, "$1-$2");   // "0 a 4" -> "0-4"
   }
-  var ARREGLO = { anio: numero, mes: numero, n_especifico: numero, n_ampliado: numero, usuarios_asse: numero,
+  // Fecha: día/mes/año (como se escribe en Uruguay) o año-mes-día. Queda como aaaa-mm-dd; si no se entiende, se marca con «?».
+  function fecha(v) {
+    var s = String(v == null ? "" : v).trim(), m, y, mo, d;
+    if (!s) return "";
+    if ((m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[ T].*)?$/.exec(s))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2}|\d{4})(?:[ T].*)?$/.exec(s))) { d = +m[1]; mo = +m[2]; y = +m[3]; if (y < 100) y += 2000; }
+    else return "?" + s;
+    var t = new Date(Date.UTC(y, mo - 1, d));
+    if (t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return "?" + s;
+    return y + "-" + ("0" + mo).slice(-2) + "-" + ("0" + d).slice(-2);
+  }
+  var ARREGLO = { anio: numero, mes: numero, n_especifico: numero, n_ampliado: numero, usuarios_asse: numero, poblacion: numero, fecha: fecha,
     sexo: sexo, registro: registro, criterio: criterio, nivel: nivel, edad: edad };
 
   function citar(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
@@ -770,24 +886,61 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function convertir(tipo, tabla, origen) {
     var cab = tabla.cab.slice();
     if ((tipo === "anual" || tipo === "mensual") && cab.indexOf("n_especifico") < 0 && cab.indexOf("n") >= 0) cab[cab.indexOf("n")] = "n_especifico";
+    var filasIn = tabla.filas;
+    if (tipo === "anual") {
+      // día, mes y año en columnas separadas -> una sola fecha
+      if (cab.indexOf("fecha") < 0 && cab.indexOf("dia") >= 0 && cab.indexOf("mes") >= 0 && cab.indexOf("anio") >= 0) {
+        var iD = cab.indexOf("dia"), iM = cab.indexOf("mes"), iA = cab.indexOf("anio");
+        cab = cab.concat(["fecha"]);
+        filasIn = filasIn.map(function (f) { return f.concat([String(f[iD]).trim() + "/" + String(f[iM]).trim() + "/" + String(f[iA]).trim()]); });
+      }
+      if (cab.indexOf("anio") < 0 && cab.indexOf("fecha") < 0) throw new Error(origen + ": falta la columna fecha (día/mes/año) o la columna anio (se encontraron: " + tabla.cab.join(", ") + ").");
+    }
     var cols = COLS[tipo];
     var faltan = cols.filter(function (c) { return cab.indexOf(c) < 0 && OPCIONALES[tipo].indexOf(c) < 0; });
     if (faltan.length) throw new Error(origen + ": faltan las columnas " + faltan.join(", ") + " (se encontraron: " + tabla.cab.join(", ") + ").");
     var idx = cols.map(function (c) { return cab.indexOf(c); });
     var tablaTipo = tipo === "eventos" || tipo === "localidades";
     var lineas = [cols.join(",")];
-    tabla.filas.forEach(function (f) {
+    var malas = [];
+    filasIn.forEach(function (f) {
       lineas.push(cols.map(function (c, k) {
         var v = idx[k] >= 0 ? f[idx[k]] : "";
         v = ARREGLO[c] && !tablaTipo ? ARREGLO[c](v) : String(v == null ? "" : v).trim();
+        if (c === "fecha" && v.charAt(0) === "?" && malas.length < 3) malas.push(v.slice(1));
         return tablaTipo ? citar(v) : v.replace(/,/g, " ");
       }).join(","));
     });
+    if (malas.length) throw new Error(origen + ": no se entiende la fecha «" + malas.join("», «") + "». Escríbala como día/mes/año, por ejemplo 15/03/2024.");
     var texto = lineas.join("\n");
     if (/<\/script/i.test(texto)) throw new Error(origen + ": contiene texto no permitido.");
-    return { texto: texto, filas: tabla.filas.length };
+    var otros = 0;
+    if (tipo === "anual") { var iR = cols.indexOf("registro"); lineas.slice(1).forEach(function (l) { var r = l.split(",")[iR]; if (r && r !== "policlinica" && r !== "egreso") otros++; }); }
+    var conFecha = tipo === "anual" && lineas.slice(1).some(function (l) { return l.split(",")[cols.indexOf("fecha")] !== ""; });
+    return { texto: texto, filas: filasIn.length, otros: otros, conFecha: conFecha };
   }
 
+  function hoja(ws) {
+    if (!ws || !ws["!ref"]) return { cab: [], filas: [] };
+    var R = XLSX.utils.decode_range(ws["!ref"]), aoa = [];
+    for (var i = R.s.r; i <= R.e.r; i++) {
+      var fila = [];
+      for (var j = R.s.c; j <= R.e.c; j++) {
+        var c = ws[XLSX.utils.encode_cell({ r: i, c: j })], v = "";
+        if (c && c.v != null) {
+          if (c.t === "n" && c.z && XLSX.SSF.is_date(c.z)) { var p = XLSX.SSF.parse_date_code(c.v); v = p.y + "-" + ("0" + p.m).slice(-2) + "-" + ("0" + p.d).slice(-2); }
+          else if (c.t === "d") v = c.v.getFullYear() + "-" + ("0" + (c.v.getMonth() + 1)).slice(-2) + "-" + ("0" + c.v.getDate()).slice(-2);
+          else if (c.t === "n") v = String(c.v);
+          else v = String(c.w != null && c.t !== "s" ? c.w : c.v);
+        }
+        fila.push(v);
+      }
+      if (fila.some(function (x) { return String(x).trim() !== ""; })) aoa.push(fila);
+    }
+    var cab0 = (aoa.shift() || []).map(clave), cab = cab0.map(function (k) { return ALIAS[k] || k; });
+    cab = cab.map(function (k, i) { return k !== cab0[i] && cab0.indexOf(k) >= 0 ? cab0[i] : k; });
+    return { cab: cab, filas: aoa };
+  }
   function leerArchivo(file) {
     return new Promise(function (ok, mal) {
       var r = new FileReader(), excel = /\.(xlsx|xls|ods)$/i.test(file.name);
@@ -796,10 +949,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         try {
           if (excel) {
             if (typeof XLSX === "undefined") throw new Error("No se pudo abrir el Excel; guárdelo como CSV.");
-            var wb = XLSX.read(new Uint8Array(r.result), { type: "array" });
-            ok(wb.SheetNames.map(function (h) {
-              return { origen: file.name + " › " + h, tabla: separar(XLSX.utils.sheet_to_csv(wb.Sheets[h], { blankrows: false })) };
-            }));
+            var wb = XLSX.read(new Uint8Array(r.result), { type: "array", cellNF: true });
+            ok(wb.SheetNames.map(function (h) { return { origen: file.name + " › " + h, tabla: hoja(wb.Sheets[h]) }; }));
           } else ok([{ origen: file.name, tabla: separar(new TextDecoder("utf-8").decode(r.result)) }]);
         } catch (e) { mal(e); }
       };
@@ -829,17 +980,22 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       var hojas = [].concat.apply([], listas), datos = {}, detalle = [], ignoradas = [];
       hojas.forEach(function (h) {
         var t = tipoDe(h.tabla.cab);
-        if (!t) { if (h.tabla.filas.length) ignoradas.push(h.origen); return; }
+        if (!h.tabla.filas.length) return;   // hoja vacía (por ejemplo, la hoja «usuarios» sin completar)
+        if (!t) { ignoradas.push(h.origen); return; }
         if (datos[t]) throw new Error("Hay dos archivos de " + NOMBRE[t] + ": " + datos[t].origen + " y " + h.origen + ".");
         var c = convertir(t, h.tabla, h.origen); c.origen = h.origen; datos[t] = c;
       });
       if (!Object.keys(datos).length) throw new Error("No se reconoció ninguna planilla. Revise los nombres de las columnas (vea «Formato de las planillas»).");
-      if (!!datos.anual !== !!datos.usuarios) throw new Error("Hay que cargar juntos los casos por año y los usuarios ASSE (denominador); falta " + (datos.anual ? "el de usuarios." : "el de casos por año."));
+      if (datos.usuarios && datos.poblacion) { ignoradas.push(datos.poblacion.origen + " (hay usuarios ASSE: la población del censo no se usa)"); delete datos.poblacion; }
+      if (datos.poblacion) { datos.usuarios = datos.poblacion; delete datos.poblacion; datos.usuarios.censo = true; }
+      if (!!datos.anual !== !!datos.usuarios) throw new Error("Hay que cargar juntos los casos y el denominador (usuarios ASSE o población del censo); falta " + (datos.anual ? "el denominador." : "la planilla de casos."));
       var nuevos = {}, archivos = [];
-      Object.keys(datos).forEach(function (t) { nuevos[t] = datos[t].texto; archivos.push({ tipo: NOMBRE[t], origen: datos[t].origen, filas: datos[t].filas }); });
-      if (datos.anual && !datos.mensual) { nuevos.mensual = COLS.mensual.join(","); archivos.push({ tipo: NOMBRE.mensual, origen: "(no se cargó: sin gráfico por mes)", filas: 0 }); }
+      Object.keys(datos).forEach(function (t) { nuevos[t] = datos[t].texto;
+        archivos.push({ tipo: t === "usuarios" && datos[t].censo ? NOMBRE.poblacion : NOMBRE[t], origen: datos[t].origen, filas: datos[t].filas }); });
+      if (datos.anual && datos.anual.otros) ignoradas.push(datos.anual.otros.toLocaleString("es-UY") + " filas de casos con un registro que no es policlínica ni egreso (por ejemplo urgencia y emergencia): no se muestran");
+      if (datos.anual && !datos.mensual && !datos.anual.conFecha) { nuevos.mensual = COLS.mensual.join(","); archivos.push({ tipo: NOMBRE.mensual, origen: "(no se cargó: sin gráfico por mes)", filas: 0 }); }
       var meta = metaActual();
-      if (datos.anual) { meta.simulado = !$("carga-reales").checked; meta.fuente = $("carga-reales").checked ? "ASSE" : meta.fuente; }
+      if (datos.anual) { meta.simulado = !$("carga-reales").checked; meta.fuente = $("carga-reales").checked ? "ASSE" : meta.fuente; meta.dias_simulados = false; }
       meta.fecha = hoy(); meta.archivos = archivos; meta.ignoradas = ignoradas;
       var html = armar(nuevos, meta);
       document.open(); document.write(html); document.close();
@@ -859,21 +1015,27 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (typeof XLSX === "undefined") return;
     var wb = XLSX.utils.book_new();
     var inst = [["Planilla modelo para el mapa agua y salud"], [""],
-      ["Complete las hojas «anual» y «usuarios» (obligatorias) y, si hay datos por mes, «mensual»."],
+      ["Complete la hoja «casos» y un denominador: «usuarios» (usuarios ASSE) o, si ASSE no los da, «poblacion» (población del censo)."],
+      ["La hoja «mensual» es opcional y solo sirve si los casos vienen por año (sin fecha)."],
       ["Luego, en el mapa: «Cargar datos» y elegir este archivo. Los datos no salen de la computadora."], [""],
       ["criterio", "residencia o unidad_ejecutora"], ["nivel", "departamento o localidad"],
       ["area", "nombre del departamento o la localidad (mayúsculas y tildes no importan)"],
-      ["anio / mes", "año (2015) y mes (1 a 12)"], ["sexo", "F o M (también acepta Femenino / Masculino)"],
+      ["fecha", "día/mes/año de la consulta o del egreso (por ejemplo 15/03/2024). Con la fecha, el período del mapa se elige por días."],
+      ["anio", "año (2015). Solo si no hay fecha: entonces el período se elige por años."],
+      ["sexo", "F o M (también acepta Femenino / Masculino)"],
       ["edad", "0-4, 5-14, 15-64 o 65+"], ["evento", "clave del evento de la matriz (por ejemplo A09, E03, D59.3)"],
-      ["registro", "policlinica (HCEA: consultas no urgentes), urgencia (GeoSalud: urgencia y emergencia) o egreso (base de egresos de ASSE); vacío = todos"],
+      ["registro", "policlinica (consultas no urgentes, HCEA) o egreso (egresos hospitalarios). Se muestran por separado."],
       ["n_especifico", "casos con el código específico (puede venir como <5)"],
       ["n_ampliado", "casos que se suman con los códigos ampliados y de síntomas (opcional)"],
-      ["usuarios_asse", "usuarios ASSE del área, año, sexo y edad (denominador)"], [""], ["Claves de evento:"]];
+      ["usuarios_asse", "usuarios ASSE del área, año, sexo y edad (denominador)"],
+      ["poblacion", "solo si no hay usuarios ASSE: población del censo (INE) del área por sexo y edad; si es un solo censo, deje anio vacío o ponga 2023 y se usa para todos los años"],
+      [""], ["Claves de evento:"]];
     var ev = document.getElementById("datos-eventos").textContent.trim().split(/\r?\n/).slice(1);
     ev.forEach(function (l) { var p = l.split(","); inst.push([p[0], p[2] || ""]); });
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(inst), "instrucciones");
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([COLS.anual]), "anual");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([COLS.anual]), "casos");
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([COLS.usuarios]), "usuarios");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([COLS.poblacion]), "poblacion");
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([COLS.mensual]), "mensual");
     XLSX.writeFile(wb, "planilla_modelo_mapa_agua_salud.xlsx");
   }
@@ -884,7 +1046,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var h = "<b>Datos cargados el " + esc(m.fecha) + (m.simulado ? " (marcados como simulados)" : "") + ":</b><ul>";
     m.archivos.forEach(function (a) { h += "<li>" + esc(a.tipo) + ": " + esc(a.origen) + (a.filas ? " (" + a.filas.toLocaleString("es-UY") + " filas)" : "") + "</li>"; });
     h += "</ul>";
-    if (m.ignoradas && m.ignoradas.length) h += "No se usaron (columnas no reconocidas): " + esc(m.ignoradas.join("; ")) + ".";
+    if (m.ignoradas && m.ignoradas.length) h += "No se usaron: " + esc(m.ignoradas.join("; ")) + ".";
     h += " Para no tener que volver a cargarlos, use «Guardar mapa con estos datos».";
     estado(h);
     $("panel-carga").open = true;

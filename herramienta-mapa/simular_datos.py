@@ -5,7 +5,8 @@ minutas del grupo (5/11, 13/11, 26/11 y 11/12):
   - localidad de residencia y departamento (y, como alternativa, unidad ejecutora)
   - año y mes (estacionalidad), período de 10 años
   - grupo de edad (0-4, 5-14, 15-64, 65+) y sexo
-  - registro: consulta de policlínica (HCEA), consulta de urgencia/emergencia (GEO) y egreso
+  - registro: consultas no urgentes de policlínica (HCEA) y egresos hospitalarios
+    (reunión del 13/12: sin urgencia y emergencia, y cada registro por separado)
   - n con el código CIE-10 específico y n adicional con códigos ampliados y de síntomas
   - denominador: usuarios ASSE por área, año, sexo y edad
 Uso: python3 simular_datos.py   (escribe en ./datos/)
@@ -57,7 +58,7 @@ DEPTOS = {
 }
 
 # Localidades: las 10 de la relatoría del 13/11 y la planilla «Localidades con problemas».
-# Estado: 7 seleccionadas y 3 en duda (correo de Anahí, 23/11).
+# Estado: las 7 seleccionadas. Rivera, Mercedes y Dolores (en duda) se sacaron en la reunión del 13/12.
 # Coordenadas: Natural Earth (dominio público) cuando existe; si no, aproximadas.
 # contaminantes: grupos de la matriz con problema señalado en la localidad (separados por «;»).
 LOCALIDADES = [
@@ -83,15 +84,6 @@ LOCALIDADES = [
     ("Carmelo", "Colonia", "seleccionada", -33.9896, -58.3000, "Natural Earth", 18000,
      "Cianotoxinas; Contaminación fecal / microbiológica",
      "Agua potable y de recreo: cianobacterias. Agua de recreo: contaminación fecal."),
-    ("Rivera", "Rivera", "en duda", -30.8996, -55.5600, "Natural Earth", 65000,
-     "Cianotoxinas",
-     "Agua potable: cianobacterias (Ao. Cuñapirú)."),
-    ("Mercedes", "Soriano", "en duda", -33.2595, -58.0300, "Natural Earth", 42000,
-     "Cianotoxinas",
-     "Cianobacterias (predominio de Chroococales)."),
-    ("Dolores", "Soriano", "en duda", -33.530, -58.215, "aproximada", 17000,
-     "Cianotoxinas",
-     "Cianobacterias (predominio de Chroococales)."),
 ]
 
 ANIOS = list(range(2015, 2025))  # 10 años (minuta 5/11); el período del pedido sigue abierto
@@ -120,7 +112,6 @@ def reparto_registro(ev):
     out = {}
     if "consulta" in reg:
         out["policlinica"] = 0.85 if cronica else 0.40
-        out["urgencia"] = 0.10 if cronica else 0.55
     if "egreso" in reg:
         out["egreso"] = 0.25 if "consulta" in reg else 1.0
         if "consulta" in reg and not cronica:

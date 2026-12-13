@@ -6,9 +6,9 @@
 
 # ---- CONFIGURACIÓN ----------------------------------------------------------
 carpeta      <- "."                                                   # carpeta mapa_agua_salud
-anual_csv    <- file.path(carpeta, "datos", "anual_SIMULADO.csv")      # n por área, año, sexo, edad, evento y registro
+anual_csv    <- file.path(carpeta, "datos", "anual_SIMULADO.csv")      # n por área, fecha (o año), sexo, edad, evento y registro
 mensual_csv  <- file.path(carpeta, "datos", "mensual_SIMULADO.csv")    # n por área, año, mes, evento y registro ("" si no hay)
-usuarios_csv <- file.path(carpeta, "datos", "usuarios_SIMULADO.csv")   # denominador: usuarios ASSE
+usuarios_csv <- file.path(carpeta, "datos", "usuarios_SIMULADO.csv")   # denominador: usuarios ASSE (usuarios_asse) o censo (poblacion)
 eventos_csv  <- file.path(carpeta, "datos", "eventos.csv")
 locs_csv     <- file.path(carpeta, "datos", "localidades.csv")
 salida_html  <- file.path(carpeta, "mapa_agua_salud_SIMULADO.html")
@@ -20,11 +20,12 @@ evento_inicial <- "E03"    # clave de eventos.csv que se ve al abrir
 if (!requireNamespace("jsonlite", quietly = TRUE)) install.packages("jsonlite")
 
 columnas <- list(
-  anual    = c("criterio", "nivel", "area", "anio", "sexo", "edad", "evento", "registro", "n_especifico", "n_ampliado"),
+  anual    = c("criterio", "nivel", "area", "anio", "fecha", "sexo", "edad", "evento", "registro", "n_especifico", "n_ampliado"),
   mensual  = c("criterio", "nivel", "area", "anio", "mes", "evento", "registro", "n_especifico", "n_ampliado"),
-  usuarios = c("nivel", "area", "anio", "sexo", "edad", "usuarios_asse")
+  usuarios = c("nivel", "area", "anio", "sexo", "edad", "usuarios_asse"),
+  poblacion = c("nivel", "area", "anio", "sexo", "edad", "poblacion")
 )
-opcionales <- c("registro", "n_ampliado")
+opcionales <- c("registro", "n_ampliado", "fecha")
 
 leer <- function(ruta) {
   txt <- readLines(ruta, encoding = "UTF-8", warn = FALSE)   # se leen los bytes tal cual (UTF-8)
@@ -42,7 +43,12 @@ tabla <- function(ruta, tipo) {
   names(d)[1] <- sub("^\\xef\\xbb\\xbf", "", names(d)[1], useBytes = TRUE)   # quita la marca BOM
   names(d) <- tolower(trimws(names(d)))
   if (!"n_especifico" %in% names(d) && "n" %in% names(d)) d$n_especifico <- d$n
-  faltan <- setdiff(cols, c(names(d), opcionales))
+  if (tipo == "usuarios" && !"usuarios_asse" %in% names(d) && "poblacion" %in% names(d)) {
+    tipo <- "poblacion"; cols <- columnas[[tipo]]            # población del censo como denominador
+  }
+  opc <- opcionales
+  if (tipo == "poblacion" || (tipo == "anual" && "fecha" %in% names(d))) opc <- c(opc, "anio")
+  faltan <- setdiff(cols, c(names(d), opc))
   if (length(faltan)) stop("Faltan columnas en ", ruta, ": ", paste(faltan, collapse = ", "))
   for (k in setdiff(cols, names(d))) d[[k]] <- ""
   d <- d[, cols]
@@ -52,7 +58,8 @@ tabla <- function(ruta, tipo) {
   paste(txt, collapse = "\n")
 }
 
-meta <- jsonlite::toJSON(list(simulado = !datos_reales, fecha = as.character(Sys.Date()),
+# Con los datos simulados (por año) el mapa reparte los casos en días para probar el período por fecha.
+meta <- jsonlite::toJSON(list(simulado = !datos_reales, dias_simulados = !datos_reales, fecha = as.character(Sys.Date()),
                               fuente = fuente, evento_inicial = evento_inicial), auto_unbox = TRUE)
 
 plantilla <- readLines(file.path(carpeta, "plantilla", "plantilla_mapa.html"), encoding = "UTF-8", warn = FALSE)
