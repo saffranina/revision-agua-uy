@@ -20,7 +20,10 @@
   main { display:flex; flex-wrap:wrap; gap:10px; padding:8px 14px 20px; }
   #mapa-caja { flex: 1 1 640px; min-width:340px; }
   #mapa { width:100%; height:auto; display:block; }
-  #tabla-caja { flex: 0 1 430px; min-width:300px; font-size:13px; }
+  #tabla-caja { flex: 0 1 470px; min-width:300px; font-size:13px; }
+  #tablas { overflow-x:auto; }
+  #tablas table { font-size:12px; }
+  #tablas td:last-child { white-space:nowrap; }
   #tabla-caja h2 { font-size:15px; margin:10px 0 6px; text-align:center; }
   table { border-collapse:collapse; width:100%; margin-bottom:14px; }
   th { text-align:center; padding:4px 6px; border-bottom:1px solid var(--tinta); font-weight:bold; }
@@ -91,16 +94,19 @@
   <label>Edad <select id="sel-edad"></select></label>
   <label>Registro <select id="sel-registro">
     <option value="">Consultas y egresos</option>
-    <option value="consultas">Consultas (policlínica y urgencia)</option>
-    <option value="policlinica">Consultas de policlínica (HCEA)</option>
-    <option value="urgencia">Consultas de urgencia y emergencia (GEO)</option>
-    <option value="egreso">Egresos hospitalarios</option></select></label>
+    <option value="consultas">Consultas (policlínica y urgencia/emergencia)</option>
+    <option value="policlinica">Policlínica, consultas no urgentes (HCEA)</option>
+    <option value="urgencia">Urgencia y emergencia (GeoSalud)</option>
+    <option value="egreso">Egresos hospitalarios (base de egresos de ASSE)</option></select></label>
   <label>Códigos CIE-10 <select id="sel-codigos">
     <option value="especifico">Solo código específico</option>
     <option value="ampliado">Específico + ampliados y síntomas</option></select></label>
   <label>Indicador <select id="sel-ind">
     <option value="n">Frecuencia absoluta (n)</option>
-    <option value="tasa">Por 10.000 usuarios ASSE</option></select></label>
+    <option value="tasa">Tasa cruda por 10.000 usuarios ASSE</option>
+    <option value="tasa_est">Tasa estandarizada por edad (x 10.000)</option>
+    <option value="rme">Razón observados / esperados (país = 1)</option>
+    <option value="pct_amp">% captado solo por códigos ampliados</option></select></label>
   <label class="chk"><input type="checkbox" id="chk-duda" checked> Incluir localidades en duda</label>
   <label class="chk"><input type="checkbox" id="chk-cinco" checked> Ocultar conteos menores a 5</label>
   <label class="chk"><input type="checkbox" id="chk-expo" checked> Marcar localidades con problema señalado para el contaminante</label>
@@ -141670,7 +141676,7 @@ localidad,Dolores,2024,M,5-14,735
 localidad,Dolores,2024,M,65+,1018
 </script>
 <script type="application/json" id="meta">
-{"simulado": true, "fecha": "2026-12-13", "fuente": "ASSE", "evento_inicial": "E03"}
+{"simulado": true, "fecha": "2026-12-13", "fuente": "ASSE", "evento_inicial": "A09"}
 </script>
 
 <script id="lib-xlsx">
@@ -141854,34 +141860,83 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   });
 
   // ---------- cálculo ----------
+  // IC95% de un conteo de Poisson (aproximación de Byar)
+  function icPois(o) {
+    if (!(o >= 0)) return [NaN, NaN];
+    var z = 1.959964, o1 = o + 1;
+    var lo = o === 0 ? 0 : o * Math.pow(1 - 1 / (9 * o) - z / (3 * Math.sqrt(o)), 3);
+    var hi = o1 * Math.pow(1 - 1 / (9 * o1) + z / (3 * Math.sqrt(o1)), 3);
+    return [lo, hi];
+  }
   function calcular() {
     var ev = $("sel-evento").value, crit = $("sel-criterio").value, d0 = +$("sel-desde").value, d1 = +$("sel-hasta").value;
     if (d0 > d1) { var t = d0; d0 = d1; d1 = t; }
     var sexo = $("sel-sexo").value, edad = $("sel-edad").value, duda = $("chk-duda").checked, reg = $("sel-registro").value;
     var personas = (EV[ev] && EV[ev].tipo_conteo === "personas");
+    var hayAmp = !!(EV[ev] && EV[ev].cie10_ampliados);
+    var SX = Object.keys(SEXOS_D).filter(function (s) { return !sexo || s === sexo; });
+    var ED = Object.keys(EDADES_D).filter(function (e) { return !edad || e === edad; });
     var areas = {};
     function area(nivel, clave, nombre) { var k = nivel + "|" + clave;
-      return areas[k] || (areas[k] = { nivel: nivel, clave: clave, nombre: nombre, n: 0, sup: 0 }); }
+      return areas[k] || (areas[k] = { nivel: nivel, clave: clave, nombre: nombre, n: 0, sup: 0, nEsp: 0, nAmp: 0, ns: {}, ds: {} }); }
     // todas las áreas con denominador aparecen, aunque tengan n = 0
     USU.forEach(function (u) { area(u.nivel, norm(u.area), u.area); });
     FILAS.forEach(function (f) {
       if (f.evento !== ev || f.criterio !== crit || f.anio < d0 || f.anio > d1) return;
       if (sexo && f.sexo !== sexo) return; if (edad && f.edad !== edad) return; if (!regOK(f, reg)) return;
       var a = area(f.nivel, f.clave, f.area), x = nDe(f);
-      a.n += x.n; a.sup += x.sup;
+      a.n += x.n; a.sup += x.sup; a.nEsp += f.ne; a.nAmp += f.na;
+      var k = f.sexo + "|" + f.edad; a.ns[k] = (a.ns[k] || 0) + x.n;
     });
     var nAnios = d1 - d0 + 1;
     var lista = Object.keys(areas).map(function (k) {
       var a = areas[k], suma = 0;
-      for (var y = d0; y <= d1; y++) suma += usuarios(a.nivel, a.clave, y, sexo, edad);
-      a.den = personas ? suma / nAnios : suma;
+      SX.forEach(function (s) { ED.forEach(function (e) {
+        var d = 0; for (var y = d0; y <= d1; y++) d += DEN[a.nivel + "|" + a.clave + "|" + y + "|" + s + "|" + e] || 0;
+        if (personas) d /= nAnios;
+        a.ds[s + "|" + e] = d; suma += d; }); });
+      a.den = suma;
       a.tasa = a.den > 0 ? a.n / a.den * 10000 : NaN;
+      var ic = icPois(a.n); a.tasaIC = a.den > 0 ? [ic[0] / a.den * 10000, ic[1] / a.den * 10000] : [NaN, NaN];
+      a.pct = hayAmp && (a.nEsp + a.nAmp) > 0 ? a.nAmp / (a.nEsp + a.nAmp) * 100 : NaN;
       if (a.nivel === "departamento") { var dd = DEP[a.clave]; if (dd) a.nombre = dd.nombre; }
       else { var l = LOC[a.clave]; a.loc = l; if (l) a.nombre = l.localidad; }
       return a;
     }).filter(function (a) { return !(a.nivel === "localidad" && a.loc && a.loc.estado !== "seleccionada" && !duda); });
-    return { lista: lista, personas: personas, ev: EV[ev], d0: d0, d1: d1, crit: crit, sexo: sexo, edad: edad, reg: reg, cod: $("sel-codigos").value };
+    // Referencia = todo el país (suma de departamentos; si no hay departamentos, suma de localidades)
+    var refNivel = lista.some(function (a) { return a.nivel === "departamento" && a.den > 0; }) ? "departamento" : "localidad";
+    var refN = {}, refD = {}, pesoE = {}, Wtot = 0;
+    lista.forEach(function (a) { if (a.nivel !== refNivel) return;
+      Object.keys(a.ds).forEach(function (k) { refD[k] = (refD[k] || 0) + a.ds[k]; var e = k.split("|")[1]; pesoE[e] = (pesoE[e] || 0) + a.ds[k]; });
+      Object.keys(a.ns).forEach(function (k) { refN[k] = (refN[k] || 0) + a.ns[k]; }); });
+    ED.forEach(function (e) { Wtot += pesoE[e] || 0; });
+    lista.forEach(function (a) {
+      // Tasa estandarizada por edad (método directo; estándar: usuarios ASSE del país en el período)
+      var W = 0, dsr = 0, v = 0, O = 0;
+      ED.forEach(function (e) {
+        var ne = 0, de = 0; SX.forEach(function (s) { ne += a.ns[s + "|" + e] || 0; de += a.ds[s + "|" + e] || 0; });
+        var w = pesoE[e] || 0; if (!(w > 0) || !(de > 0)) return;
+        W += w; dsr += w * ne / de; v += w * w * ne / (de * de); O += ne; });
+      a.est = W > 0 && Math.abs(W - Wtot) <= 1e-9 * Wtot ? dsr / W * 10000 : NaN;   // solo si hay denominador en todos los grupos de edad
+      if (isFinite(a.est) && O > 0) { var io = icPois(O), f = Math.sqrt(v / (W * W) * 1e8 / O);
+        a.estIC = [Math.max(0, a.est + f * (io[0] - O)), a.est + f * (io[1] - O)]; }   // método de Dobson
+      else a.estIC = isFinite(a.est) ? [0, NaN] : [NaN, NaN];
+      // Razón observados / esperados (estandarización indirecta por edad y sexo)
+      var E = 0, Ob = 0, okE = true;
+      Object.keys(a.ds).forEach(function (k) { var d = a.ds[k]; Ob += a.ns[k] || 0; if (!(d > 0)) return;
+        if (!(refD[k] > 0)) { okE = false; return; } E += (refN[k] || 0) / refD[k] * d; });
+      a.esp = okE && E > 0 ? E : NaN; a.obs = Ob;
+      a.rme = a.esp > 0 ? Ob / a.esp : NaN;
+      var ir = icPois(Ob); a.rmeIC = a.esp > 0 ? [ir[0] / a.esp, ir[1] / a.esp] : [NaN, NaN];
+    });
+    return { lista: lista, personas: personas, ev: EV[ev], d0: d0, d1: d1, crit: crit, sexo: sexo, edad: edad, reg: reg, cod: $("sel-codigos").value, hayAmp: hayAmp };
   }
+  var IND = {
+    n: { ley: "n", dec: 0 }, tasa: { ley: "x 10.000", dec: 1 }, tasa_est: { ley: "x 10.000 (estand.)", dec: 1 },
+    rme: { ley: "Observados / esperados", dec: 2 }, pct_amp: { ley: "% solo por ampliados", dec: 1 }
+  };
+  function oculto(a) { return $("chk-cinco").checked && a.n > 0 && a.n < 5; }
+  function textoIC(x, d) { return isFinite(x[0]) && isFinite(x[1]) ? fmt(x[0], d) + "–" + fmt(x[1], d) : "–"; }
 
   function textoN(a) {
     var cinco = $("chk-cinco").checked;
@@ -141890,8 +141945,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     return fmt(a.n, 0) + (a.sup ? "*" : "");
   }
   function valor(a, ind) {
-    if ($("chk-cinco").checked && a.n > 0 && a.n < 5) return NaN;
-    return ind === "tasa" ? a.tasa : a.n;
+    if (oculto(a)) return NaN;
+    return { n: a.n, tasa: a.tasa, tasa_est: a.est, rme: a.rme, pct_amp: a.pct }[ind];
   }
 
   // ---------- dibujo ----------
@@ -141904,6 +141959,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     return "<b>" + a.nombre + "</b>" + (a.nivel === "localidad" && a.loc ? " (" + a.loc.departamento + (a.loc.estado !== "seleccionada" ? ", en duda" : "") + ")" : "") +
       "<br>n = " + textoN(a) + (r.personas ? " personas" : " registros") +
       "<br>Usuarios ASSE: " + fmt(a.den, 0) + "<br>" + fmt(a.tasa, 1) + " " + unidad +
+      (oculto(a) ? "" :
+        (isFinite(a.tasa) ? " (IC95% " + textoIC(a.tasaIC, 1) + ")" : "") +
+        (isFinite(a.est) ? "<br>Estandarizada por edad: " + fmt(a.est, 1) + " (IC95% " + textoIC(a.estIC, 1) + ")" : "") +
+        (isFinite(a.rme) ? "<br>Observados/esperados: " + fmt(a.rme, 2) + " (IC95% " + textoIC(a.rmeIC, 2) + "; esperados " + fmt(a.esp, 1) + ")" : "") +
+        (isFinite(a.pct) ? "<br>Captado solo por códigos ampliados: " + fmt(a.pct, 1) + "%" : "")) +
       (a.sup ? "<br><i>* incluye celdas menores a 5 que no se suman</i>" : "") +
       (a.nivel === "localidad" && a.loc && a.loc.problemas_senalados ? "<br><br><b>Problemas señalados (13/11):</b> " + a.loc.problemas_senalados : "") +
       (a.nivel === "localidad" && contamina(a.loc, r.ev) ? "<br><span style='color:#7fe0d0'>Tiene problema señalado para " + r.ev.contaminante.toLowerCase() + "</span>" : "") +
@@ -141919,8 +141979,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var titulo = el("text", { x: 24, y: 40, "font-size": 26, "font-weight": "bold", "font-family": "Helvetica, Arial, sans-serif", fill: "#111" }, svg);
     titulo.textContent = r.ev ? (r.ev.nombre.toUpperCase() + (norm(r.ev.nombre).indexOf(norm(faseTxt)) >= 0 ? "" : " (" + faseTxt + ")")) : "";
     var sub = el("text", { x: 24, y: 64, "font-size": 15, "font-family": "Helvetica, Arial, sans-serif", fill: "#333" }, svg);
-    var indTxt = ind === "tasa" ? (r.personas ? "Personas únicas con diagnóstico por 10.000 usuarios ASSE" : "Registros del diagnóstico por 10.000 usuarios-año ASSE")
-                                : (r.personas ? "Frecuencia absoluta de personas únicas con diagnóstico registrado" : "Frecuencia absoluta de registros del diagnóstico");
+    var indTxt = {
+      n: r.personas ? "Frecuencia absoluta de personas únicas con diagnóstico registrado" : "Frecuencia absoluta de registros del diagnóstico",
+      tasa: r.personas ? "Personas únicas con diagnóstico por 10.000 usuarios ASSE" : "Registros del diagnóstico por 10.000 usuarios-año ASSE",
+      tasa_est: "Tasa estandarizada por edad por 10.000 usuarios ASSE" + (r.edad ? " (un solo grupo de edad: igual a la cruda)" : ""),
+      rme: "Casos observados / esperados según las tasas del país por edad y sexo",
+      pct_amp: "% de los casos captado solo por códigos ampliados y de síntomas" + (r.hayAmp ? "" : " (este evento no tiene ampliados)")
+    }[ind];
     sub.textContent = indTxt + " · " + (r.d0 === r.d1 ? r.d0 : r.d0 + "–" + r.d1) + " · " + (r.crit === "residencia" ? "por residencia" : "por unidad ejecutora") +
       (r.sexo ? " · sexo " + r.sexo : "") + (r.edad ? " · " + r.edad + " años" : "");
     var sub2 = el("text", { x: 24, y: 82, "font-size": 13, "font-family": "Helvetica, Arial, sans-serif", fill: "#555" }, svg);
@@ -141946,7 +142011,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (verDep) DEPTOS.forEach(function (d) {
       var a = byDep[norm(d.nombre)], x = d.lab[0], y = d.lab[1];
       if (norm(d.nombre) === "MONTEVIDEO") { y += 30; }
-      var lab = a ? (ind === "tasa" ? fmt(valor(a, ind), 1) : "n=" + textoN(a)) : "sin dato";
+      var lab = a ? (ind === "n" ? "n=" + textoN(a) : fmt(valor(a, ind), IND[ind].dec) + (ind === "pct_amp" && isFinite(valor(a, ind)) ? "%" : "")) : "sin dato";
       var vv = a ? valor(a, ind) : NaN, claro = isFinite(vv) && maxD > 0 && vv / maxD > 0.62 && norm(d.nombre) !== "MONTEVIDEO";
       [d.nombre, lab].forEach(function (t, i) {
         var mvd = norm(d.nombre) === "MONTEVIDEO";
@@ -141954,7 +142019,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       });
     });
     // leyenda departamentos
-    if (verDep) leyenda(X0 + MW + 30, 470, maxD, ind === "tasa" ? "x 10.000" : "n", "Departamentos", true);
+    if (verDep) leyenda(X0 + MW + 30, 470, maxD, IND[ind].ley, "Departamentos", true, IND[ind].dec);
 
     // localidades
     if (verLoc && locs.length) {
@@ -141977,7 +142042,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         etiquetasLoc.push([a.nombre, xy[0] + rad + 3, xy[1] + 4]);
       });
       etiquetasLoc.forEach(function (e) { texto(gL, e[0], e[1], e[2], { size: 12, bold: true, fill: "#111111", halo: "#ffffff", haloW: 3 }); });
-      leyenda(X0 + MW + 30, verDep ? 250 : 470, maxL, ind === "tasa" ? "x 10.000" : "n", "Localidades (círculos)", false);
+      leyenda(X0 + MW + 30, verDep ? 250 : 470, maxL, IND[ind].ley, "Localidades (círculos)", false, IND[ind].dec);
       if (hayExpo) {
         var yA = 160, xA = X0 + MW + 30;
         el("circle", { cx: xA + 9, cy: yA - 5, r: 8, fill: "none", stroke: "#00796b", "stroke-width": 3 }, svg);
@@ -142005,8 +142070,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       " Tasas por 10.000.";
   }
   function textoRegistro(reg) {
-    return { "": "consultas y egresos", consultas: "consultas (policlínica y urgencia)", policlinica: "consultas de policlínica (HCEA)",
-             urgencia: "consultas de urgencia y emergencia (GEO)", egreso: "egresos hospitalarios" }[reg] || reg;
+    return { "": "consultas y egresos", consultas: "consultas (policlínica y urgencia/emergencia)", policlinica: "policlínica, consultas no urgentes (HCEA)",
+             urgencia: "urgencia y emergencia (GeoSalud)", egreso: "egresos hospitalarios (base de egresos de ASSE)" }[reg] || reg;
   }
 
   // ---------- evolución por año y por mes ----------
@@ -142051,10 +142116,10 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       porMes[f.mes] += nDe(f).n; hayMes = true;
     });
     var nombre = sel ? sel.nombre : "Todo el país (suma de departamentos)";
-    var vals = anios.map(function (y) { return ind === "tasa" ? (denAnio[y] > 0 ? porAnio[y] / denAnio[y] * 10000 : NaN) : porAnio[y]; });
+    var vals = anios.map(function (y) { return ind !== "n" ? (denAnio[y] > 0 ? porAnio[y] / denAnio[y] * 10000 : NaN) : porAnio[y]; });
     var html = "<h2>Evolución: " + nombre + "</h2><div class='sub'>" + r.ev.nombre + " · " + textoRegistro(r.reg) +
       (sel ? " · <a id='lnk-pais'>ver todo el país</a>" : " · clic en el mapa para elegir un área") + "</div>";
-    html += barras(ind === "tasa" ? "Por año (por 10.000 usuarios ASSE)" : "Por año (n)", anios.map(function (y) { return "'" + String(y).slice(2); }), vals, ind === "tasa" ? 1 : 0,
+    html += barras(ind !== "n" ? "Por año (tasa cruda por 10.000 usuarios ASSE)" : "Por año (n)", anios.map(function (y) { return "'" + String(y).slice(2); }), vals, ind !== "n" ? 1 : 0,
       r.personas ? "Crónico: personas con diagnóstico en cada año." : "");
     if (hayMes) html += barras("Por mes, suma " + (r.d0 === r.d1 ? r.d0 : r.d0 + "–" + r.d1) + " (n)", MESES_TXT, MESES_TXT.map(function (x, i) { return porMes[i + 1]; }), 0,
       "Estacionalidad: por residencia, todas las edades y ambos sexos.");
@@ -142062,43 +142127,61 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var l = document.getElementById("lnk-pais"); if (l) l.addEventListener("click", function () { SEL = null; serie(); });
   }
 
-  function leyenda(x, y, max, titulo, sub, conBarra) {
+  function leyenda(x, y, max, titulo, sub, conBarra, dec) {
     var g = el("g", {}, svg), h = 150, wbar = 18;
     var t1 = el("text", { x: x, y: y - 26, "font-size": 12, "font-family": "Helvetica, Arial, sans-serif", fill: "#555" }, g); t1.textContent = sub;
     var t2 = el("text", { x: x, y: y - 8, "font-size": 15, "font-weight": "bold", "font-family": "Helvetica, Arial, sans-serif", fill: "#111" }, g); t2.textContent = titulo;
     for (var i = 0; i < 60; i++) el("rect", { x: x, y: y + h - (i + 1) * h / 60, width: wbar, height: h / 60 + 0.6, fill: colorPlasma(i / 59) }, g);
     [0, 0.5, 1].forEach(function (f) {
       var tt = el("text", { x: x + wbar + 6, y: y + h - f * h + 4, "font-size": 12, "font-family": "Helvetica, Arial, sans-serif", fill: "#222" }, g);
-      tt.textContent = fmt(max * f, titulo === "n" ? 0 : 1);
+      tt.textContent = fmt(max * f, dec == null ? 1 : dec);
     });
   }
 
   function tablas(r, ind, deps, locs, verDep, verLoc) {
     var html = "", den = r.personas ? "Usuarios ASSE (prom.)" : "Usuarios-año ASSE";
+    var extra = {
+      n: [], tasa: [["IC95%", function (a) { return textoIC(a.tasaIC, 1); }]],
+      tasa_est: [["Estand. x 10.000", function (a) { return fmt(a.est, 1); }], ["IC95%", function (a) { return textoIC(a.estIC, 1); }]],
+      rme: [["Esperados", function (a) { return fmt(a.esp, 1); }], ["O/E", function (a) { return fmt(a.rme, 2); }], ["IC95%", function (a) { return textoIC(a.rmeIC, 2); }]],
+      pct_amp: [["% solo ampliados", function (a) { return isFinite(a.pct) ? fmt(a.pct, 1) + "%" : "–"; }]]
+    }[ind];
     function bloque(tit, lista) {
-      lista = lista.slice().sort(function (a, b) {
-        var va = ind === "tasa" ? a.tasa : a.n, vb = ind === "tasa" ? b.tasa : b.n; return (vb || 0) - (va || 0); });
-      var s = "<table><thead><tr><th>" + tit + "</th><th>n</th><th>" + den + "</th><th>x 10.000</th></tr></thead><tbody>";
+      lista = lista.slice().sort(function (a, b) { var va = valor(a, ind), vb = valor(b, ind);
+        return (isFinite(vb) ? vb : -1) - (isFinite(va) ? va : -1); });
+      var s = "<table><thead><tr><th>" + tit + "</th><th>n</th><th>" + den + "</th><th>x 10.000</th>" +
+        extra.map(function (c) { return "<th>" + c[0] + "</th>"; }).join("") + "</tr></thead><tbody>";
       lista.forEach(function (a) {
         var cls = a.nivel === "localidad" && a.loc && a.loc.estado !== "seleccionada" ? " class='duda'" : "";
-        var tasa = ($("chk-cinco").checked && a.n > 0 && a.n < 5) ? "–" : fmt(a.tasa, 1);
+        var tasa = oculto(a) ? "–" : fmt(a.tasa, 1);
         var marca = a.nivel === "localidad" && $("chk-expo").checked && contamina(a.loc, r.ev) ? " <span class='expu' title='Problema de agua señalado para este contaminante'>●</span>" : "";
-        s += "<tr" + cls + "><td>" + a.nombre + marca + "</td><td>" + textoN(a) + "</td><td>" + fmt(a.den, 0) + "</td><td>" + tasa + "</td></tr>";
+        s += "<tr" + cls + "><td>" + a.nombre + marca + "</td><td>" + textoN(a) + "</td><td>" + fmt(a.den, 0) + "</td><td>" + tasa + "</td>" +
+          extra.map(function (c) { return "<td>" + (oculto(a) ? "–" : c[1](a)) + "</td>"; }).join("") + "</tr>";
       });
       return s + "</tbody></table>";
     }
     if (verLoc && locs.length) html += bloque("Localidad", locs) + "<div class='nota-tabla'>En cursiva: localidades en duda." +
       ($("chk-expo").checked ? " <span class='expu'>●</span> problema de agua señalado para " + (r.ev ? r.ev.contaminante.toLowerCase() : "el contaminante") + " (relatoría del 13/11)." : "") + "</div>";
     if (verDep) html += bloque("Departamento", deps);
+    var expl = {
+      tasa: "IC95%: intervalo de confianza de Poisson (Byar). En áreas con pocos casos el intervalo es amplio.",
+      tasa_est: "Estandarización directa por edad. Población estándar: usuarios ASSE de todo el país en el período. IC95% por el método de Dobson. Solo se calcula si el área tiene denominador en todos los grupos de edad.",
+      rme: "Esperados: casos que tendría el área con las tasas del país por edad y sexo. O/E mayor a 1: más casos que los esperados; si el IC95% incluye el 1, la diferencia no es estadísticamente significativa.",
+      pct_amp: "Parte de los casos que aparece solo con los códigos ampliados y de síntomas (no con el código específico). Un valor alto sugiere subregistro o mala codificación del código específico."
+    }[ind];
+    if (expl) html += "<div class='nota-tabla'>" + expl + "</div>";
     $("tablas").innerHTML = html;
   }
 
   // ---------- descargas ----------
   $("btn-csv").addEventListener("click", function () {
     var r = ultimo; if (!r) return;
-    var lin = ["nivel,area,n,suprimidas,denominador,tasa_x10000,evento,registro,codigos,criterio,desde,hasta,sexo,edad,datos"];
+    var lin = ["nivel,area,n,suprimidas,denominador,tasa_x10000,tasa_ic95_inf,tasa_ic95_sup,tasa_estandarizada,estand_ic95_inf,estand_ic95_sup,esperados,razon_obs_esp,oe_ic95_inf,oe_ic95_sup,pct_solo_ampliados,evento,registro,codigos,criterio,desde,hasta,sexo,edad,datos"];
+    var nf = function (x, d) { return isFinite(x) ? x.toFixed(d) : ""; };
     r.lista.forEach(function (a) {
-      lin.push([a.nivel, '"' + a.nombre + '"', a.n, a.sup, Math.round(a.den), isFinite(a.tasa) ? a.tasa.toFixed(2) : "", r.ev ? r.ev.evento : "", r.reg || "todos", r.cod, r.crit, r.d0, r.d1, r.sexo || "todos", r.edad || "todas", META.simulado ? "SIMULADOS" : "reales"].join(","));
+      lin.push([a.nivel, '"' + a.nombre + '"', a.n, a.sup, Math.round(a.den), nf(a.tasa, 2), nf(a.tasaIC[0], 2), nf(a.tasaIC[1], 2), nf(a.est, 2), nf(a.estIC[0], 2), nf(a.estIC[1], 2),
+        nf(a.esp, 2), nf(a.rme, 3), nf(a.rmeIC[0], 3), nf(a.rmeIC[1], 3), nf(a.pct, 1),
+        r.ev ? r.ev.evento : "", r.reg || "todos", r.cod, r.crit, r.d0, r.d1, r.sexo || "todos", r.edad || "todas", META.simulado ? "SIMULADOS" : "reales"].join(","));
     });
     var b = new Blob(["﻿" + lin.join("\n")], { type: "text/csv;charset=utf-8" });
     descargar(b, "tabla_" + (r.ev ? r.ev.evento : "evento") + "_" + r.d0 + "-" + r.d1 + (META.simulado ? "_SIMULADO" : "") + ".csv");
@@ -142197,9 +142280,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function registro(v) {
     var s = clave(v);
     if (!s || s === "todos") return "";
-    if (s.indexOf("egreso") === 0) return "egreso";
+    if (s.indexOf("egreso") === 0 || s.indexOf("internacion") === 0) return "egreso";
     if (s.indexOf("policlin") === 0 || s === "hcea") return "policlinica";
-    if (s.indexOf("urgen") === 0 || s.indexOf("emergen") === 0 || s === "geo") return "urgencia";
+    if (s.indexOf("urgen") === 0 || s.indexOf("emergen") === 0 || s === "geo" || s.indexOf("geosalud") === 0 || s.indexOf("geo_salud") === 0) return "urgencia";
     if (s.indexOf("consulta") === 0) return "consulta";
     return s;
   }
@@ -142314,7 +142397,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       ["area", "nombre del departamento o la localidad (mayúsculas y tildes no importan)"],
       ["anio / mes", "año (2015) y mes (1 a 12)"], ["sexo", "F o M (también acepta Femenino / Masculino)"],
       ["edad", "0-4, 5-14, 15-64 o 65+"], ["evento", "clave del evento de la matriz (por ejemplo A09, E03, D59.3)"],
-      ["registro", "policlinica, urgencia o egreso (vacío = todos)"],
+      ["registro", "policlinica (HCEA: consultas no urgentes), urgencia (GeoSalud: urgencia y emergencia) o egreso (base de egresos de ASSE); vacío = todos"],
       ["n_especifico", "casos con el código específico (puede venir como <5)"],
       ["n_ampliado", "casos que se suman con los códigos ampliados y de síntomas (opcional)"],
       ["usuarios_asse", "usuarios ASSE del área, año, sexo y edad (denominador)"], [""], ["Claves de evento:"]];

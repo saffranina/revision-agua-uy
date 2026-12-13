@@ -34,12 +34,26 @@ Recrea los mapas de consultas ASSE de Anahí (plenaria del 28/10/2026: mapas por
 - Mostrar departamentos, localidades o ambos.
 - Período (2015 a 2024 en la simulación; el período del pedido sigue abierto).
 - Sexo y grupo de edad (0-4, 5-14, 15-64, 65+).
-- Registro: consultas de policlínica (HCEA), consultas de urgencia y emergencia (GEO), egresos, o todos. Solo se activan los registros que la matriz pide para ese evento.
+- Registro: policlínica, consultas no urgentes (HCEA); urgencia y emergencia (GeoSalud); egresos hospitalarios (base de egresos de ASSE); o todos. Solo se activan los registros que la matriz pide para ese evento.
 - Códigos: solo el CIE-10 específico, o específico más los códigos ampliados y de síntomas (nota 2 de la matriz).
-- Indicador: n o por 10.000 usuarios ASSE.
+- Indicador:
+  - n (frecuencia absoluta);
+  - tasa cruda por 10.000 usuarios ASSE, con IC95% (Poisson, aproximación de Byar);
+  - tasa estandarizada por edad (método directo; población estándar: usuarios ASSE de todo el país en el período; IC95% por el método de Dobson). Solo se calcula si el área tiene denominador en todos los grupos de edad;
+  - razón observados / esperados (estandarización indirecta por edad y sexo con las tasas del país; mayor a 1 = más casos que los esperados; IC95% de Poisson);
+  - % de los casos captado solo por los códigos ampliados y de síntomas (indicador de mala codificación del código específico).
 - Incluir o no las localidades en duda, ocultar conteos menores a 5 y marcar con un anillo verde las localidades con problema de agua señalado para el contaminante del evento.
 - Clic en un departamento o una localidad: muestra su evolución por año y la distribución por mes (estacionalidad).
 - Botones para descargar el mapa como imagen PNG y la tabla como CSV.
+
+## Fuentes de ASSE (según lo conversado con ASSE)
+| Fuente | Qué registra | Diagnóstico |
+|---|---|---|
+| GeoSalud | Urgencia y emergencia (con triage) e internaciones | Se registra en SNOMED y el sistema lo empata automáticamente con CIE-10; lo que no se puede empatar queda como término propio del servidor terminológico ("consultas que quedan por fuera"). Se puede pedir también el motivo de consulta del triage. |
+| HCEA | Solo policlínica: consultas no urgentes y no coordinadas | Diagnóstico al cierre de la consulta (CIE-10) y términos propios del servidor terminológico. |
+| Base de egresos de ASSE | Egresos hospitalarios (hojas de egreso) | Es otra fuente, por fuera de los sistemas: un Excel aparte. CIE-10, con la misma consideración. |
+
+En el mapa: `policlinica` = HCEA, `urgencia` = GeoSalud, `egreso` = base de egresos. El cargador también reconoce "GeoSalud", "HCEA" e "internación" en la columna `registro`.
 
 ## Cómo se calcula (igual que en la plenaria)
 - Crónicos (`tipo_conteo = personas`): cada persona cuenta una vez en el período. Denominador: promedio de usuarios ASSE de los años del período.
