@@ -1,0 +1,720 @@
+id_usuario,id_internacion,fecha_ingreso,fecha_egreso,edad,sexo,departamento,localidad,establecimiento,diagnostico_principal,diagnosticos_secundarios,condicion_egreso
+U1988280,I000001,01/02/2017,23/02/2017,51,F,Colonia,Carmelo,Hospital de Colonia,G20.4,,Alta
+U4453890,I000002,25/02/2022,06/03/2022,11,M,Artigas,Bella Unión,Hospital de Artigas,K52.9,,Alta
+U1633631,I000003,30/11/2022,01/12/2022,25,M,Colonia,Carmelo,Hospital de Colonia,A05.7,,Alta
+U4445971,I000004,23/11/2022,23/11/2022,11,M,Artigas,Bella Unión,Hospital de Artigas,A03.1,J44.1,Alta
+U3740085,I000005,07/12/2024,15/12/2024,15,M,Colonia,Carmelo,Hospital de Colonia,A04.7,,Alta
+U7626608,I000006,28/12/2019,29/12/2019,0,F,Colonia,Carmelo,Hospital de Colonia,A07.0,Z00.0,Alta
+U1492184,I000007,22/12/2019,25/12/2019,33,M,Artigas,Bella Unión,Hospital de Artigas,I50.9,A00 N39.0,Alta
+U3134829,I000008,29/02/2020,02/03/2020,64,M,Rocha,Lascano,Hospital de Rocha,C44,N39.0,Alta
+U8259517,I000009,05/09/2024,06/09/2024,0,M,Paysandú,Guichón,Hospital de Paysandú,A08,,Alta
+U5822171,I000010,01/01/2018,06/01/2018,57,F,Artigas,Bella Unión,Hospital de Artigas,E03.9,,Alta
+U6365781,I000011,23/06/2018,29/06/2018,88,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,C44.2,,Alta
+U5228246,I000012,26/12/2020,06/01/2021,93,F,Artigas,Bella Unión,Hospital de Artigas,N18,,Alta
+U5791106,I000013,05/01/2016,13/01/2016,72,M,Colonia,Carmelo,Hospital de Colonia,I10.0,,Alta
+U4658689,I000014,12/07/2015,12/07/2015,17,F,Colonia,Carmelo,Hospital de Colonia,C44.0,,Alta
+U0155579,I000015,13/09/2023,14/09/2023,77,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,C92.2,R50.9,Fallecido
+U5289892,I000016,02/12/2018,02/12/2018,2,M,Paysandú,Guichón,Hospital de Paysandú,A09,K80.2,Alta
+U4197681,I000017,17/11/2015,17/11/2015,23,M,Colonia,Carmelo,Hospital de Colonia,K52.9,I50.9,Alta
+U2652865,I000018,07/01/2024,10/01/2024,40,M,Paysandú,Guichón,Hospital de Paysandú,N18,,Alta
+U7619784,I000019,29/01/2015,31/01/2015,44,M,Artigas,Bella Unión,Hospital de Artigas,A00.4,I50.9,Alta
+U7078491,I000020,08/12/2017,08/12/2017,64,F,Colonia,Carmelo,Hospital de Colonia,K52.9,J44.1,Alta
+U6435346,I000021,29/10/2017,14/11/2017,80,F,Rocha,Lascano,Hospital de Rocha,N18.4,,Alta
+U4191468,I000022,08/03/2015,17/03/2015,21,F,Colonia,Carmelo,Hospital de Colonia,C19.8,,Alta
+U5585212,I000023,18/07/2016,18/07/2016,44,M,Colonia,Carmelo,Hospital de Colonia,I10,J44.1,Alta
+U0160697,I000024,26/08/2021,31/08/2021,63,F,Colonia,Carmelo,Hospital de Colonia,I50.9,K52.9 S72.0,Alta
+U0657277,I000025,11/04/2020,14/04/2020,27,F,Paysandú,Guichón,Hospital de Paysandú,R11.6,,Alta
+U3443670,I000026,21/01/2017,26/01/2017,52,F,Rocha,Lascano,Hospital de Rocha,I10,N39.0,Alta
+U6250408,I000027,06/11/2020,07/11/2020,79,M,Colonia,Carmelo,Hospital de Colonia,I10,,Alta
+U4526867,I000028,13/03/2022,13/03/2022,25,M,Rocha,Lascano,Hospital de Rocha,K52.9,,Alta
+U7043403,I000029,16/09/2016,29/09/2016,56,M,Artigas,Bella Unión,Hospital de Artigas,C20.6,,Alta
+U1013632,I000030,14/05/2024,14/05/2024,37,M,Paysandú,Guichón,Hospital de Paysandú,A09,E86,Alta
+U2865583,I000031,26/09/2024,02/10/2024,75,M,Rocha,Lascano,Hospital de Rocha,C19,,Alta
+U6504911,I000032,20/09/2024,20/09/2024,2,M,Artigas,Bella Unión,Hospital de Artigas,A06.8,,Alta
+U8177526,I000033,07/01/2016,08/01/2016,53,F,Rocha,Lascano,Hospital de Rocha,A00.1,,Traslado
+U3847539,I000034,29/07/2020,29/07/2020,59,M,Rocha,Lascano,Hospital de Rocha,I12,J44.1,Alta
+U0181042,I000035,23/03/2020,23/03/2020,5,F,Rocha,Lascano,Hospital de Rocha,A08.0,Z00.0,Alta
+U4840826,I000036,14/03/2022,14/03/2022,42,F,Colonia,Carmelo,Hospital de Colonia,C44,J18.9,Alta
+U7751606,I000037,08/11/2021,08/11/2021,59,F,Colonia,Carmelo,Hospital de Colonia,A08.5,,Alta
+U0529478,I000038,27/03/2020,29/03/2020,23,M,Rocha,Lascano,Hospital de Rocha,A03,,Alta
+U6259422,I000039,07/03/2024,09/03/2024,20,F,Artigas,Bella Unión,Hospital de Artigas,A03.2,,Alta
+U6614682,I000040,15/06/2024,19/06/2024,53,F,Colonia,Carmelo,Hospital de Colonia,I10,J18.9,Alta
+U4061352,I000041,06/02/2023,11/02/2023,67,M,Rocha,Lascano,Hospital de Rocha,R50.9,I12 S72.0,Alta
+U6419508,I000042,26/08/2019,12/09/2019,94,M,Rocha,Lascano,Hospital de Rocha,N18.1,R50.9,Fallecido
+U9297517,I000043,25/03/2020,27/03/2020,9,M,Colonia,Carmelo,Hospital de Colonia,A05,,Alta
+U2760930,I000044,05/02/2015,04/03/2015,69,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,Z00.0,C19 J18.9,Alta
+U3932942,I000045,23/09/2016,23/09/2016,8,M,Rocha,Lascano,Hospital de Rocha,K52.1,,Alta
+U3763842,I000046,21/11/2024,24/11/2024,21,M,Colonia,Carmelo,Hospital de Colonia,A06.8,E86,Alta
+U7376001,I000047,11/01/2015,11/01/2015,65,M,Artigas,Bella Unión,Hospital de Artigas,C44.6,R50.9,Alta
+U5149667,I000048,29/10/2015,01/11/2015,62,F,Colonia,Carmelo,Hospital de Colonia,I10,,Alta
+U7675217,I000049,16/04/2015,20/04/2015,63,M,Artigas,Bella Unión,Hospital de Artigas,A01.7,,Alta
+U6443265,I000050,16/04/2021,20/04/2021,35,M,Rocha,Lascano,Hospital de Rocha,R50.9,N19.6 Z00.0,Alta
+U3429538,I000051,17/10/2020,25/10/2020,1,F,Colonia,Carmelo,Hospital de Colonia,Q63.5,N39.0,Alta
+U2654571,I000052,30/04/2019,30/04/2019,39,F,Artigas,Bella Unión,Hospital de Artigas,L24.1,J18.9,Alta
+U1893252,I000053,25/01/2023,29/01/2023,43,M,Colonia,Carmelo,Hospital de Colonia,N18,,Alta
+U8397552,I000054,05/05/2019,26/05/2019,91,M,Artigas,Bella Unión,Hospital de Artigas,I10.5,,Alta
+U4373605,I000055,02/09/2015,05/09/2015,76,M,Colonia,Carmelo,Hospital de Colonia,C21,E86,Alta
+U3555631,I000056,24/07/2015,25/07/2015,7,F,Paysandú,Guichón,Hospital de Paysandú,A07,,Alta
+U5481654,I000057,01/09/2021,07/09/2021,61,M,Artigas,Bella Unión,Hospital de Artigas,C82.0,,Alta
+U7854553,I000058,24/01/2022,24/01/2022,17,F,Colonia,Carmelo,Hospital de Colonia,R10,,Traslado
+U9321274,I000059,12/12/2020,12/12/2020,10,M,Colonia,Carmelo,Hospital de Colonia,A04.1,,Alta
+U2061257,I000060,02/05/2023,02/05/2023,9,F,Colonia,Carmelo,Hospital de Colonia,A02,,Alta
+U1625712,I000061,10/03/2022,12/03/2022,25,M,Colonia,Carmelo,Hospital de Colonia,A08.7,,Alta
+U3134829,I000062,01/01/2016,03/01/2016,60,M,Rocha,Lascano,Hospital de Rocha,C44.4,,Alta
+U9381214,I000063,26/07/2018,27/07/2018,73,F,Rocha,Lascano,Hospital de Rocha,A03.8,,Alta
+U8766944,I000064,01/12/2020,01/12/2020,12,F,Colonia,Carmelo,Hospital de Colonia,A02,J44.1,Alta
+U7138431,I000065,16/11/2024,25/11/2024,29,F,Artigas,Bella Unión,Hospital de Artigas,C18.9,,Alta
+U5362869,I000066,08/04/2023,11/04/2023,41,F,Artigas,Bella Unión,Hospital de Artigas,N19.3,Z00.0,Alta
+U2700379,I000067,04/04/2017,15/04/2017,78,F,Paysandú,Guichón,Hospital de Paysandú,K80.2,C84 S72.0,Alta
+U8307031,I000068,28/11/2024,28/11/2024,8,M,Paysandú,Guichón,Hospital de Paysandú,A02.4,,Alta
+U2819775,I000069,22/08/2018,25/08/2018,26,F,Colonia,Carmelo,Hospital de Colonia,E86,E03 K80.2,Alta
+U8579689,I000070,01/10/2020,03/10/2020,24,F,Artigas,Bella Unión,Hospital de Artigas,I13,Z00.0,Alta
+U9141938,I000071,22/03/2017,24/03/2017,64,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,K52.1,,Alta
+U3698173,I000072,03/03/2015,03/03/2015,42,F,Paysandú,Guichón,Hospital de Paysandú,A04.0,,Alta
+U3911986,I000073,27/01/2015,27/01/2015,13,M,Paysandú,Guichón,Hospital de Paysandú,A01,,Alta
+U4284179,I000074,04/04/2016,04/04/2016,1,M,Paysandú,Guichón,Hospital de Paysandú,K52.9,,Alta
+U6593726,I000075,02/11/2016,06/11/2016,48,F,Rocha,Lascano,Hospital de Rocha,C92.4,,Alta
+U5586307,I000076,25/12/2022,04/01/2023,2,M,Artigas,Bella Unión,Hospital de Artigas,A09.7,E86,Alta
+U5473735,I000077,19/06/2021,07/07/2021,82,M,Artigas,Bella Unión,Hospital de Artigas,C84.3,,Fallecido
+U6995889,I000078,04/08/2020,17/08/2020,74,F,Artigas,Bella Unión,Hospital de Artigas,S72.0,C67.0 K80.2,Alta
+U4900766,I000079,03/01/2020,05/01/2020,78,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,R50.9,N19 R50.9,Fallecido
+U5228246,I000080,12/09/2016,01/10/2016,88,F,Artigas,Bella Unión,Hospital de Artigas,N19,K80.2,Alta
+U2947574,I000081,10/11/2020,12/11/2020,78,F,Artigas,Bella Unión,Hospital de Artigas,L50.9,,Alta
+U1798224,I000082,29/07/2018,30/07/2018,34,F,Colonia,Carmelo,Hospital de Colonia,N18.8,,Alta
+U1007419,I000083,06/04/2020,07/04/2020,23,F,Artigas,Bella Unión,Hospital de Artigas,J44.1,K52.1 K80.2,Alta
+U6140637,I000084,13/12/2024,13/12/2024,12,F,Artigas,Bella Unión,Hospital de Artigas,A06,Z00.0,Alta
+U8007815,I000085,29/09/2016,29/09/2016,23,F,Artigas,Bella Unión,Hospital de Artigas,A02.6,,Alta
+U1679439,I000086,08/07/2017,09/07/2017,84,F,Colonia,Carmelo,Hospital de Colonia,S72.0,N19.7 S72.0,Alta
+U8631710,I000087,02/09/2015,14/09/2015,62,M,Paysandú,Guichón,Hospital de Paysandú,C20.5,,Alta
+U1766548,I000088,20/10/2020,24/10/2020,84,M,Colonia,Carmelo,Hospital de Colonia,N18,,Alta
+U1769349,I000089,11/01/2020,12/01/2020,3,F,Artigas,Bella Unión,Hospital de Artigas,A05.2,,Alta
+U0881326,I000090,03/12/2022,06/12/2022,2,F,Colonia,Carmelo,Hospital de Colonia,A05.4,,Alta
+U5386626,I000091,05/11/2023,05/11/2023,58,F,Artigas,Bella Unión,Hospital de Artigas,N19.4,,Alta
+U8552520,I000092,10/02/2018,13/02/2018,73,M,Paysandú,Guichón,Hospital de Paysandú,C67,S72.0,Alta
+U2325385,I000093,25/10/2023,25/10/2023,13,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,A04,,Alta
+U4238982,I000094,06/07/2018,19/07/2018,72,F,Colonia,Carmelo,Hospital de Colonia,C18.1,,Alta
+U4886023,I000095,12/11/2017,13/11/2017,29,M,Paysandú,Guichón,Hospital de Paysandú,A02,,Traslado
+U7043403,I000096,18/01/2018,03/02/2018,58,M,Artigas,Bella Unión,Hospital de Artigas,C19.0,,Alta
+U1883627,I000097,09/12/2023,10/12/2023,48,F,Rocha,Lascano,Hospital de Rocha,A02,,Alta
+U0819069,I000098,02/08/2019,06/08/2019,11,F,Artigas,Bella Unión,Hospital de Artigas,A00,,Traslado
+U1742791,I000099,03/10/2019,16/10/2019,91,M,Colonia,Carmelo,Hospital de Colonia,N19.7,,Alta
+U4302334,I000100,13/11/2020,07/12/2020,51,M,Colonia,Carmelo,Hospital de Colonia,C19.9,,Alta
+U1375105,I000101,10/02/2018,13/02/2018,46,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,A02,,Alta
+U1958310,I000102,27/06/2023,27/06/2023,3,F,Colonia,Carmelo,Hospital de Colonia,A07,,Alta
+U5386626,I000103,22/03/2024,22/03/2024,59,F,Artigas,Bella Unión,Hospital de Artigas,N19,,Alta
+U9998896,I000104,28/03/2019,29/03/2019,14,M,Rocha,Lascano,Hospital de Rocha,A09,K80.2,Traslado
+U6563756,I000105,14/01/2021,26/01/2021,87,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,I10,,Alta
+U2933442,I000106,13/03/2021,14/03/2021,10,F,Artigas,Bella Unión,Hospital de Artigas,R50.9,A08.2 S72.0,Alta
+U8813847,I000107,14/10/2015,15/10/2015,45,F,Paysandú,Guichón,Hospital de Paysandú,C44.7,,Alta
+U2768849,I000108,29/10/2021,10/11/2021,78,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,C20.8,,Alta
+U0918604,I000109,18/08/2023,18/08/2023,50,M,Paysandú,Guichón,Hospital de Paysandú,A08,,Alta
+U7102248,I000110,18/07/2017,18/07/2017,2,M,Colonia,Carmelo,Hospital de Colonia,I50.9,A09 E86,Alta
+U6995889,I000111,18/02/2021,19/02/2021,75,F,Artigas,Bella Unión,Hospital de Artigas,C67,Z00.0,Fallecido
+U5963618,I000112,20/12/2017,20/12/2017,56,F,Colonia,Carmelo,Hospital de Colonia,A03.8,,Alta
+U7507823,I000113,03/04/2018,03/04/2018,53,M,Colonia,Carmelo,Hospital de Colonia,S72.0,A03.3 J44.1,Traslado
+U1909090,I000114,03/10/2024,05/10/2024,77,M,Colonia,Carmelo,Hospital de Colonia,N18.2,,Alta
+U1837819,I000115,23/07/2021,23/07/2021,80,F,Colonia,Carmelo,Hospital de Colonia,N18.9,,Alta
+U8807634,I000116,10/10/2017,15/10/2017,6,F,Artigas,Bella Unión,Hospital de Artigas,A07,,Alta
+U1806143,I000117,04/10/2019,06/10/2019,64,F,Colonia,Carmelo,Hospital de Colonia,K80.2,N18 J18.9,Alta
+U7887324,I000118,13/01/2023,13/01/2023,49,M,Paysandú,Guichón,Hospital de Paysandú,K52.9,,Alta
+U6924618,I000119,24/07/2018,28/07/2018,32,F,Artigas,Bella Unión,Hospital de Artigas,M31.1,,Alta
+U6514536,I000120,08/08/2023,10/08/2023,72,F,Rocha,Lascano,Hospital de Rocha,N19,S72.0,Alta
+U5990176,I000121,11/02/2024,11/02/2024,0,F,Artigas,Bella Unión,Hospital de Artigas,K52.9,I50.9,Alta
+U1142653,I000122,10/02/2022,13/02/2022,21,F,Colonia,Carmelo,Hospital de Colonia,A02.2,,Alta
+U2732055,I000123,06/09/2024,08/09/2024,92,F,Paysandú,Guichón,Hospital de Paysandú,Z00.0,C92 I50.9,Alta
+U9412890,I000124,31/08/2018,31/08/2018,1,M,Rocha,Lascano,Hospital de Rocha,A03.4,N39.0,Alta
+U1940766,I000125,27/07/2015,02/08/2015,69,M,Colonia,Carmelo,Hospital de Colonia,Z00.0,C85 Z00.0,Alta
+U5852141,I000126,22/01/2019,22/01/2019,11,M,Paysandú,Guichón,Hospital de Paysandú,A00.1,,Alta
+U4677328,I000127,20/10/2024,20/10/2024,16,F,Rocha,Lascano,Hospital de Rocha,R11,J44.1,Alta
+U4168806,I000128,17/02/2022,18/02/2022,75,F,Artigas,Bella Unión,Hospital de Artigas,A07.2,,Alta
+U8212614,I000129,02/12/2019,03/12/2019,4,M,Colonia,Carmelo,Hospital de Colonia,A04,,Alta
+U8831391,I000130,25/02/2017,27/02/2017,7,F,Artigas,Bella Unión,Hospital de Artigas,A04.0,,Alta
+U8845523,I000131,27/02/2018,02/03/2018,67,M,Paysandú,Guichón,Hospital de Paysandú,C44.6,,Alta
+U4553425,I000132,04/04/2017,05/04/2017,2,F,Paysandú,Guichón,Hospital de Paysandú,A04,,Alta
+U6427427,I000133,05/10/2018,10/10/2018,69,F,Rocha,Lascano,Hospital de Rocha,N18,,Alta
+U9371589,I000134,04/05/2022,13/05/2022,66,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,K75.9,,Alta
+U7741981,I000135,06/10/2015,06/10/2015,0,M,Rocha,Lascano,Hospital de Rocha,A09.9,E86,Alta
+U4180137,I000136,26/02/2022,06/03/2022,76,M,Rocha,Lascano,Hospital de Rocha,I10.9,,Alta
+U3523955,I000137,08/11/2015,09/11/2015,3,F,Paysandú,Guichón,Hospital de Paysandú,A00,,Alta
+U2746798,I000138,18/07/2023,21/07/2023,78,F,Rocha,Lascano,Hospital de Rocha,C67,J44.1,Alta
+U6779275,I000139,31/01/2018,31/01/2018,33,F,Colonia,Carmelo,Hospital de Colonia,A01.1,,Alta
+U8132813,I000140,04/02/2024,07/02/2024,18,F,Paysandú,Guichón,Hospital de Paysandú,E86,A06.7 R50.9,Alta
+U7510624,I000141,12/11/2021,17/11/2021,66,F,Artigas,Bella Unión,Hospital de Artigas,C44.3,,Alta
+U2760930,I000142,18/11/2016,21/11/2016,70,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,C20.4,Z00.0,Alta
+U8597233,I000143,21/05/2017,23/05/2017,4,F,Rocha,Lascano,Hospital de Rocha,A06,,Alta
+U6006014,I000144,27/10/2024,28/10/2024,1,F,Artigas,Bella Unión,Hospital de Artigas,A07,,Alta
+U4672821,I000145,16/09/2016,16/09/2016,22,F,Colonia,Carmelo,Hospital de Colonia,A08,,Alta
+U4294415,I000146,15/05/2023,31/05/2023,69,M,Colonia,Carmelo,Hospital de Colonia,C19.2,,Alta
+U5939861,I000147,15/06/2017,15/06/2017,45,F,Colonia,Carmelo,Hospital de Colonia,J18.9,A04.0 S72.0,Alta
+U4658689,I000148,23/05/2018,24/05/2018,20,F,Colonia,Carmelo,Hospital de Colonia,C44,,Alta
+U2022757,I000149,06/04/2020,10/04/2020,30,F,Artigas,Bella Unión,Hospital de Artigas,A08,,Alta
+U0412399,I000150,25/12/2017,25/12/2017,44,M,Colonia,Carmelo,Hospital de Colonia,T65.8,N39.0,Alta
+U4584006,I000151,02/06/2023,03/06/2023,0,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,S72.0,R11 N39.0,Traslado
+U7474441,I000152,20/09/2019,23/09/2019,3,M,Colonia,Carmelo,Hospital de Colonia,A09.4,,Alta
+U4719724,I000153,22/05/2017,23/05/2017,47,F,Paysandú,Guichón,Hospital de Paysandú,A04.3,Z00.0,Alta
+U1790305,I000154,19/12/2020,21/12/2020,87,F,Colonia,Carmelo,Hospital de Colonia,N19,,Alta
+U7824583,I000155,30/08/2019,30/08/2019,26,F,Colonia,Carmelo,Hospital de Colonia,K52.9,,Alta
+U7984058,I000156,05/03/2016,05/03/2016,22,F,Artigas,Bella Unión,Hospital de Artigas,A05.3,,Alta
+U1302128,I000157,27/09/2019,02/10/2019,10,M,Artigas,Bella Unión,Hospital de Artigas,A00,Z00.0,Alta
+U0477457,I000158,04/09/2021,04/09/2021,10,M,Colonia,Carmelo,Hospital de Colonia,A03,,Alta
+U5757113,I000159,17/12/2019,17/12/2019,2,M,Paysandú,Guichón,Hospital de Paysandú,S72.0,A00 R50.9,Alta
+U7126005,I000160,07/01/2017,08/01/2017,11,M,Colonia,Carmelo,Hospital de Colonia,K52.1,S72.0,Alta
+U2160792,I000161,29/12/2024,30/12/2024,3,F,Rocha,Lascano,Hospital de Rocha,A03,,Alta
+U0326385,I000162,07/10/2016,10/10/2016,18,M,Artigas,Bella Unión,Hospital de Artigas,A08,,Alta
+U0746092,I000163,26/02/2019,27/02/2019,10,F,Artigas,Bella Unión,Hospital de Artigas,R10,,Alta
+U4254820,I000164,04/06/2018,20/06/2018,92,F,Colonia,Carmelo,Hospital de Colonia,C20,,Traslado
+U3877509,I000165,11/12/2015,13/12/2015,61,M,Rocha,Lascano,Hospital de Rocha,R10,,Alta
+U9992683,I000166,10/03/2022,10/03/2022,49,M,Colonia,Carmelo,Hospital de Colonia,R21.1,K80.2,Alta
+U2528478,I000167,17/03/2023,18/03/2023,12,M,Colonia,Carmelo,Hospital de Colonia,Z00.0,A09.2 I50.9,Alta
+U6866384,I000168,16/05/2018,18/05/2018,48,F,Colonia,Carmelo,Hospital de Colonia,A07.8,,Alta
+U8671305,I000169,29/04/2021,05/05/2021,58,M,Paysandú,Guichón,Hospital de Paysandú,C19.5,,Alta
+U4008720,I000170,19/10/2016,06/11/2016,70,M,Artigas,Bella Unión,Hospital de Artigas,C22.0,,Alta
+U3961206,I000171,12/06/2018,13/06/2018,8,F,Artigas,Bella Unión,Hospital de Artigas,T62.8,,Alta
+U4262739,I000172,24/07/2019,24/07/2019,90,M,Colonia,Carmelo,Hospital de Colonia,C20.1,,Alta
+U2857664,I000173,23/06/2024,26/06/2024,68,M,Rocha,Lascano,Hospital de Rocha,C20,,Alta
+U2849745,I000174,17/03/2021,13/04/2021,36,M,Rocha,Lascano,Hospital de Rocha,C20.3,K80.2,Alta
+U1383024,I000175,12/12/2018,17/12/2018,67,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,A00.1,,Alta
+U2971942,I000176,09/06/2024,09/06/2024,6,F,Colonia,Carmelo,Hospital de Colonia,E86,A09.2 R50.9,Alta
+U2738879,I000177,02/04/2021,10/04/2021,92,M,Rocha,Lascano,Hospital de Rocha,C67.5,,Alta
+U2668703,I000178,16/10/2023,20/10/2023,81,M,Paysandú,Guichón,Hospital de Paysandú,N18,,Alta
+U2692460,I000179,10/05/2015,31/05/2015,75,M,Paysandú,Guichón,Hospital de Paysandú,C83.0,,Alta
+U7892442,I000180,15/10/2015,18/10/2015,49,M,Rocha,Lascano,Hospital de Rocha,A08.9,,Alta
+U5772951,I000181,04/10/2019,05/10/2019,2,M,Paysandú,Guichón,Hospital de Paysandú,A05,,Alta
+U5347642,I000182,12/06/2015,12/06/2015,77,F,Colonia,Carmelo,Hospital de Colonia,I10.8,J44.1,Alta
+U2792606,I000183,01/02/2024,16/02/2024,70,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,C20,,Alta
+U5336311,I000184,20/07/2016,21/07/2016,28,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,A07.9,,Alta
+U9325781,I000185,19/04/2018,19/04/2018,58,F,Rocha,Lascano,Hospital de Rocha,A00,,Alta
+U4365686,I000186,22/01/2024,30/01/2024,84,F,Colonia,Carmelo,Hospital de Colonia,C19,K80.2,Alta
+U0052632,I000187,22/09/2015,23/09/2015,86,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,N19.4,K80.2,Alta
+U8318362,I000188,18/02/2017,20/02/2017,71,F,Artigas,Bella Unión,Hospital de Artigas,I10,J44.1,Traslado
+U5670004,I000189,11/06/2019,11/06/2019,51,F,Paysandú,Guichón,Hospital de Paysandú,E86,A03 J44.1,Alta
+U0802136,I000190,16/04/2021,16/04/2021,87,M,Colonia,Carmelo,Hospital de Colonia,A00.5,,Alta
+U7294010,I000191,18/04/2018,23/04/2018,14,M,Colonia,Carmelo,Hospital de Colonia,A09.6,Z00.0,Alta
+U2700379,I000192,20/03/2018,21/03/2018,79,F,Paysandú,Guichón,Hospital de Paysandú,C85,N39.0,Alta
+U1324179,I000193,25/01/2022,30/01/2022,0,F,Artigas,Bella Unión,Hospital de Artigas,K52.1,R50.9,Alta
+U0608668,I000194,02/01/2020,05/01/2020,50,M,Rocha,Lascano,Hospital de Rocha,R50.9,A02.2 J44.1,Alta
+U9377802,I000195,29/08/2017,29/08/2017,13,M,Artigas,Bella Unión,Hospital de Artigas,A06.8,,Alta
+U4238982,I000196,17/03/2020,17/03/2020,74,F,Colonia,Carmelo,Hospital de Colonia,C19,I50.9,Alta
+U3578293,I000197,07/05/2018,16/05/2018,72,F,Rocha,Lascano,Hospital de Rocha,I10.9,,Alta
+U5529779,I000198,14/07/2017,14/07/2017,67,F,Colonia,Carmelo,Hospital de Colonia,I10,S72.0,Alta
+U3540404,I000199,28/02/2015,01/03/2015,8,F,Colonia,Carmelo,Hospital de Colonia,E86,A01.2 I50.9,Alta
+U7866979,I000200,14/04/2016,15/04/2016,58,F,Artigas,Bella Unión,Hospital de Artigas,I10.0,,Alta
+U7569469,I000201,19/08/2020,20/08/2020,0,F,Colonia,Carmelo,Hospital de Colonia,R11,,Alta
+U2810150,I000202,26/06/2021,04/07/2021,49,M,Rocha,Lascano,Hospital de Rocha,J44.1,C20 R50.9,Alta
+U5903067,I000203,01/10/2023,01/10/2023,51,M,Artigas,Bella Unión,Hospital de Artigas,A00.9,,Alta
+U6671210,I000204,18/12/2024,23/12/2024,12,M,Artigas,Bella Unión,Hospital de Artigas,A00.2,K80.2,Traslado
+U6435346,I000205,03/02/2022,03/02/2022,85,F,Rocha,Lascano,Hospital de Rocha,J44.1,N18 I50.9,Alta
+U6740775,I000206,25/03/2016,26/03/2016,0,M,Artigas,Bella Unión,Hospital de Artigas,Z00.0,Q36 K80.2,Alta
+U6587513,I000207,17/08/2019,29/08/2019,62,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,I10.3,E86,Alta
+U9582601,I000208,29/01/2020,30/01/2020,52,M,Colonia,Carmelo,Hospital de Colonia,A04.5,,Alta
+U2818069,I000209,05/08/2021,12/08/2021,60,M,Rocha,Lascano,Hospital de Rocha,C19,,Alta
+U4039301,I000210,23/08/2015,23/08/2015,6,M,Colonia,Carmelo,Hospital de Colonia,A01.9,,Alta
+U7301929,I000211,22/05/2018,22/05/2018,14,M,Colonia,Carmelo,Hospital de Colonia,A04.8,R50.9,Alta
+U0706497,I000212,02/03/2019,02/03/2019,3,F,Artigas,Bella Unión,Hospital de Artigas,A09.9,,Alta
+U7494786,I000213,04/09/2019,04/09/2019,49,F,Artigas,Bella Unión,Hospital de Artigas,C44.9,,Alta
+U6274165,I000214,12/08/2020,22/08/2020,87,M,Colonia,Carmelo,Hospital de Colonia,I10.1,J18.9,Alta
+U4310253,I000215,14/02/2020,14/02/2020,51,M,Colonia,Carmelo,Hospital de Colonia,C19.6,,Alta
+U9067255,I000216,25/11/2015,27/11/2015,76,M,Paysandú,Guichón,Hospital de Paysandú,I10.4,,Alta
+U0060551,I000217,01/04/2020,07/04/2020,79,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,N18.8,,Alta
+U9550925,I000218,13/07/2020,13/07/2020,44,M,Colonia,Carmelo,Hospital de Colonia,A08.2,I50.9,Alta
+U7401464,I000219,02/01/2024,02/01/2024,63,F,Rocha,Lascano,Hospital de Rocha,E03.1,,Alta
+U1260827,I000220,15/04/2021,15/04/2021,22,M,Artigas,Bella Unión,Hospital de Artigas,A08,,Alta
+U5561455,I000221,07/09/2015,09/09/2015,77,F,Colonia,Carmelo,Hospital de Colonia,I13.0,,Alta
+U9740370,I000222,21/10/2020,25/10/2020,53,M,Paysandú,Guichón,Hospital de Paysandú,I10.5,Z00.0,Alta
+U5313649,I000223,26/04/2018,27/04/2018,3,M,Paysandú,Guichón,Hospital de Paysandú,A06,N39.0,Alta
+U2591830,I000224,02/03/2023,03/03/2023,21,M,Colonia,Carmelo,Hospital de Colonia,K52.9,K80.2,Alta
+U2700379,I000225,08/12/2018,07/01/2019,80,F,Paysandú,Guichón,Hospital de Paysandú,C82.0,,Alta
+U0271563,I000226,21/01/2021,24/01/2021,0,M,Colonia,Carmelo,Hospital de Colonia,K80.2,A01 Z00.0,Alta
+U6987970,I000227,11/06/2016,19/06/2016,85,M,Artigas,Bella Unión,Hospital de Artigas,C67,R50.9,Alta
+U6364075,I000228,20/07/2015,29/07/2015,68,F,Rocha,Lascano,Hospital de Rocha,N18,R50.9,Alta
+U5854458,I000229,14/01/2022,15/01/2022,90,F,Colonia,Carmelo,Hospital de Colonia,I10,S72.0,Alta
+U8711511,I000230,15/10/2020,19/10/2020,5,F,Colonia,Carmelo,Hospital de Colonia,A07,,Alta
+U7067160,I000231,19/01/2017,16/02/2017,70,F,Artigas,Bella Unión,Hospital de Artigas,C20.9,R50.9,Fallecido
+U3772856,I000232,26/01/2022,27/01/2022,0,F,Artigas,Bella Unión,Hospital de Artigas,A05,,Alta
+U2691365,I000233,06/11/2019,06/11/2019,26,F,Rocha,Lascano,Hospital de Rocha,R17,,Alta
+U1821981,I000234,09/07/2020,09/07/2020,68,F,Colonia,Carmelo,Hospital de Colonia,N18,,Alta
+U5033683,I000235,20/02/2017,20/02/2017,40,M,Rocha,Lascano,Hospital de Rocha,R21.5,,Alta
+U1798224,I000236,03/05/2023,03/05/2023,39,F,Colonia,Carmelo,Hospital de Colonia,N18.7,,Alta
+U5505411,I000237,07/03/2023,22/03/2023,48,F,Artigas,Bella Unión,Hospital de Artigas,C92.1,R50.9,Alta
+U5292209,I000238,09/01/2017,09/01/2017,54,F,Colonia,Carmelo,Hospital de Colonia,I10.3,K80.2,Alta
+U9274855,I000239,10/09/2017,11/09/2017,6,M,Artigas,Bella Unión,Hospital de Artigas,A07,,Alta
+U4286496,I000240,12/08/2020,16/08/2020,62,M,Colonia,Carmelo,Hospital de Colonia,C20,,Alta
+U0564566,I000241,29/11/2021,29/11/2021,20,M,Colonia,Carmelo,Hospital de Colonia,A06,J18.9,Alta
+U7472735,I000242,07/11/2024,07/11/2024,82,M,Rocha,Lascano,Hospital de Rocha,E03,,Traslado
+U6724937,I000243,11/03/2020,12/03/2020,0,M,Artigas,Bella Unión,Hospital de Artigas,O60.8,K80.2,Alta
+U5513330,I000244,22/08/2023,01/09/2023,60,F,Artigas,Bella Unión,Hospital de Artigas,C95.9,R50.9,Fallecido
+U8253304,I000245,09/03/2016,12/03/2016,3,M,Artigas,Bella Unión,Hospital de Artigas,A00.6,J18.9,Alta
+U7486867,I000246,28/07/2022,30/07/2022,83,M,Artigas,Bella Unión,Hospital de Artigas,I50.9,C44 S72.0,Alta
+U5339112,I000247,07/04/2021,11/04/2021,71,M,Artigas,Bella Unión,Hospital de Artigas,N18.1,J44.1,Traslado
+U5052933,I000248,06/02/2016,06/02/2016,3,M,Colonia,Carmelo,Hospital de Colonia,A07.9,,Alta
+U8655467,I000249,02/12/2018,07/12/2018,75,F,Paysandú,Guichón,Hospital de Paysandú,C20,,Alta
+U1948685,I000250,01/04/2015,02/05/2015,79,F,Colonia,Carmelo,Hospital de Colonia,C84.9,,Alta
+U2357061,I000251,21/03/2023,21/03/2023,46,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,S72.0,A09 R50.9,Alta
+U7051322,I000252,29/04/2015,09/05/2015,62,M,Artigas,Bella Unión,Hospital de Artigas,C18,,Traslado
+U2790900,I000253,08/08/2021,10/08/2021,1,F,Artigas,Bella Unión,Hospital de Artigas,K52.9,,Alta
+U6577888,I000254,23/03/2024,30/03/2024,70,M,Rocha,Lascano,Hospital de Rocha,C85,N39.0,Alta
+U9242084,I000255,14/08/2020,16/08/2020,6,M,Colonia,Carmelo,Hospital de Colonia,K52.9,N39.0,Alta
+U6755518,I000256,30/12/2018,30/12/2018,27,F,Colonia,Carmelo,Hospital de Colonia,A04.4,K80.2,Alta
+U5879310,I000257,02/11/2023,03/11/2023,48,M,Artigas,Bella Unión,Hospital de Artigas,A09,,Alta
+U1711115,I000258,19/08/2016,28/08/2016,40,F,Colonia,Carmelo,Hospital de Colonia,S72.0,N18.2 S72.0,Alta
+U8679224,I000259,04/06/2023,05/06/2023,86,F,Paysandú,Guichón,Hospital de Paysandú,C18.6,R50.9,Fallecido
+U5146255,I000260,19/02/2015,19/02/2015,3,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,K52.9,,Alta
+U6964213,I000261,16/04/2021,06/05/2021,36,F,Artigas,Bella Unión,Hospital de Artigas,G61.0,E86,Alta
+U1647763,I000262,20/05/2015,20/05/2015,84,F,Colonia,Carmelo,Hospital de Colonia,N18,,Alta
+U4056845,I000263,21/10/2023,21/10/2023,32,F,Colonia,Carmelo,Hospital de Colonia,B15.4,J44.1,Alta
+U1277276,I000264,06/09/2022,06/09/2022,47,F,Colonia,Carmelo,Hospital de Colonia,A03,R50.9,Alta
+U8932632,I000265,26/10/2023,26/10/2023,86,M,Paysandú,Guichón,Hospital de Paysandú,C44.9,,Alta
+U1584411,I000266,30/12/2014,07/01/2015,60,F,Colonia,Carmelo,Hospital de Colonia,Z00.0,N18.9 I50.9,Alta
+U2849745,I000267,18/06/2021,19/06/2021,36,M,Rocha,Lascano,Hospital de Rocha,C18,R50.9,Alta
+U2964023,I000268,24/02/2024,25/02/2024,6,F,Colonia,Carmelo,Hospital de Colonia,A07.8,,Alta
+U5781481,I000269,27/07/2017,31/07/2017,10,F,Colonia,Carmelo,Hospital de Colonia,A09.8,,Alta
+U4666608,I000270,01/11/2015,02/11/2015,34,F,Colonia,Carmelo,Hospital de Colonia,C44.1,J18.9,Alta
+U7110167,I000271,02/12/2017,04/12/2017,7,M,Colonia,Carmelo,Hospital de Colonia,A09,,Alta
+U5488478,I000272,11/04/2016,11/04/2016,54,M,Colonia,Carmelo,Hospital de Colonia,I50.9,A03 N39.0,Alta
+U2203799,I000273,25/03/2023,26/03/2023,34,F,Colonia,Carmelo,Hospital de Colonia,A00.2,,Alta
+U1972442,I000274,02/09/2023,15/09/2023,70,M,Colonia,Carmelo,Hospital de Colonia,S72.0,C92.1 K80.2,Fallecido
+U4764437,I000275,13/12/2023,27/12/2023,61,F,Rocha,Lascano,Hospital de Rocha,K75.9,,Alta
+U3635432,I000276,12/02/2015,12/02/2015,14,F,Colonia,Carmelo,Hospital de Colonia,A01,,Alta
+U0767048,I000277,07/01/2022,11/01/2022,24,F,Rocha,Lascano,Hospital de Rocha,K80.2,A07 Z00.0,Alta
+U4294415,I000278,10/07/2018,24/07/2018,64,M,Colonia,Carmelo,Hospital de Colonia,C20.3,,Alta
+U8655467,I000279,22/06/2018,26/06/2018,75,F,Paysandú,Guichón,Hospital de Paysandú,C20,,Alta
+U5299517,I000280,29/05/2019,03/06/2019,85,F,Artigas,Bella Unión,Hospital de Artigas,N18.1,,Alta
+U4400163,I000281,26/04/2021,26/04/2021,2,M,Rocha,Lascano,Hospital de Rocha,A09.8,,Alta
+U4041007,I000282,23/07/2020,25/07/2020,14,F,Colonia,Carmelo,Hospital de Colonia,B15,,Alta
+U0136940,I000283,05/02/2021,05/02/2021,60,F,Colonia,Carmelo,Hospital de Colonia,J18.9,A09.8 N39.0,Alta
+U7587013,I000284,26/05/2018,27/05/2018,76,M,Colonia,Carmelo,Hospital de Colonia,A05.5,,Alta
+U2708298,I000285,22/07/2017,19/08/2017,79,F,Paysandú,Guichón,Hospital de Paysandú,C82.4,,Alta
+U0161792,I000286,18/12/2018,19/12/2018,1,M,Artigas,Bella Unión,Hospital de Artigas,A01.0,S72.0,Alta
+U5425126,I000287,22/12/2016,23/12/2016,38,M,Colonia,Carmelo,Hospital de Colonia,A04.8,,Alta
+U8947375,I000288,13/04/2017,13/04/2017,63,M,Colonia,Carmelo,Hospital de Colonia,H10,,Alta
+U4908685,I000289,16/07/2016,17/07/2016,75,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,N19,,Alta
+U7011727,I000290,10/06/2022,18/06/2022,83,F,Artigas,Bella Unión,Hospital de Artigas,C67,,Alta
+U9732451,I000291,02/11/2020,03/11/2020,47,M,Paysandú,Guichón,Hospital de Paysandú,J44.1,I10.1 K80.2,Alta
+U8584196,I000292,15/02/2024,28/02/2024,77,F,Paysandú,Guichón,Hospital de Paysandú,C67,,Alta
+U1976949,I000293,27/07/2021,29/07/2021,60,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,A00.4,,Alta
+U6506617,I000294,01/02/2023,02/02/2023,53,F,Rocha,Lascano,Hospital de Rocha,Z00.0,N18 N39.0,Alta
+U3315260,I000295,16/07/2020,27/07/2020,62,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,I10.7,,Alta
+U3654071,I000296,12/10/2021,13/10/2021,36,M,Artigas,Bella Unión,Hospital de Artigas,A02,J44.1,Alta
+U8030477,I000297,19/01/2019,21/01/2019,67,F,Colonia,Carmelo,Hospital de Colonia,A08,,Alta
+U5575587,I000298,12/12/2016,12/12/2016,85,M,Colonia,Carmelo,Hospital de Colonia,A05,,Alta
+U9669710,I000299,06/03/2020,08/03/2020,78,M,Colonia,Carmelo,Hospital de Colonia,S72.0,A07.3 E86,Alta
+U8322869,I000300,24/07/2024,29/07/2024,8,M,Paysandú,Guichón,Hospital de Paysandú,A00,,Alta
+U1166410,I000301,22/02/2022,22/02/2022,22,F,Colonia,Carmelo,Hospital de Colonia,A08.8,Z00.0,Alta
+U5767349,I000302,11/04/2018,15/04/2018,64,M,Colonia,Carmelo,Hospital de Colonia,I10.8,,Alta
+U4286496,I000303,15/07/2022,22/07/2022,64,M,Colonia,Carmelo,Hospital de Colonia,C20,,Alta
+U3443670,I000304,10/03/2017,21/03/2017,52,F,Rocha,Lascano,Hospital de Rocha,I10.8,,Alta
+U4745798,I000305,07/09/2017,07/09/2017,84,M,Colonia,Carmelo,Hospital de Colonia,C44.5,,Alta
+U1711115,I000306,02/06/2015,04/06/2015,39,F,Colonia,Carmelo,Hospital de Colonia,N18,,Alta
+U2786393,I000307,30/01/2019,16/02/2019,46,F,Rocha,Lascano,Hospital de Rocha,C19.7,,Alta
+U1202593,I000308,06/02/2022,11/02/2022,2,F,Rocha,Lascano,Hospital de Rocha,K52.9,,Alta
+U5473735,I000309,12/04/2018,16/04/2018,79,M,Artigas,Bella Unión,Hospital de Artigas,C85,,Traslado
+U1687358,I000310,14/07/2016,01/08/2016,23,M,Colonia,Carmelo,Hospital de Colonia,N18,N39.0,Fallecido
+U2760930,I000311,07/02/2020,09/02/2020,74,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,S72.0,C19.2 I50.9,Alta
+U4262739,I000312,15/05/2015,16/05/2015,86,M,Colonia,Carmelo,Hospital de Colonia,C20.5,S72.0,Alta
+U4702791,I000313,04/10/2020,05/10/2020,0,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,L50,,Alta
+U7008926,I000314,08/12/2018,09/12/2018,0,M,Colonia,Carmelo,Hospital de Colonia,K52.9,,Alta
+U0617682,I000315,09/07/2019,10/07/2019,35,M,Paysandú,Guichón,Hospital de Paysandú,A09,,Alta
+U9011822,I000316,09/01/2015,10/01/2015,85,M,Paysandú,Guichón,Hospital de Paysandú,I10,,Alta
+U0365980,I000317,08/01/2016,09/01/2016,51,M,Artigas,Bella Unión,Hospital de Artigas,K52.9,,Alta
+U8395846,I000318,06/01/2016,08/01/2016,10,M,Artigas,Bella Unión,Hospital de Artigas,A06,,Alta
+U6318267,I000319,16/02/2024,04/03/2024,88,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,C18,,Alta
+U9737569,I000320,12/04/2019,13/04/2019,22,F,Rocha,Lascano,Hospital de Rocha,K52.9,,Alta
+U7231753,I000321,29/11/2015,30/11/2015,0,M,Artigas,Bella Unión,Hospital de Artigas,A02.0,,Alta
+U2723041,I000322,24/02/2023,24/02/2023,36,F,Rocha,Lascano,Hospital de Rocha,G61.0,,Alta
+U5125299,I000323,08/09/2016,14/09/2016,44,M,Artigas,Bella Unión,Hospital de Artigas,N18,Z00.0,Alta
+U0011331,I000324,10/05/2018,10/05/2018,38,F,Artigas,Bella Unión,Hospital de Artigas,A05,R50.9,Alta
+U7136725,I000325,05/02/2015,05/02/2015,41,F,Artigas,Bella Unión,Hospital de Artigas,A01.9,,Alta
+U2739974,I000326,08/10/2019,19/11/2019,86,M,Paysandú,Guichón,Hospital de Paysandú,C95,,Alta
+U1750710,I000327,27/08/2020,30/08/2020,56,F,Colonia,Carmelo,Hospital de Colonia,N18,,Alta
+U5473735,I000328,29/04/2020,04/05/2020,81,M,Artigas,Bella Unión,Hospital de Artigas,C84,,Alta
+U3748004,I000329,11/04/2024,12/04/2024,18,M,Colonia,Carmelo,Hospital de Colonia,A06,,Alta
+U4921111,I000330,22/01/2023,22/01/2023,1,F,Artigas,Bella Unión,Hospital de Artigas,A05,,Alta
+U0959905,I000331,28/04/2020,02/05/2020,7,F,Artigas,Bella Unión,Hospital de Artigas,K52.9,E86,Alta
+U8668504,I000332,08/03/2017,08/03/2017,28,F,Rocha,Lascano,Hospital de Rocha,A06.7,E86,Alta
+U2715122,I000333,21/08/2022,24/08/2022,60,F,Rocha,Lascano,Hospital de Rocha,G61.9,,Fallecido
+U0530573,I000334,20/05/2019,20/05/2019,35,F,Paysandú,Guichón,Hospital de Paysandú,A08.6,,Alta
+U1712210,I000335,14/06/2023,14/06/2023,32,M,Artigas,Bella Unión,Hospital de Artigas,J18.9,R10 K80.2,Alta
+U2651770,I000336,18/02/2020,09/03/2020,10,M,Rocha,Lascano,Hospital de Rocha,I50.9,D59.3 K80.2,Alta
+U6305841,I000337,09/04/2022,11/04/2022,39,F,Colonia,Carmelo,Hospital de Colonia,J44.1,I10 J44.1,Alta
+U9795803,I000338,17/04/2024,21/04/2024,47,M,Paysandú,Guichón,Hospital de Paysandú,I10.7,,Alta
+U8459198,I000339,06/11/2016,07/11/2016,21,M,Artigas,Bella Unión,Hospital de Artigas,A09.5,,Alta
+U2553330,I000340,10/03/2020,10/03/2020,29,M,Artigas,Bella Unión,Hospital de Artigas,A07,,Alta
+U7832502,I000341,15/01/2019,18/01/2019,28,F,Colonia,Carmelo,Hospital de Colonia,A00,,Alta
+U9702481,I000342,07/02/2018,09/02/2018,4,F,Artigas,Bella Unión,Hospital de Artigas,A07,,Alta
+U8877199,I000343,07/07/2020,10/07/2020,78,F,Paysandú,Guichón,Hospital de Paysandú,C44,,Alta
+U2146049,I000344,27/12/2017,29/12/2017,78,M,Paysandú,Guichón,Hospital de Paysandú,L23.6,,Alta
+U5412089,I000345,28/12/2023,28/12/2023,56,F,Artigas,Bella Unión,Hospital de Artigas,R50.9,K52.9 R50.9,Alta
+U5918905,I000346,22/12/2023,23/12/2023,53,M,Artigas,Bella Unión,Hospital de Artigas,K80.2,A05.1 E86,Alta
+U8663386,I000347,24/08/2022,02/09/2022,87,M,Paysandú,Guichón,Hospital de Paysandú,C18.6,,Alta
+U4302334,I000348,13/03/2022,16/03/2022,53,M,Colonia,Carmelo,Hospital de Colonia,C20,,Alta
+U3012632,I000349,02/11/2021,02/11/2021,23,F,Artigas,Bella Unión,Hospital de Artigas,K52.9,K80.2,Alta
+U9610865,I000350,28/03/2018,29/03/2018,67,M,Rocha,Lascano,Hospital de Rocha,J44.1,K52.9 S72.0,Alta
+U5560844,I000351,02/01/2019,16/01/2019,82,M,Artigas,Bella Unión,Hospital de Artigas,G20,,Alta
+U4411494,I000352,07/11/2016,10/11/2016,0,F,Colonia,Carmelo,Hospital de Colonia,A09,,Alta
+U8720525,I000353,21/05/2017,23/05/2017,3,F,Artigas,Bella Unión,Hospital de Artigas,A04.2,K80.2,Alta
+U7404876,I000354,18/12/2018,18/12/2018,31,M,Colonia,Carmelo,Hospital de Colonia,A09,,Alta
+U6571675,I000355,14/02/2020,14/02/2020,52,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,I10,,Alta
+U1726953,I000356,06/10/2017,07/10/2017,54,M,Colonia,Carmelo,Hospital de Colonia,N18.0,,Alta
+U6585807,I000357,21/08/2020,25/08/2020,89,M,Rocha,Lascano,Hospital de Rocha,C84.0,R50.9,Alta
+U4104359,I000358,23/04/2016,25/04/2016,71,F,Colonia,Carmelo,Hospital de Colonia,C67.0,,Alta
+U7738569,I000359,25/02/2016,25/02/2016,1,F,Artigas,Bella Unión,Hospital de Artigas,J18.9,A04.6 R50.9,Alta
+U8070072,I000360,18/12/2019,22/12/2019,78,F,Colonia,Carmelo,Hospital de Colonia,A06.2,,Alta
+U0498897,I000361,17/09/2019,17/09/2019,2,F,Paysandú,Guichón,Hospital de Paysandú,R11,,Alta
+U2802231,I000362,05/03/2019,24/03/2019,63,F,Rocha,Lascano,Hospital de Rocha,C20,,Alta
+U3391649,I000363,30/09/2024,01/10/2024,72,F,Colonia,Carmelo,Hospital de Colonia,A08,,Alta
+U2818069,I000364,22/10/2019,22/10/2019,58,M,Rocha,Lascano,Hospital de Rocha,C19.4,,Alta
+U6351038,I000365,25/02/2020,26/02/2020,63,M,Paysandú,Guichón,Hospital de Paysandú,A04.6,,Alta
+U7230047,I000366,04/02/2022,04/02/2022,5,M,Paysandú,Guichón,Hospital de Paysandú,A04.5,,Alta
+U0491589,I000367,30/03/2024,03/04/2024,60,M,Colonia,Carmelo,Hospital de Colonia,C22.9,,Alta
+U4556837,I000368,18/12/2022,18/12/2022,21,M,Artigas,Bella Unión,Hospital de Artigas,A01,,Alta
+U2346341,I000369,28/05/2023,29/05/2023,1,M,Colonia,Carmelo,Hospital de Colonia,A01,,Alta
+U7239672,I000370,22/11/2015,22/11/2015,0,M,Artigas,Bella Unión,Hospital de Artigas,A04,,Alta
+U7784377,I000371,18/02/2023,18/02/2023,14,M,Paysandú,Guichón,Hospital de Paysandú,A04,S72.0,Alta
+U5569374,I000372,13/02/2015,15/02/2015,79,F,Colonia,Carmelo,Hospital de Colonia,I10.6,,Alta
+U9296906,I000373,22/02/2015,28/02/2015,71,F,Paysandú,Guichón,Hospital de Paysandú,I10,,Alta
+U7480654,I000374,13/01/2019,18/01/2019,0,F,Rocha,Lascano,Hospital de Rocha,P07,,Alta
+U0182137,I000375,24/10/2016,28/10/2016,79,F,Paysandú,Guichón,Hospital de Paysandú,K52.1,Z00.0,Alta
+U8620990,I000376,28/11/2017,28/11/2017,13,F,Rocha,Lascano,Hospital de Rocha,A09.7,,Alta
+U4254820,I000377,02/07/2017,03/07/2017,91,F,Colonia,Carmelo,Hospital de Colonia,C18,,Alta
+U4334010,I000378,22/02/2024,04/03/2024,80,F,Colonia,Carmelo,Hospital de Colonia,C20.0,K80.2,Alta
+U6283179,I000379,18/12/2024,18/12/2024,24,F,Artigas,Bella Unión,Hospital de Artigas,A02,Z00.0,Alta
+U1663601,I000380,05/05/2017,10/05/2017,81,M,Colonia,Carmelo,Hospital de Colonia,N18.0,N39.0,Traslado
+U6384420,I000381,17/04/2023,20/04/2023,71,M,Artigas,Bella Unión,Hospital de Artigas,E03.3,Z00.0,Alta
+U8647548,I000382,25/06/2017,10/07/2017,72,M,Paysandú,Guichón,Hospital de Paysandú,C20.2,Z00.0,Alta
+U6890141,I000383,02/03/2018,06/03/2018,53,F,Colonia,Carmelo,Hospital de Colonia,A09,S72.0,Alta
+U2740585,I000384,31/05/2016,31/05/2016,84,M,Colonia,Carmelo,Hospital de Colonia,E03.9,,Alta
+U3651270,I000385,23/06/2015,27/06/2015,19,F,Colonia,Carmelo,Hospital de Colonia,A03.1,,Alta
+U7043403,I000386,11/07/2015,25/07/2015,55,M,Artigas,Bella Unión,Hospital de Artigas,C19,S72.0,Alta
+U5749194,I000387,10/08/2019,11/08/2019,0,M,Paysandú,Guichón,Hospital de Paysandú,A06.8,,Alta
+U2901766,I000388,10/10/2021,11/10/2021,7,F,Artigas,Bella Unión,Hospital de Artigas,A04.9,,Traslado
+U7730650,I000389,14/07/2016,14/07/2016,0,F,Artigas,Bella Unión,Hospital de Artigas,A08,,Alta
+U2589513,I000390,02/02/2023,18/02/2023,82,F,Paysandú,Guichón,Hospital de Paysandú,N18.8,,Alta
+U3768349,I000391,29/11/2021,27/12/2021,87,F,Rocha,Lascano,Hospital de Rocha,I10,J18.9,Alta
+U4809150,I000392,06/05/2023,11/05/2023,61,M,Colonia,Carmelo,Hospital de Colonia,C44.5,S72.0,Alta
+U7601145,I000393,11/07/2020,12/07/2020,33,F,Colonia,Carmelo,Hospital de Colonia,R11.7,N39.0,Alta
+U7333605,I000394,15/02/2018,16/02/2018,17,M,Colonia,Carmelo,Hospital de Colonia,A00.0,,Traslado
+U2865583,I000395,16/12/2023,27/12/2023,74,M,Rocha,Lascano,Hospital de Rocha,J44.1,C20.5 I50.9,Alta
+U4017250,I000396,07/01/2023,14/01/2023,72,M,Colonia,Carmelo,Hospital de Colonia,N17.9,,Alta
+U7127711,I000397,29/10/2018,31/10/2018,2,M,Colonia,Carmelo,Hospital de Colonia,A03,Z00.0,Alta
+U5408677,I000398,13/01/2018,15/01/2018,25,M,Paysandú,Guichón,Hospital de Paysandú,A05.3,,Alta
+U3945368,I000399,06/07/2015,07/07/2015,14,M,Artigas,Bella Unión,Hospital de Artigas,T65.9,,Alta
+U0675432,I000400,21/01/2021,24/01/2021,45,M,Colonia,Carmelo,Hospital de Colonia,A00,,Alta
+U8924713,I000401,08/08/2023,08/08/2023,79,M,Paysandú,Guichón,Hospital de Paysandú,C44.7,,Alta
+U5379318,I000402,15/11/2016,15/11/2016,52,M,Colonia,Carmelo,Hospital de Colonia,I10.3,R50.9,Alta
+U7173519,I000403,22/11/2018,29/11/2018,1,F,Colonia,Carmelo,Hospital de Colonia,K52.1,,Alta
+U2738879,I000404,16/07/2023,27/07/2023,94,M,Rocha,Lascano,Hospital de Rocha,C67,,Alta
+U7152563,I000405,02/01/2015,02/01/2015,46,F,Artigas,Bella Unión,Hospital de Artigas,A03.0,,Alta
+U7379413,I000406,01/01/2019,01/01/2019,3,F,Colonia,Carmelo,Hospital de Colonia,A09,,Alta
+U5878215,I000407,16/01/2021,19/01/2021,60,M,Colonia,Carmelo,Hospital de Colonia,I12,,Alta
+U2746798,I000408,22/10/2022,23/10/2022,77,F,Rocha,Lascano,Hospital de Rocha,C67.4,,Alta
+U8522550,I000409,31/12/2016,02/01/2017,40,M,Artigas,Bella Unión,Hospital de Artigas,I50.9,A00.2 I50.9,Alta
+U7090917,I000410,21/07/2020,04/08/2020,74,F,Artigas,Bella Unión,Hospital de Artigas,C18.5,,Alta
+U4141637,I000411,21/02/2016,21/02/2016,18,F,Paysandú,Guichón,Hospital de Paysandú,A02.0,,Alta
+U0375605,I000412,10/10/2018,10/10/2018,25,M,Artigas,Bella Unión,Hospital de Artigas,K52.9,,Alta
+U3748004,I000413,22/04/2024,24/04/2024,18,M,Colonia,Carmelo,Hospital de Colonia,N39.0,A06 N39.0,Alta
+U2710615,I000414,09/02/2023,09/02/2023,54,M,Colonia,Carmelo,Hospital de Colonia,A08,Z00.0,Alta
+U5505411,I000415,13/01/2021,12/02/2021,46,F,Artigas,Bella Unión,Hospital de Artigas,N39.0,C92 K80.2,Alta
+U8568358,I000416,20/06/2023,25/06/2023,87,F,Paysandú,Guichón,Hospital de Paysandú,C67.9,,Alta
+U4063058,I000417,08/02/2015,10/02/2015,8,M,Colonia,Carmelo,Hospital de Colonia,A07,K80.2,Alta
+U1790305,I000418,19/11/2021,01/12/2021,88,F,Colonia,Carmelo,Hospital de Colonia,N18,,Alta
+U4297216,I000419,30/11/2020,01/12/2020,0,M,Rocha,Lascano,Hospital de Rocha,A08.9,,Alta
+U7840421,I000420,15/06/2019,16/06/2019,28,F,Colonia,Carmelo,Hospital de Colonia,A03,,Alta
+U6825083,I000421,17/10/2015,18/10/2015,6,M,Colonia,Carmelo,Hospital de Colonia,R10.6,,Alta
+U4540999,I000422,10/12/2022,11/12/2022,15,M,Artigas,Bella Unión,Hospital de Artigas,A02.4,J18.9,Alta
+U4191468,I000423,05/05/2015,10/05/2015,21,F,Colonia,Carmelo,Hospital de Colonia,C20,E86,Alta
+U9391934,I000424,26/11/2016,27/11/2016,77,F,Paysandú,Guichón,Hospital de Paysandú,I10,,Alta
+U8969426,I000425,26/10/2017,26/10/2017,35,M,Rocha,Lascano,Hospital de Rocha,A07.4,S72.0,Alta
+U4270658,I000426,27/09/2017,06/10/2017,88,F,Colonia,Carmelo,Hospital de Colonia,C20,J18.9,Alta
+U5989081,I000427,26/12/2021,29/12/2021,67,M,Colonia,Carmelo,Hospital de Colonia,I13.8,,Alta
+U0155579,I000428,25/05/2021,27/05/2021,75,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,S72.0,C95.9 J44.1,Alta
+U7938250,I000429,15/02/2018,18/02/2018,71,M,Artigas,Bella Unión,Hospital de Artigas,J44.1,I13 J44.1,Alta
+U8221628,I000430,26/02/2016,28/02/2016,2,M,Artigas,Bella Unión,Hospital de Artigas,A08.4,,Alta
+U4349848,I000431,10/05/2023,25/05/2023,90,M,Colonia,Carmelo,Hospital de Colonia,C20.0,,Alta
+U2339517,I000432,27/05/2020,28/05/2020,4,M,Artigas,Bella Unión,Hospital de Artigas,A09.7,,Traslado
+U5204489,I000433,01/01/2016,13/01/2016,54,F,Artigas,Bella Unión,Hospital de Artigas,N18,N39.0,Alta
+U3263239,I000434,14/12/2023,15/12/2023,65,F,Colonia,Carmelo,Hospital de Colonia,E03,,Alta
+U2660784,I000435,17/10/2022,19/10/2022,83,M,Paysandú,Guichón,Hospital de Paysandú,N19.3,,Alta
+U7017940,I000436,30/04/2015,03/05/2015,11,F,Artigas,Bella Unión,Hospital de Artigas,A02.0,,Alta
+U8033278,I000437,13/09/2015,16/09/2015,17,F,Artigas,Bella Unión,Hospital de Artigas,I12,,Alta
+U3487772,I000438,29/06/2021,29/06/2021,12,M,Artigas,Bella Unión,Hospital de Artigas,A01.0,,Alta
+U5591425,I000439,05/02/2016,10/02/2016,89,M,Colonia,Carmelo,Hospital de Colonia,A05,,Alta
+U2776768,I000440,22/08/2020,31/08/2020,34,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,C19.9,J44.1,Alta
+U3845833,I000441,21/02/2015,21/02/2015,12,M,Rocha,Lascano,Hospital de Rocha,R10.7,,Alta
+U4294415,I000442,04/01/2020,07/01/2020,66,M,Colonia,Carmelo,Hospital de Colonia,C19,,Fallecido
+U9626703,I000443,16/08/2019,17/08/2019,0,F,Rocha,Lascano,Hospital de Rocha,A08,,Alta
+U9368177,I000444,20/02/2021,25/02/2021,60,F,Paysandú,Guichón,Hospital de Paysandú,I10,J44.1,Alta
+U4420508,I000445,15/04/2018,16/04/2018,21,F,Artigas,Bella Unión,Hospital de Artigas,L23.6,,Alta
+U3511529,I000446,09/02/2021,09/02/2021,15,M,Artigas,Bella Unión,Hospital de Artigas,E86,A07.1 S72.0,Alta
+U1663601,I000447,16/09/2017,18/09/2017,81,M,Colonia,Carmelo,Hospital de Colonia,N18,E86,Fallecido
+U2825988,I000448,30/12/2021,09/01/2022,68,M,Rocha,Lascano,Hospital de Rocha,J44.1,C18.4 I50.9,Alta
+U8783877,I000449,28/02/2017,28/02/2017,5,F,Artigas,Bella Unión,Hospital de Artigas,A03,,Alta
+U8639629,I000450,11/04/2017,12/04/2017,70,F,Paysandú,Guichón,Hospital de Paysandú,C19.0,,Alta
+U0001706,I000451,14/01/2024,15/01/2024,67,F,Paysandú,Guichón,Hospital de Paysandú,I10,,Alta
+U4932442,I000452,04/02/2018,05/02/2018,61,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,N19.0,,Alta
+U7019646,I000453,26/10/2015,27/10/2015,35,M,Artigas,Bella Unión,Hospital de Artigas,C18.7,,Alta
+U8114174,I000454,03/12/2016,03/12/2016,40,F,Rocha,Lascano,Hospital de Rocha,A06,,Alta
+U1766548,I000455,30/07/2020,04/08/2020,84,M,Colonia,Carmelo,Hospital de Colonia,N19.7,,Alta
+U6294510,I000456,24/12/2017,30/12/2017,87,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,C18,,Alta
+U8110762,I000457,09/01/2016,14/01/2016,62,F,Artigas,Bella Unión,Hospital de Artigas,A04.2,E86,Alta
+U1466721,I000458,26/01/2022,26/01/2022,10,M,Artigas,Bella Unión,Hospital de Artigas,S72.0,K52.1 E86,Alta
+U8139637,I000459,23/01/2023,23/01/2023,63,M,Colonia,Carmelo,Hospital de Colonia,K52.9,,Traslado
+U4151873,I000460,11/06/2020,22/06/2020,68,M,Colonia,Carmelo,Hospital de Colonia,C67,J44.1,Alta
+U5196570,I000461,01/03/2018,02/03/2018,84,M,Artigas,Bella Unión,Hospital de Artigas,N18.8,J44.1,Alta
+U1782386,I000462,31/07/2016,31/07/2016,88,M,Colonia,Carmelo,Hospital de Colonia,R50.9,N18.0 J44.1,Fallecido
+U2061257,I000463,24/04/2023,24/04/2023,9,F,Colonia,Carmelo,Hospital de Colonia,J18.9,K52.9 J44.1,Alta
+U2724136,I000464,24/03/2022,18/04/2022,61,M,Paysandú,Guichón,Hospital de Paysandú,C92.1,R50.9,Alta
+U8700180,I000465,21/01/2017,23/01/2017,38,F,Rocha,Lascano,Hospital de Rocha,K52.9,K80.2,Alta
+U8528763,I000466,10/05/2015,13/05/2015,64,M,Paysandú,Guichón,Hospital de Paysandú,G61.0,,Alta
+U0291908,I000467,08/08/2020,10/08/2020,28,F,Rocha,Lascano,Hospital de Rocha,A03,,Alta
+U2003507,I000468,07/10/2024,08/10/2024,80,M,Paysandú,Guichón,Hospital de Paysandú,C22.0,,Alta
+U8209202,I000469,02/12/2016,03/12/2016,80,F,Rocha,Lascano,Hospital de Rocha,A02.6,,Alta
+U5331804,I000470,25/06/2015,30/06/2015,70,F,Colonia,Carmelo,Hospital de Colonia,Z00.0,I10 N39.0,Alta
+U4463515,I000471,31/01/2022,31/01/2022,5,F,Rocha,Lascano,Hospital de Rocha,K52.1,,Alta
+U2668703,I000472,23/01/2024,01/02/2024,82,M,Paysandú,Guichón,Hospital de Paysandú,N18.6,,Alta
+U4238982,I000473,31/05/2015,05/06/2015,69,F,Colonia,Carmelo,Hospital de Colonia,C18.9,,Alta
+U6593726,I000474,04/02/2021,06/02/2021,53,F,Rocha,Lascano,Hospital de Rocha,C92,,Alta
+U7960301,I000475,15/01/2016,15/01/2016,16,F,Artigas,Bella Unión,Hospital de Artigas,K52.9,,Alta
+U4504816,I000476,20/05/2017,21/05/2017,6,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,R10.9,E86,Alta
+U7316061,I000477,22/10/2018,22/10/2018,26,M,Colonia,Carmelo,Hospital de Colonia,R11.9,E86,Alta
+U0931641,I000478,12/10/2016,15/10/2016,0,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,A08.1,I50.9,Alta
+U8893037,I000479,31/07/2023,02/08/2023,88,M,Paysandú,Guichón,Hospital de Paysandú,C44.2,R50.9,Alta
+U4046609,I000480,06/03/2016,06/03/2016,3,F,Paysandú,Guichón,Hospital de Paysandú,A00,,Alta
+U0131822,I000481,04/05/2022,04/05/2022,64,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,N19.1,,Alta
+U9496587,I000482,25/03/2017,25/03/2017,36,M,Artigas,Bella Unión,Hospital de Artigas,A03,Z00.0,Alta
+U2605351,I000483,29/09/2024,29/09/2024,79,M,Paysandú,Guichón,Hospital de Paysandú,N18,,Traslado
+U4254820,I000484,12/12/2015,15/12/2015,89,F,Colonia,Carmelo,Hospital de Colonia,C20,,Alta
+U8560439,I000485,30/03/2022,03/04/2022,74,M,Paysandú,Guichón,Hospital de Paysandú,I50.9,C67.1 I50.9,Alta
+U4016639,I000486,19/05/2022,22/05/2022,81,F,Artigas,Bella Unión,Hospital de Artigas,C22.0,,Fallecido
+U3220232,I000487,28/09/2017,30/09/2017,86,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,I12,,Alta
+U6749305,I000488,23/10/2023,23/10/2023,65,M,Colonia,Carmelo,Hospital de Colonia,I10.5,,Alta
+U8679224,I000489,15/10/2024,15/10/2024,87,F,Paysandú,Guichón,Hospital de Paysandú,C20.4,,Alta
+U9732451,I000490,27/02/2024,29/02/2024,51,M,Paysandú,Guichón,Hospital de Paysandú,I10,,Traslado
+U5091917,I000491,30/12/2017,04/01/2018,4,F,Paysandú,Guichón,Hospital de Paysandú,N39.0,A00.7 J44.1,Alta
+U7154269,I000492,20/01/2016,25/01/2016,83,M,Artigas,Bella Unión,Hospital de Artigas,K80.2,C21 Z00.0,Alta
+U2659689,I000493,07/11/2015,09/11/2015,53,F,Rocha,Lascano,Hospital de Rocha,B15,I50.9,Alta
+U2100852,I000494,19/10/2023,20/10/2023,10,F,Colonia,Carmelo,Hospital de Colonia,A06.8,,Alta
+U9028271,I000495,13/04/2020,13/04/2020,74,F,Colonia,Carmelo,Hospital de Colonia,A06,J18.9,Alta
+U3273959,I000496,25/02/2021,25/02/2021,1,M,Artigas,Bella Unión,Hospital de Artigas,A02,,Alta
+U6761731,I000497,20/05/2015,25/05/2015,50,F,Colonia,Carmelo,Hospital de Colonia,R11.2,R50.9,Alta
+U0779474,I000498,29/03/2019,03/04/2019,9,F,Artigas,Bella Unión,Hospital de Artigas,A07,,Alta
+U2716217,I000499,06/06/2016,17/06/2016,67,M,Paysandú,Guichón,Hospital de Paysandú,C92.3,N39.0,Alta
+U7114674,I000500,29/06/2023,08/07/2023,50,F,Artigas,Bella Unión,Hospital de Artigas,K80.2,C19 J44.1,Traslado
+U3898465,I000501,08/04/2024,09/04/2024,42,M,Colonia,Carmelo,Hospital de Colonia,A00.4,,Alta
+U5046720,I000502,04/03/2015,04/03/2015,94,F,Colonia,Carmelo,Hospital de Colonia,I50.9,I10.3 N39.0,Alta
+U6443265,I000503,29/09/2021,13/10/2021,35,M,Rocha,Lascano,Hospital de Rocha,K80.2,N19.6 J18.9,Alta
+U5236165,I000504,17/09/2016,25/09/2016,62,M,Artigas,Bella Unión,Hospital de Artigas,N18.9,,Alta
+U8943963,I000505,24/07/2023,29/07/2023,71,M,Artigas,Bella Unión,Hospital de Artigas,I10.3,K80.2,Alta
+U7119792,I000506,19/12/2018,21/12/2018,2,M,Colonia,Carmelo,Hospital de Colonia,A01.6,,Alta
+U0730865,I000507,10/05/2021,12/05/2021,68,M,Colonia,Carmelo,Hospital de Colonia,A01,,Alta
+U2597432,I000508,17/09/2019,30/09/2019,75,M,Paysandú,Guichón,Hospital de Paysandú,N18,S72.0,Alta
+U5070477,I000509,18/05/2015,29/05/2015,47,M,Colonia,Carmelo,Hospital de Colonia,J44.1,I10.4 J44.1,Alta
+U1680534,I000510,16/02/2023,18/02/2023,10,M,Artigas,Bella Unión,Hospital de Artigas,J18.9,R11 N39.0,Alta
+U1487677,I000511,12/01/2022,15/01/2022,1,M,Rocha,Lascano,Hospital de Rocha,A01,,Alta
+U3477052,I000512,28/04/2015,01/05/2015,3,F,Colonia,Carmelo,Hospital de Colonia,A06.0,I50.9,Alta
+U1837819,I000513,02/09/2020,03/09/2020,79,F,Colonia,Carmelo,Hospital de Colonia,N18,Z00.0,Alta
+U4956199,I000514,18/01/2024,25/01/2024,74,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,N18.9,,Alta
+U6575087,I000515,24/07/2023,28/07/2023,85,M,Colonia,Carmelo,Hospital de Colonia,I50.9,I10 I50.9,Alta
+U2730960,I000516,22/05/2016,30/05/2016,71,M,Rocha,Lascano,Hospital de Rocha,C67.3,K80.2,Alta
+U9661180,I000517,17/08/2020,18/08/2020,66,M,Paysandú,Guichón,Hospital de Paysandú,I10.1,,Alta
+U7076785,I000518,23/06/2018,27/06/2018,52,F,Rocha,Lascano,Hospital de Rocha,E03.6,,Alta
+U7114674,I000519,20/01/2024,09/02/2024,51,F,Artigas,Bella Unión,Hospital de Artigas,C20,,Fallecido
+U8829685,I000520,21/02/2019,24/02/2019,78,F,Paysandú,Guichón,Hospital de Paysandú,C44.2,,Alta
+U2159086,I000521,25/01/2022,31/01/2022,1,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,A00.0,E86,Alta
+U5995294,I000522,23/02/2017,23/02/2017,69,F,Colonia,Carmelo,Hospital de Colonia,A00,,Alta
+U4341929,I000523,23/04/2024,23/05/2024,88,F,Colonia,Carmelo,Hospital de Colonia,C20,,Fallecido
+U2292003,I000524,15/05/2020,16/05/2020,2,M,Artigas,Bella Unión,Hospital de Artigas,E86,A06 R50.9,Alta
+U2786393,I000525,15/02/2019,17/02/2019,46,F,Rocha,Lascano,Hospital de Rocha,C18,,Alta
+U5354950,I000526,15/07/2023,15/07/2023,75,M,Artigas,Bella Unión,Hospital de Artigas,N18,K80.2,Alta
+U3476441,I000527,08/01/2021,20/01/2021,0,F,Paysandú,Guichón,Hospital de Paysandú,P05,,Alta
+U0559448,I000528,05/06/2022,07/06/2022,83,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,E03.9,,Alta
+U2833907,I000529,20/02/2021,26/02/2021,66,M,Rocha,Lascano,Hospital de Rocha,C20,,Alta
+U6636122,I000530,27/04/2021,27/04/2021,4,M,Paysandú,Guichón,Hospital de Paysandú,A08.2,,Alta
+U7198982,I000531,03/02/2018,07/02/2018,4,M,Colonia,Carmelo,Hospital de Colonia,A08,I50.9,Alta
+U2746798,I000532,02/12/2021,26/12/2021,76,F,Rocha,Lascano,Hospital de Rocha,C67.8,,Alta
+U5497492,I000533,29/10/2016,02/11/2016,56,M,Artigas,Bella Unión,Hospital de Artigas,S72.0,C95.9 J44.1,Alta
+U6987970,I000534,20/05/2020,06/06/2020,89,M,Artigas,Bella Unión,Hospital de Artigas,C67,E86,Alta
+U2770555,I000535,28/04/2015,01/05/2015,90,M,Rocha,Lascano,Hospital de Rocha,C20.1,R50.9,Alta
+U8445066,I000536,17/10/2018,23/10/2018,31,M,Artigas,Bella Unión,Hospital de Artigas,I12,,Alta
+U6522455,I000537,29/12/2022,01/01/2023,79,F,Rocha,Lascano,Hospital de Rocha,R50.9,N18 R50.9,Alta
+U8552520,I000538,14/10/2019,16/10/2019,74,M,Paysandú,Guichón,Hospital de Paysandú,K80.2,C67 J18.9,Alta
+U7611865,I000539,17/01/2015,22/01/2015,41,M,Artigas,Bella Unión,Hospital de Artigas,A08.1,,Alta
+U5212408,I000540,03/05/2018,07/05/2018,60,F,Artigas,Bella Unión,Hospital de Artigas,N18,,Alta
+U0889245,I000541,06/04/2022,11/04/2022,2,F,Colonia,Carmelo,Hospital de Colonia,A03,,Alta
+U4032477,I000542,28/08/2016,05/09/2016,37,M,Artigas,Bella Unión,Hospital de Artigas,T60.9,N39.0,Traslado
+U9888030,I000543,22/11/2019,23/11/2019,2,M,Rocha,Lascano,Hospital de Rocha,A08,,Alta
+U6427427,I000544,10/11/2020,26/11/2020,71,F,Rocha,Lascano,Hospital de Rocha,N18,,Alta
+U8335906,I000545,21/02/2016,26/02/2016,11,M,Rocha,Lascano,Hospital de Rocha,A00,,Alta
+U1972442,I000546,18/06/2021,01/07/2021,68,M,Colonia,Carmelo,Hospital de Colonia,C92,J18.9,Alta
+U8623791,I000547,23/02/2015,05/03/2015,88,F,Paysandú,Guichón,Hospital de Paysandú,C18.3,,Alta
+U4048926,I000548,06/09/2022,07/09/2022,10,M,Colonia,Carmelo,Hospital de Colonia,B15,E86,Alta
+U2003507,I000549,16/05/2022,26/05/2022,78,M,Paysandú,Guichón,Hospital de Paysandú,C22.0,E86,Alta
+U4284790,I000550,12/01/2015,13/01/2015,44,M,Colonia,Carmelo,Hospital de Colonia,A04.1,K80.2,Alta
+U4120197,I000551,01/01/2016,02/01/2016,76,M,Colonia,Carmelo,Hospital de Colonia,C67,,Alta
+U6706298,I000552,07/03/2015,07/03/2015,4,F,Colonia,Carmelo,Hospital de Colonia,R11,,Alta
+U2243394,I000553,09/11/2023,11/11/2023,48,F,Colonia,Carmelo,Hospital de Colonia,A08.7,,Alta
+U0563955,I000554,06/09/2018,07/09/2018,16,F,Artigas,Bella Unión,Hospital de Artigas,K52.9,,Alta
+U7067160,I000555,04/09/2017,05/10/2017,70,F,Artigas,Bella Unión,Hospital de Artigas,C19.1,N39.0,Alta
+U2747893,I000556,03/08/2024,19/08/2024,85,F,Paysandú,Guichón,Hospital de Paysandú,C95.8,,Alta
+U4530279,I000557,09/04/2016,10/04/2016,5,F,Colonia,Carmelo,Hospital de Colonia,K52.9,,Alta
+U1297621,I000558,25/01/2022,29/01/2022,9,F,Rocha,Lascano,Hospital de Rocha,A03.9,,Alta
+U8369288,I000559,24/03/2016,25/03/2016,54,M,Colonia,Carmelo,Hospital de Colonia,B19.1,R50.9,Alta
+U2172123,I000560,20/03/2023,25/03/2023,23,F,Colonia,Carmelo,Hospital de Colonia,A04.2,J18.9,Alta
+U4900766,I000561,19/10/2020,14/11/2020,78,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,E86,N18 N39.0,Alta
+U5384920,I000562,31/03/2018,01/04/2018,23,M,Paysandú,Guichón,Hospital de Paysandú,K52.9,R50.9,Alta
+U4159792,I000563,18/06/2021,02/07/2021,82,F,Colonia,Carmelo,Hospital de Colonia,C67.1,,Alta
+U3087315,I000564,03/07/2017,03/07/2017,74,F,Rocha,Lascano,Hospital de Rocha,C44,Z00.0,Alta
+U8302524,I000565,07/10/2020,15/10/2020,66,F,Artigas,Bella Unión,Hospital de Artigas,I10,R50.9,Alta
+U5938155,I000566,26/09/2022,28/09/2022,14,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,A05.6,N39.0,Alta
+U4490073,I000567,24/12/2016,24/12/2016,50,M,Paysandú,Guichón,Hospital de Paysandú,K52.9,,Alta
+U3103153,I000568,24/01/2017,26/01/2017,91,F,Rocha,Lascano,Hospital de Rocha,N39.0,C44.2 K80.2,Alta
+U6524161,I000569,04/10/2017,04/10/2017,70,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,I10,,Alta
+U2651770,I000570,14/02/2020,07/03/2020,10,M,Rocha,Lascano,Hospital de Rocha,N39.0,N17 J44.1,Alta
+U4594726,I000571,07/11/2019,09/11/2019,35,M,Artigas,Bella Unión,Hospital de Artigas,N39.0,L23.1 Z00.0,Alta
+U1242188,I000572,02/01/2022,05/01/2022,4,F,Rocha,Lascano,Hospital de Rocha,A00.4,,Alta
+U6700085,I000573,27/10/2018,27/10/2018,17,F,Colonia,Carmelo,Hospital de Colonia,A07,,Alta
+U0192373,I000574,17/12/2021,18/12/2021,69,F,Colonia,Carmelo,Hospital de Colonia,K52.9,,Alta
+U0768143,I000575,28/03/2021,29/03/2021,19,M,Paysandú,Guichón,Hospital de Paysandú,A09.4,J18.9,Alta
+U6419508,I000576,09/10/2015,16/10/2015,90,M,Rocha,Lascano,Hospital de Rocha,N19,N39.0,Traslado
+U4499698,I000577,18/03/2018,19/03/2018,25,M,Artigas,Bella Unión,Hospital de Artigas,L25.1,J18.9,Alta
+U1854752,I000578,28/07/2024,28/07/2024,4,M,Artigas,Bella Unión,Hospital de Artigas,K52.1,N39.0,Alta
+U4017250,I000579,12/01/2023,14/01/2023,72,M,Colonia,Carmelo,Hospital de Colonia,M31.1,,Alta
+U0382429,I000580,17/12/2021,19/12/2021,4,M,Colonia,Carmelo,Hospital de Colonia,K52.9,I50.9,Alta
+U9080292,I000581,04/01/2017,07/01/2017,72,M,Rocha,Lascano,Hospital de Rocha,K52.9,,Alta
+U6145144,I000582,07/06/2020,08/06/2020,6,M,Paysandú,Guichón,Hospital de Paysandú,K52.9,E86,Alta
+U6975544,I000583,08/06/2016,13/06/2016,63,M,Colonia,Carmelo,Hospital de Colonia,R11,,Alta
+U1687358,I000584,23/03/2018,26/03/2018,25,M,Colonia,Carmelo,Hospital de Colonia,K80.2,N18.9 K80.2,Alta
+U5584601,I000585,20/03/2021,15/04/2021,57,M,Artigas,Bella Unión,Hospital de Artigas,G20.5,,Alta
+U8576888,I000586,05/12/2020,05/12/2020,1,F,Colonia,Carmelo,Hospital de Colonia,A04.0,,Alta
+U5361774,I000587,08/07/2016,11/07/2016,32,M,Colonia,Carmelo,Hospital de Colonia,A03.9,,Alta
+U1887039,I000588,27/03/2023,30/03/2023,0,F,Colonia,Carmelo,Hospital de Colonia,A04.0,,Alta
+U8639629,I000589,06/12/2015,14/12/2015,68,F,Paysandú,Guichón,Hospital de Paysandú,C19,,Alta
+U4735562,I000590,13/11/2017,18/11/2017,71,F,Paysandú,Guichón,Hospital de Paysandú,A09.7,,Alta
+U3616182,I000591,01/11/2015,09/11/2015,43,F,Lavalleja,Villa Serrana,Hospital de Lavalleja,N18.0,J44.1,Alta
+U7024764,I000592,27/12/2018,29/12/2018,0,M,Colonia,Carmelo,Hospital de Colonia,A00,,Alta
+U8321774,I000593,26/09/2024,27/09/2024,56,M,Colonia,Carmelo,Hospital de Colonia,K52.1,N39.0,Alta
+U7863567,I000594,02/11/2023,02/11/2023,42,M,Paysandú,Guichón,Hospital de Paysandú,A05.3,,Alta
+U5220327,I000595,17/02/2018,23/02/2018,92,M,Artigas,Bella Unión,Hospital de Artigas,N18,,Alta
+U9764127,I000596,06/02/2022,15/02/2022,90,M,Paysandú,Guichón,Hospital de Paysandú,I10.8,Z00.0,Alta
+U2605351,I000597,26/04/2020,28/04/2020,75,M,Paysandú,Guichón,Hospital de Paysandú,I50.9,N18.6 E86,Alta
+U8639629,I000598,19/05/2016,27/05/2016,69,F,Paysandú,Guichón,Hospital de Paysandú,C20.3,,Fallecido
+U5328392,I000599,08/03/2016,08/03/2016,28,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,A08,,Alta
+U6577888,I000600,30/08/2024,07/09/2024,70,M,Rocha,Lascano,Hospital de Rocha,C85.6,,Alta
+U1390943,I000601,14/04/2018,16/04/2018,69,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,A01.8,,Alta
+U1636432,I000602,14/02/2020,16/02/2020,10,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,A05.9,E86,Alta
+U6451184,I000603,04/06/2020,26/06/2020,76,F,Rocha,Lascano,Hospital de Rocha,N18,K80.2,Alta
+U5835208,I000604,30/03/2021,31/03/2021,12,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,K52.9,,Traslado
+U8239172,I000605,22/12/2020,03/01/2021,64,M,Artigas,Bella Unión,Hospital de Artigas,I10.4,,Alta
+U0791900,I000606,06/10/2021,06/10/2021,62,M,Paysandú,Guichón,Hospital de Paysandú,N39.0,A09 K80.2,Alta
+U9656673,I000607,09/01/2022,09/01/2022,30,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,R21,,Alta
+U5292209,I000608,15/08/2016,21/08/2016,53,F,Colonia,Carmelo,Hospital de Colonia,I10,N39.0,Alta
+U1679439,I000609,16/06/2018,22/06/2018,85,F,Colonia,Carmelo,Hospital de Colonia,N19,,Fallecido
+U7767444,I000610,31/12/2020,01/01/2021,79,F,Colonia,Carmelo,Hospital de Colonia,R10,,Alta
+U4097535,I000611,03/01/2022,04/01/2022,37,F,Artigas,Bella Unión,Hospital de Artigas,A01,E86,Alta
+U4278577,I000612,12/04/2022,13/04/2022,63,M,Colonia,Carmelo,Hospital de Colonia,C20.3,K80.2,Alta
+U1151667,I000613,21/08/2019,24/08/2019,1,M,Artigas,Bella Unión,Hospital de Artigas,A04,,Alta
+U6709099,I000614,22/02/2016,03/03/2016,0,M,Artigas,Bella Unión,Hospital de Artigas,P05.5,,Alta
+U4636027,I000615,28/02/2022,05/03/2022,29,M,Artigas,Bella Unión,Hospital de Artigas,A03,J44.1,Alta
+U6993088,I000616,02/06/2018,05/06/2018,90,F,Colonia,Carmelo,Hospital de Colonia,A04,,Alta
+U3643351,I000617,17/05/2015,25/05/2015,14,F,Colonia,Carmelo,Hospital de Colonia,K52.9,K80.2,Alta
+U7135630,I000618,11/03/2018,13/03/2018,3,M,Colonia,Carmelo,Hospital de Colonia,A00,,Alta
+U0418612,I000619,24/03/2020,25/03/2020,2,M,Rocha,Lascano,Hospital de Rocha,A07.0,K80.2,Alta
+U7461404,I000620,02/11/2015,06/11/2015,13,M,Artigas,Bella Unión,Hospital de Artigas,A06,,Alta
+U8663386,I000621,17/08/2021,21/08/2021,86,M,Paysandú,Guichón,Hospital de Paysandú,C19,Z00.0,Alta
+U8331399,I000622,09/12/2019,12/12/2019,20,M,Colonia,Carmelo,Hospital de Colonia,A07,N39.0,Alta
+U8514631,I000623,04/07/2016,11/07/2016,37,M,Artigas,Bella Unión,Hospital de Artigas,A07.4,,Alta
+U3603145,I000624,17/03/2015,20/03/2015,12,F,Paysandú,Guichón,Hospital de Paysandú,K52.9,J18.9,Alta
+U5284290,I000625,14/01/2017,24/01/2017,94,M,Colonia,Carmelo,Hospital de Colonia,I10.3,,Alta
+U4132623,I000626,07/07/2024,09/07/2024,74,F,Rocha,Lascano,Hospital de Rocha,I11.5,,Alta
+U4374700,I000627,13/02/2022,14/02/2022,4,M,Artigas,Bella Unión,Hospital de Artigas,K52.9,R50.9,Alta
+U0092227,I000628,16/09/2021,23/09/2021,92,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,N18,,Alta
+U4302334,I000629,27/06/2024,30/06/2024,55,M,Colonia,Carmelo,Hospital de Colonia,C19.3,E86,Alta
+U8576888,I000630,13/12/2020,13/12/2020,1,F,Colonia,Carmelo,Hospital de Colonia,J44.1,A05.2 J44.1,Alta
+U0727453,I000631,25/07/2021,25/07/2021,9,F,Rocha,Lascano,Hospital de Rocha,A09.4,,Alta
+U3815863,I000632,20/08/2021,21/08/2021,21,F,Rocha,Lascano,Hospital de Rocha,I13,,Traslado
+U9361964,I000633,22/05/2017,22/05/2017,12,M,Artigas,Bella Unión,Hospital de Artigas,A00.4,,Alta
+U0334304,I000634,28/06/2016,29/06/2016,27,M,Artigas,Bella Unión,Hospital de Artigas,R11.9,E86,Alta
+U2848039,I000635,30/12/2015,09/01/2016,93,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,R50.9,C44 Z00.0,Alta
+U1818569,I000636,16/04/2020,17/04/2020,60,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,A03.5,,Alta
+U2746798,I000637,26/01/2023,26/01/2023,78,F,Rocha,Lascano,Hospital de Rocha,C67.0,,Alta
+U6516242,I000638,27/10/2019,01/11/2019,92,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,I13.2,,Alta
+U2802231,I000639,23/11/2020,26/11/2020,64,F,Rocha,Lascano,Hospital de Rocha,C19.6,,Alta
+U5323274,I000640,31/05/2023,08/06/2023,52,F,Artigas,Bella Unión,Hospital de Artigas,N18,,Alta
+U6443265,I000641,19/08/2018,21/08/2018,32,M,Rocha,Lascano,Hospital de Rocha,N19,,Alta
+U7391839,I000642,22/04/2017,03/05/2017,56,M,Artigas,Bella Unión,Hospital de Artigas,C44.4,R50.9,Alta
+U3384825,I000643,21/01/2021,22/01/2021,4,M,Artigas,Bella Unión,Hospital de Artigas,K52.9,,Alta
+U6226651,I000644,24/03/2020,30/03/2020,77,M,Colonia,Carmelo,Hospital de Colonia,I10.2,E86,Alta
+U6552425,I000645,03/01/2024,07/01/2024,3,M,Artigas,Bella Unión,Hospital de Artigas,A09.3,J18.9,Alta
+U9726238,I000646,29/04/2018,30/04/2018,5,F,Artigas,Bella Unión,Hospital de Artigas,S72.0,A02.8 R50.9,Alta
+U6009426,I000647,25/04/2022,25/04/2022,83,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,A08.6,,Alta
+U7130512,I000648,02/12/2023,06/12/2023,82,M,Artigas,Bella Unión,Hospital de Artigas,C18,Z00.0,Fallecido
+U5141137,I000649,31/12/2016,01/01/2017,83,M,Artigas,Bella Unión,Hospital de Artigas,N19.0,,Alta
+U2818069,I000650,17/04/2021,21/04/2021,60,M,Rocha,Lascano,Hospital de Rocha,C19,,Alta
+U0562249,I000651,15/07/2019,18/07/2019,1,M,Paysandú,Guichón,Hospital de Paysandú,R10.1,,Alta
+U2738879,I000652,07/06/2023,17/06/2023,94,M,Rocha,Lascano,Hospital de Rocha,C67,,Alta
+U7966514,I000653,29/11/2024,03/12/2024,1,F,Paysandú,Guichón,Hospital de Paysandú,A01,,Alta
+U7032072,I000654,18/05/2022,20/05/2022,18,F,Paysandú,Guichón,Hospital de Paysandú,A04,,Alta
+U3840715,I000655,08/12/2015,10/12/2015,5,M,Paysandú,Guichón,Hospital de Paysandú,K80.2,A05 Z00.0,Alta
+U3774562,I000656,05/12/2015,08/12/2015,3,F,Rocha,Lascano,Hospital de Rocha,Z00.0,A09.6 E86,Alta
+U1695277,I000657,28/03/2015,26/04/2015,87,M,Colonia,Carmelo,Hospital de Colonia,S72.0,N18 R50.9,Alta
+U4302334,I000658,27/09/2019,28/09/2019,50,M,Colonia,Carmelo,Hospital de Colonia,C20,R50.9,Alta
+U5727754,I000659,20/08/2018,22/08/2018,79,F,Colonia,Carmelo,Hospital de Colonia,I11,R50.9,Alta
+U7035484,I000660,06/01/2016,13/01/2016,78,F,Artigas,Bella Unión,Hospital de Artigas,C18.6,,Alta
+U8617578,I000661,19/01/2017,19/01/2017,0,F,Artigas,Bella Unión,Hospital de Artigas,A02,N39.0,Alta
+U6569969,I000662,08/10/2017,25/10/2017,71,F,Rocha,Lascano,Hospital de Rocha,R50.9,C84.6 S72.0,Alta
+U6395751,I000663,17/10/2015,01/11/2015,88,F,Rocha,Lascano,Hospital de Rocha,N18.3,,Alta
+U4349848,I000664,23/05/2024,25/05/2024,91,M,Colonia,Carmelo,Hospital de Colonia,C18,,Alta
+U8568358,I000665,04/08/2020,14/08/2020,84,F,Paysandú,Guichón,Hospital de Paysandú,C67.6,N39.0,Alta
+U2583300,I000666,06/02/2018,10/02/2018,79,M,Artigas,Bella Unión,Hospital de Artigas,L24.5,,Alta
+U5362869,I000667,17/11/2022,06/12/2022,40,F,Artigas,Bella Unión,Hospital de Artigas,N18.5,,Alta
+U1483170,I000668,17/03/2022,17/03/2022,6,M,Colonia,Carmelo,Hospital de Colonia,A07,,Alta
+U2463420,I000669,04/10/2015,05/10/2015,60,F,Colonia,Carmelo,Hospital de Colonia,I50.9,E03 N39.0,Alta
+U2802231,I000670,19/05/2019,20/05/2019,63,F,Rocha,Lascano,Hospital de Rocha,C19.3,E86,Alta
+U6128211,I000671,30/12/2023,30/12/2023,56,M,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,A02,,Alta
+U2333304,I000672,19/04/2023,19/04/2023,18,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,A09.9,Z00.0,Alta
+U3381413,I000673,20/04/2024,20/04/2024,84,F,Paysandú,Guichón,Hospital de Paysandú,Z00.0,E03 S72.0,Alta
+U7122593,I000674,01/05/2022,04/05/2022,84,M,Artigas,Bella Unión,Hospital de Artigas,N39.0,C20.3 J44.1,Alta
+U0524971,I000675,04/11/2021,04/11/2021,16,M,Colonia,Carmelo,Hospital de Colonia,A09,,Alta
+U2083308,I000676,15/10/2022,16/10/2022,77,M,Colonia,Carmelo,Hospital de Colonia,G20,N39.0,Alta
+U6427427,I000677,16/01/2018,20/01/2018,69,F,Rocha,Lascano,Hospital de Rocha,N18,,Alta
+U7304730,I000678,13/04/2022,14/04/2022,75,M,Artigas,Bella Unión,Hospital de Artigas,L85.8,E86,Alta
+U4349848,I000679,19/02/2024,01/03/2024,91,M,Colonia,Carmelo,Hospital de Colonia,C18,,Alta
+U4091322,I000680,22/05/2018,22/05/2018,17,M,Rocha,Lascano,Hospital de Rocha,R11.5,,Alta
+U2768849,I000681,05/08/2019,07/08/2019,76,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,C19.1,J18.9,Alta
+U2781275,I000682,25/11/2019,25/11/2019,50,M,Artigas,Bella Unión,Hospital de Artigas,S72.0,R21 I50.9,Alta
+U5117380,I000683,11/01/2017,11/01/2017,53,F,Artigas,Bella Unión,Hospital de Artigas,N18.9,,Alta
+U8332494,I000684,21/01/2016,26/01/2016,8,M,Artigas,Bella Unión,Hospital de Artigas,A01,,Alta
+U6419508,I000685,12/07/2016,22/07/2016,91,M,Rocha,Lascano,Hospital de Rocha,Z00.0,N19.2 J44.1,Alta
+U6945574,I000686,04/11/2018,05/11/2018,68,F,Colonia,Carmelo,Hospital de Colonia,A07.9,E86,Alta
+U7098836,I000687,14/10/2018,30/10/2018,78,M,Artigas,Bella Unión,Hospital de Artigas,S72.0,C19 R50.9,Alta
+U4009331,I000688,15/02/2021,16/02/2021,15,M,Colonia,Carmelo,Hospital de Colonia,M31.1,K80.2,Alta
+U8090417,I000689,06/04/2016,06/04/2016,34,F,Rocha,Lascano,Hospital de Rocha,K80.2,K52.9 E86,Alta
+U8639629,I000690,17/06/2017,24/06/2017,70,F,Paysandú,Guichón,Hospital de Paysandú,C20.6,E86,Alta
+U8139637,I000691,19/01/2023,20/01/2023,63,M,Colonia,Carmelo,Hospital de Colonia,A09.0,,Alta
+U6459103,I000692,25/12/2021,30/12/2021,50,M,Rocha,Lascano,Hospital de Rocha,E86,N18.7 K80.2,Alta
+U1067970,I000693,05/03/2021,06/03/2021,29,M,Rocha,Lascano,Hospital de Rocha,A09.7,J18.9,Alta
+U7043403,I000694,02/08/2015,03/08/2015,55,M,Artigas,Bella Unión,Hospital de Artigas,C20.3,J18.9,Alta
+U0100146,I000695,08/08/2021,12/08/2021,68,M,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,N18,,Alta
+U9680430,I000696,15/08/2023,15/08/2023,33,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,L23,E86,Alta
+U6639534,I000697,25/02/2024,04/03/2024,8,M,Artigas,Bella Unión,Hospital de Artigas,A09,,Alta
+U5473735,I000698,12/01/2019,10/02/2019,80,M,Artigas,Bella Unión,Hospital de Artigas,C84.3,,Alta
+U4318172,I000699,02/05/2021,14/05/2021,22,M,Colonia,Carmelo,Hospital de Colonia,C18.2,,Fallecido
+U5510529,I000700,07/11/2018,08/11/2018,29,F,Rocha,Villa 18 de Julio (San Miguel),Hospital de Rocha,K52.9,,Alta
+U9911787,I000701,22/11/2019,23/11/2019,3,M,Rocha,Lascano,Hospital de Rocha,Z00.0,A01 N39.0,Alta
+U1804437,I000702,27/03/2023,27/03/2023,7,F,Rocha,Lascano,Hospital de Rocha,K52.9,,Traslado
+U5131512,I000703,08/10/2018,08/10/2018,7,F,Paysandú,Guichón,Hospital de Paysandú,E86,A02.1 K80.2,Alta
+U4286496,I000704,03/04/2020,12/04/2020,62,M,Colonia,Carmelo,Hospital de Colonia,C18.8,,Alta
+U9589909,I000705,28/12/2018,28/12/2018,67,M,Paysandú,Guichón,Hospital de Paysandú,I10,,Alta
+U1062852,I000706,14/12/2020,15/12/2020,1,M,Artigas,Bella Unión,Hospital de Artigas,R10.9,,Alta
+U9162894,I000707,16/07/2020,18/07/2020,2,M,Colonia,Carmelo,Hospital de Colonia,A01,J18.9,Alta
+U2979250,I000708,29/08/2020,09/09/2020,7,M,Artigas,Bella Unión,Hospital de Artigas,H10.6,,Alta
+U4753717,I000709,18/11/2018,01/12/2018,87,M,Colonia,Carmelo,Hospital de Colonia,C44.0,,Alta
+U7090917,I000710,06/03/2021,18/03/2021,75,F,Artigas,Bella Unión,Hospital de Artigas,C19,,Alta
+U1996199,I000711,22/05/2015,22/05/2015,85,F,Colonia,Carmelo,Hospital de Colonia,G20,,Alta
+U0852451,I000712,05/05/2016,05/05/2016,8,F,Lavalleja,José Batlle y Ordóñez,Hospital de Lavalleja,A04.6,Z00.0,Alta
+U2754717,I000713,01/11/2024,02/11/2024,77,F,Rocha,Lascano,Hospital de Rocha,C67,,Alta
+U1972442,I000714,14/06/2022,17/06/2022,69,M,Colonia,Carmelo,Hospital de Colonia,C92,,Alta
+U4737879,I000715,02/01/2019,06/01/2019,64,M,Colonia,Carmelo,Hospital de Colonia,J18.9,C44 K80.2,Alta
+U7920706,I000716,29/08/2016,29/08/2016,12,F,Artigas,Bella Unión,Hospital de Artigas,K52.9,,Alta
+U2810150,I000717,16/04/2022,17/04/2022,50,M,Rocha,Lascano,Hospital de Rocha,C18,N39.0,Alta
+U4706203,I000718,05/06/2016,07/06/2016,68,M,Colonia,Carmelo,Hospital de Colonia,C44.4,J44.1,Alta
+U8893037,I000719,18/10/2021,22/10/2021,86,M,Paysandú,Guichón,Hospital de Paysandú,C44.6,,Alta

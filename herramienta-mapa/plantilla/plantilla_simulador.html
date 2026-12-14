@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa agua y salud humana</title>
+<title>Simulador agua y salud</title>
 <style>
-  :root { --tinta:#1d1d1f; --suave:#5b5b66; --linea:#d9d9e0; --fondo:#fafafa; --aviso:#b3261e; }
+  :root { --tinta:#1d1d1f; --suave:#5b5b66; --linea:#d9d9e0; --fondo:#fafafa; --aviso:#b3261e; --acento:#46039f; }
   * { box-sizing:border-box; }
   body { margin:0; font-family: "Helvetica Neue", Arial, sans-serif; color:var(--tinta); background:#fff; }
   header { padding:14px 22px 6px; }
   header h1 { margin:0; font-size:20px; }
-  header p { margin:4px 0 0; color:var(--suave); font-size:13px; }
+  header p { margin:4px 0 0; color:var(--suave); font-size:13px; line-height:1.45; max-width:1100px; }
   .aviso { margin:10px 22px 0; padding:8px 12px; border-left:4px solid var(--aviso); background:#fdecea; color:#5f1410; font-size:13px; }
   .controles { display:flex; flex-wrap:wrap; gap:10px 18px; padding:12px 22px; border-bottom:1px solid var(--linea); background:var(--fondo); font-size:13px; }
   .controles label { display:flex; flex-direction:column; gap:3px; color:var(--suave); }
@@ -19,32 +19,33 @@
   .controles input.fecha.mala { border-color:var(--aviso); background:#fdecea; }
   .controles .chk { flex-direction:row; align-items:center; gap:6px; color:var(--tinta); align-self:flex-end; padding-bottom:4px; }
   .controles button { align-self:flex-end; font-size:13px; padding:5px 10px; border:1px solid #bbb; background:#fff; border-radius:4px; cursor:pointer; }
-  main { display:flex; flex-wrap:wrap; gap:10px; padding:8px 14px 20px; }
-  #mapa-caja { flex: 1 1 640px; min-width:340px; }
-  #mapa { width:100%; height:auto; display:block; }
-  #tabla-caja { flex: 0 1 470px; min-width:300px; font-size:13px; }
-  #tablas { overflow-x:auto; }
-  #tablas table { font-size:12px; }
-  #tablas td:last-child { white-space:nowrap; }
-  #tabla-caja h2 { font-size:15px; margin:10px 0 6px; text-align:center; }
-  table { border-collapse:collapse; width:100%; margin-bottom:14px; }
-  th { text-align:center; padding:4px 6px; border-bottom:1px solid var(--tinta); font-weight:bold; }
-  td { text-align:center; padding:3px 6px; }
-  td:first-child, th:first-child { text-align:left; }
-  tr:hover td { background:#f1eefa; }
-  tr.duda td { color:#777; font-style:italic; }
-  .nota-tabla { color:var(--suave); font-size:12px; margin-top:-8px; margin-bottom:12px; }
-  #tip { position:fixed; pointer-events:none; background:rgba(20,20,28,.92); color:#fff; padding:7px 9px; border-radius:4px; font-size:12px; line-height:1.4; display:none; max-width:280px; z-index:10; }
-  footer { padding:0 22px 20px; color:var(--suave); font-size:12px; line-height:1.5; }
-  .depto { stroke:#fff; stroke-width:1.1; cursor:pointer; }
-  .depto:hover { stroke:#111; stroke-width:2; }
+  main { display:flex; flex-wrap:wrap; gap:10px; padding:8px 14px 10px; }
+  #col-mapa { flex: 1 1 620px; min-width:320px; }
+  #mapa, #forest { width:100%; height:auto; display:block; }
+  #col-tabla { flex: 1 1 520px; min-width:300px; font-size:13px; }
+  #col-tabla h2, .seccion h2 { font-size:15px; margin:10px 0 6px; }
+  .caja-tabla { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; margin-bottom:10px; font-size:12px; }
+  th { text-align:center; padding:4px 5px; border-bottom:1px solid var(--tinta); font-weight:bold; vertical-align:bottom; }
+  td { text-align:center; padding:3px 5px; white-space:nowrap; }
+  td:first-child, th:first-child { text-align:left; white-space:normal; }
+  tr.total td { border-top:1px solid var(--tinta); font-weight:bold; }
+  tr.elegida td { background:#efe9fb; }
+  tbody tr { cursor:pointer; }
+  tbody tr:hover td { background:#f1eefa; }
+  .nota { color:var(--suave); font-size:12px; line-height:1.45; margin:2px 0 10px; }
+  #tip { position:fixed; pointer-events:none; background:rgba(20,20,28,.92); color:#fff; padding:7px 9px; border-radius:4px; font-size:12px; line-height:1.4; display:none; max-width:300px; z-index:10; }
   .loc { cursor:pointer; }
-  #serie-caja { margin-top:6px; border-top:1px solid var(--linea); padding-top:6px; }
-  #serie-caja h2 { margin-bottom:2px; }
-  #serie-caja .sub { text-align:center; color:var(--suave); font-size:12px; margin-bottom:4px; }
-  #serie-caja a { color:#46039f; cursor:pointer; text-decoration:underline; }
+  .seccion { padding:4px 22px 14px; }
+  .fila-secciones { display:flex; flex-wrap:wrap; gap:10px 28px; padding:0 0 10px; }
+  .fila-secciones > div { flex:1 1 460px; min-width:300px; align-self:flex-start; }
+  #ficha table td, #ficha table th { white-space:normal; text-align:left; vertical-align:top; }
+  #ficha table td:first-child { font-weight:bold; min-width:150px; }
+  #ficha tr { cursor:default; }
+  #ficha tbody tr:hover td { background:none; }
+  footer { padding:0 22px 20px; color:var(--suave); font-size:12px; line-height:1.5; }
   .carga { margin:10px 22px 0; border:1px solid var(--linea); border-radius:6px; background:#f6f4fb; font-size:13px; }
-  .carga summary { cursor:pointer; padding:8px 12px; font-weight:bold; color:#46039f; }
+  .carga summary { cursor:pointer; padding:8px 12px; font-weight:bold; color:var(--acento); }
   .carga .cuerpo { padding:4px 14px 12px; }
   .carga .fila { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; margin:6px 0; }
   .carga input[type=file] { font-size:13px; }
@@ -54,18 +55,18 @@
   .carga ul { margin:4px 0 4px 18px; padding:0; }
   #carga-estado { margin-top:6px; }
   #carga-estado.carga-error { color:var(--aviso); }
+  .sx { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:-1px; margin-right:4px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>Agua y salud humana: eventos de atención en ASSE por departamento y localidad</h1>
-  <p>Mapa interactivo basado en los mapas de consultas ASSE presentados en la plenaria y en la matriz del pedido a ASSE. Elija el evento, el período y el indicador. Haga clic en un departamento o una localidad para ver su evolución por año y por mes.</p>
+  <h1>Agua y salud humana: qué veríamos si ASSE entrega los datos pedidos</h1>
+  <p>Simulador armado sobre el pedido de información a ASSE (Pedido_ASSE_AYS): consultas ambulatorias urgentes (GEO) y no urgentes (HCEA), egresos hospitalarios y población usuaria de ASSE, para las 7 localidades del pedido y <b>siempre por localidad de residencia del usuario al momento de la atención</b>. Elija el evento, el registro, el período y el indicador. Haga clic en una localidad (en el mapa o en la tabla) para ver su evolución y sus tasas por sexo y edad.</p>
 </header>
-<div class="aviso" id="aviso-censo" style="display:none"><b>Denominador: población del censo.</b> No se cargaron los usuarios de ASSE, así que las tasas se calculan sobre todos los habitantes. Como los casos son solo de ASSE, la tasa queda por debajo de la real, y la comparación entre áreas hay que tomarla con cuidado: la proporción de gente que se atiende en ASSE cambia mucho de un departamento a otro.</div>
-<div class="aviso" id="aviso-simulado" style="display:none"><b>DATOS SIMULADOS.</b> Las cifras de este archivo son ficticias y sirven solo para mostrar cómo se verá el mapa con los datos que se pidan a ASSE. No describen la realidad de ninguna localidad.</div>
+<div class="aviso" id="aviso-simulado" style="display:none"><b>DATOS SIMULADOS.</b> Las cifras son ficticias: muestran la forma de lo que se obtendría con los datos pedidos a ASSE. No describen la realidad de ninguna localidad.</div>
 
 <details class="carga" id="panel-carga">
-  <summary>Cargar datos de ASSE (se procesan solo en esta computadora; no se suben a internet)</summary>
+  <summary>Cargar los datos de ASSE (se procesan solo en esta computadora; no se suben a internet)</summary>
   <div class="cuerpo">
     <div class="fila">
       <label>Elegir planillas (CSV o Excel; se pueden elegir varias a la vez, o arrastrarlas aquí):
@@ -73,53 +74,65 @@
     </div>
     <div class="fila">
       <label><input type="checkbox" id="carga-reales" checked> Son datos reales de ASSE (quita el aviso de «datos simulados»)</label>
-      <button id="carga-guardar" type="button">Guardar mapa con estos datos (.html)</button>
+      <button id="carga-guardar" type="button">Guardar simulador con estos datos (.html)</button>
       <button id="carga-modelo" type="button">Descargar planilla modelo (Excel)</button>
     </div>
-    <div class="ayuda"><b>Formato de las planillas.</b> Obligatorias: casos (<i>criterio, nivel, area, fecha</i> o <i>anio, sexo, edad, evento, registro, n_especifico, n_ampliado</i>; si solo hay una columna <i>n</i>, se usa esa) y un denominador: usuarios ASSE (<i>nivel, area, anio, sexo, edad, usuarios_asse</i>) o, si ASSE no los da, población del censo (<i>nivel, area, sexo, edad, poblacion</i>; con <i>anio</i> si hay más de un año). Con la <i>fecha</i> (día/mes/año, por ejemplo 15/03/2024) el período se elige por días; con solo el <i>anio</i>, por años. Registro: <i>policlinica</i> (consultas no urgentes) o <i>egreso</i>. Opcionales: casos por mes (<i>criterio, nivel, area, anio, mes, evento, registro, n_especifico, n_ampliado</i>), lista de eventos y lista de localidades. Se aceptan separador «;» o «,», nombres con mayúsculas o tildes, «Femenino/Masculino», miles con punto y conteos «&lt;5». Cada planilla se reconoce por sus columnas: el nombre del archivo no importa.</div>
+    <div class="ayuda"><b>Qué planillas acepta</b> (las mismas bases del anexo técnico del pedido; cada una se reconoce por sus columnas):
+      <ul>
+        <li><b>Consultas ambulatorias</b> (una fila por consulta): identificador de usuario, fecha de consulta, edad, sexo, localidad de residencia, tipo de consulta (urgente / no urgente), motivo de consulta y diagnóstico principal. Opcionales: identificador de consulta, departamento, establecimiento.</li>
+        <li><b>Egresos hospitalarios</b> (una fila por internación): identificador de usuario, fecha de ingreso, fecha de egreso, edad, sexo, localidad de residencia, diagnóstico principal de egreso, diagnósticos secundarios y condición al egreso.</li>
+        <li><b>Población usuaria de ASSE</b>: año, mes (o fecha de corte; si no hay, se usa el año), localidad, sexo, edad (simple o en grupos) y número de usuarios.</li>
+      </ul>
+      Los diagnósticos pueden venir como «K52.1», «K521» o «K52.1 - Colitis…»: se toma el código. Los registros sin código (texto libre) se cuentan aparte, como calidad del dato. El departamento de residencia no se usa. Los identificadores de usuario se reemplazan por números al cargar.</div>
     <div id="carga-estado"></div>
   </div>
 </details>
 
 <div class="controles">
   <label>Evento <select id="sel-evento"></select></label>
-  <label>Criterio geográfico <select id="sel-criterio">
-    <option value="residencia">Localidad de residencia</option>
-    <option value="unidad_ejecutora">Unidad ejecutora (lugar de atención)</option></select></label>
-  <label>Mostrar <select id="sel-nivel">
-    <option value="ambos">Departamentos y localidades</option>
-    <option value="departamento">Solo departamentos</option>
-    <option value="localidad">Solo localidades</option></select></label>
-  <label>Desde <select id="sel-desde"></select><input type="text" id="fecha-desde" class="fecha" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" title="Día/mes/año, por ejemplo 15/03/2020" hidden></label>
-  <label>Hasta <select id="sel-hasta"></select><input type="text" id="fecha-hasta" class="fecha" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" title="Día/mes/año, por ejemplo 20/04/2020" hidden></label>
+  <label>Registro <select id="sel-registro">
+    <option value="NU">Consultas no urgentes (HCEA)</option>
+    <option value="U">Consultas urgentes (GEO)</option>
+    <option value="E">Egresos hospitalarios</option></select></label>
+  <label>Códigos CIE-10 <select id="sel-codigos">
+    <option value="p">Solo los principales</option>
+    <option value="pc">Principales + complementarios</option></select></label>
+  <label>Buscar el código en <select id="sel-donde">
+    <option value="1">Diagnóstico</option>
+    <option value="2">Diagnóstico o motivo de consulta</option></select></label>
+  <label>Contar <select id="sel-unidad">
+    <option value="epi">Consultas o egresos</option>
+    <option value="per">Personas (usuarios distintos)</option></select></label>
+  <label>Desde <input type="text" id="fecha-desde" class="fecha" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" title="Día/mes/año, por ejemplo 15/03/2020"></label>
+  <label>Hasta <input type="text" id="fecha-hasta" class="fecha" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" title="Día/mes/año, por ejemplo 20/04/2020"></label>
   <label>Sexo <select id="sel-sexo"><option value="">Todos</option><option value="F">Femenino</option><option value="M">Masculino</option></select></label>
   <label>Edad <select id="sel-edad"></select></label>
-  <label>Registro <select id="sel-registro">
-    <option value="policlinica">Consultas no urgentes (policlínica, HCEA)</option>
-    <option value="egreso">Egresos hospitalarios</option></select></label>
-  <label>Códigos CIE-10 <select id="sel-codigos">
-    <option value="especifico">Solo código específico</option>
-    <option value="ampliado">Específico + ampliados y síntomas</option></select></label>
-  <label>Indicador <select id="sel-ind">
-    <option value="n">Frecuencia absoluta (n)</option>
-    <option value="tasa" id="opt-tasa">Tasa cruda por 10.000 usuarios ASSE</option>
-    <option value="tasa_est">Tasa estandarizada por edad (x 10.000)</option>
-    <option value="rme">Razón observados / esperados (país = 1)</option>
-    <option value="pct_amp">% captado solo por códigos ampliados</option></select></label>
-  <label class="chk"><input type="checkbox" id="chk-duda" checked> Incluir localidades en duda</label>
+  <label>Indicador del mapa <select id="sel-ind"></select></label>
   <label class="chk"><input type="checkbox" id="chk-cinco" checked> Ocultar conteos menores a 5</label>
-  <button id="btn-png">Descargar imagen (PNG)</button>
+  <button id="btn-png">Descargar mapa (PNG)</button>
   <button id="btn-csv">Descargar tabla (CSV)</button>
 </div>
 
 <main>
-  <div id="mapa-caja"><svg id="mapa" xmlns="http://www.w3.org/2000/svg"></svg></div>
-  <div id="tabla-caja">
-    <h2>Tabla resumen</h2>
-    <div id="tablas"></div>
+  <div id="col-mapa">
+    <svg id="mapa" xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg id="forest" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <div id="col-tabla">
+    <h2>Indicadores por localidad de residencia</h2>
+    <div class="caja-tabla" id="tabla"></div>
+    <div id="nota-tabla" class="nota"></div>
     <div id="serie-caja"></div>
   </div>
 </main>
+
+<div class="seccion">
+  <div class="fila-secciones">
+    <div id="sexo-edad"></div>
+    <div id="calidad"></div>
+  </div>
+  <div id="ficha"></div>
+</div>
 <footer id="pie"></footer>
 <div id="tip"></div>
 
@@ -132,11 +145,11 @@ __EVENTOS_CSV__
 <script type="text/plain" id="datos-localidades">
 __LOCALIDADES_CSV__
 </script>
-<script type="text/plain" id="datos-anual">
-__ANUAL_CSV__
+<script type="text/plain" id="datos-consultas">
+__CONSULTAS_CSV__
 </script>
-<script type="text/plain" id="datos-mensual">
-__MENSUAL_CSV__
+<script type="text/plain" id="datos-egresos">
+__EGRESOS_CSV__
 </script>
 <script type="text/plain" id="datos-usuarios">
 __USUARIOS_CSV__
@@ -144,7 +157,6 @@ __USUARIOS_CSV__
 <script type="application/json" id="meta">
 __META__
 </script>
-
 <script id="lib-xlsx">
 /*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
 var DO_NOT_EXPORT_CODEPAGE=true;var cptable={version:"1.15.0"};cptable[437]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜ¢£¥₧ƒáíóúñÑªº¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[620]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàąçêëèïîćÄĄĘęłôöĆûùŚÖÜ¢Ł¥śƒŹŻóÓńŃźż¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[737]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθικλμνξοπρσςτυφχψ░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀ωάέήϊίόύϋώΆΈΉΊΌΎΏ±≥≤ΪΫ÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[850]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´­±‗¾¶§÷¸°¨·¹³²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[852]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäůćçłëŐőîŹÄĆÉĹĺôöĽľŚśÖÜŤťŁ×čáíóúĄąŽžĘę¬źČş«»░▒▓│┤ÁÂĚŞ╣║╗╝Żż┐└┴┬├─┼Ăă╚╔╩╦╠═╬¤đĐĎËďŇÍÎě┘┌█▄ŢŮ▀ÓßÔŃńňŠšŔÚŕŰýÝţ´­˝˛ˇ˘§÷¸°¨˙űŘř■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[857]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîıÄÅÉæÆôöòûùİÖÜø£ØŞşáíóúñÑĞğ¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤ºªÊËÈ�ÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµ�×ÚÛÙìÿ¯´­±�¾¶§÷¸°¨·¹³²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[861]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèÐðÞÄÅÉæÆôöþûÝýÖÜø£Ø₧ƒáíóúÁÍÓÚ¿⌐¬½¼¡«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[865]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø₧ƒáíóúñÑªº¿⌐¬½¼¡«¤░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[866]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмноп░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀рстуфхцчшщъыьэюяЁёЄєЇїЎў°∙·√№¤■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[874]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~€����…�����������‘’“”•–—�������� กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรฤลฦวศษสหฬอฮฯะัาำิีึืฺุู����฿เแโใไๅๆ็่้๊๋์ํ๎๏๐๑๒๓๔๕๖๗๘๙๚๛����",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[895]=function(){var e="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~ČüéďäĎŤčěĚĹÍľǪÄÁÉžŽôöÓůÚýÖÜŠĽÝŘťáíóúňŇŮÔšřŕŔ¼§«»░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ ",r=[],t={};for(var a=0;a!=e.length;++a){if(e.charCodeAt(a)!==65533)t[e.charAt(a)]=a;r[a]=e.charAt(a)}return{enc:t,dec:r}}();cptable[932]=function(){var e=[],r={},t=[],a;t[0]="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~���������������������������������｡｢｣､･ｦｧｨｩｪｫｬｭｮｯｰｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝﾞﾟ��������������������������������".split("");for(a=0;a!=t[0].length;++a)if(t[0][a].charCodeAt(0)!==65533){r[t[0][a]]=0+a;e[0+a]=t[0][a]}t[129]="����������������������������������������������������������������　、。，．・：；？！゛゜´｀¨＾￣＿ヽヾゝゞ〃仝々〆〇ー―‐／＼～∥｜…‥‘’“”（）〔〕［］｛｝〈〉《》「」『』【】＋－±×�÷＝≠＜＞≦≧∞∴♂♀°′″℃￥＄￠￡％＃＆＊＠§☆★○●◎◇◆□■△▲▽▼※〒→←↑↓〓�����������∈∋⊆⊇⊂⊃∪∩��������∧∨￢⇒⇔∀∃�����������∠⊥⌒∂∇≡≒≪≫√∽∝∵∫∬�������Å‰♯♭♪†‡¶����◯���".split("");for(a=0;a!=t[129].length;++a)if(t[129][a].charCodeAt(0)!==65533){r[t[129][a]]=33024+a;e[33024+a]=t[129][a]}t[130]="�������������������������������������������������������������������������������０１２３４５６７８９�������ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺ�������ａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ����ぁあぃいぅうぇえぉおかがきぎくぐけげこごさざしじすずせぜそぞただちぢっつづてでとどなにぬねのはばぱひびぴふぶぷへべぺほぼぽまみむめもゃやゅゆょよらりるれろゎわゐゑをん��������������".split("");for(a=0;a!=t[130].length;++a)if(t[130][a].charCodeAt(0)!==65533){r[t[130][a]]=33280+a;e[33280+a]=t[130][a]}t[131]="����������������������������������������������������������������ァアィイゥウェエォオカガキギクグケゲコゴサザシジスズセゼソゾタダチヂッツヅテデトドナニヌネノハバパヒビピフブプヘベペホボポマミ�ムメモャヤュユョヨラリルレロヮワヰヱヲンヴヵヶ��������ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ��������αβγδεζηθικλμνξοπρστυφχψω�����������������������������������������".split("");for(a=0;a!=t[131].length;++a)if(t[131][a].charCodeAt(0)!==65533){r[t[131][a]]=33536+a;e[33536+a]=t[131][a]}t[132]="����������������������������������������������������������������АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ���������������абвгдеёжзийклмн�опрстуфхцчшщъыьэюя�������������─│┌┐┘└├┬┤┴┼━┃┏┓┛┗┣┳┫┻╋┠┯┨┷┿┝┰┥┸╂�����������������������������������������������������������������".split("");for(a=0;a!=t[132].length;++a)if(t[132][a].charCodeAt(0)!==65533){r[t[132][a]]=33792+a;e[33792+a]=t[132][a]}t[135]="����������������������������������������������������������������①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ�㍉㌔㌢㍍㌘㌧㌃㌶㍑㍗㌍㌦㌣㌫㍊㌻㎜㎝㎞㎎㎏㏄㎡��������㍻�〝〟№㏍℡㊤㊥㊦㊧㊨㈱㈲㈹㍾㍽㍼≒≡∫∮∑√⊥∠∟⊿∵∩∪���������������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[135].length;++a)if(t[135][a].charCodeAt(0)!==65533){r[t[135][a]]=34560+a;e[34560+a]=t[135][a]}t[136]="���������������������������������������������������������������������������������������������������������������������������������������������������������������亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍杏以伊位依偉囲夷委威尉惟意慰易椅為畏異移維緯胃萎衣謂違遺医井亥域育郁磯一壱溢逸稲茨芋鰯允印咽員因姻引飲淫胤蔭���".split("");for(a=0;a!=t[136].length;++a)if(t[136][a].charCodeAt(0)!==65533){r[t[136][a]]=34816+a;e[34816+a]=t[136][a]}t[137]="����������������������������������������������������������������院陰隠韻吋右宇烏羽迂雨卯鵜窺丑碓臼渦嘘唄欝蔚鰻姥厩浦瓜閏噂云運雲荏餌叡営嬰影映曳栄永泳洩瑛盈穎頴英衛詠鋭液疫益駅悦謁越閲榎厭円�園堰奄宴延怨掩援沿演炎焔煙燕猿縁艶苑薗遠鉛鴛塩於汚甥凹央奥往応押旺横欧殴王翁襖鴬鴎黄岡沖荻億屋憶臆桶牡乙俺卸恩温穏音下化仮何伽価佳加可嘉夏嫁家寡科暇果架歌河火珂禍禾稼箇花苛茄荷華菓蝦課嘩貨迦過霞蚊俄峨我牙画臥芽蛾賀雅餓駕介会解回塊壊廻快怪悔恢懐戒拐改���".split("");for(a=0;a!=t[137].length;++a)if(t[137][a].charCodeAt(0)!==65533){r[t[137][a]]=35072+a;e[35072+a]=t[137][a]}t[138]="����������������������������������������������������������������魁晦械海灰界皆絵芥蟹開階貝凱劾外咳害崖慨概涯碍蓋街該鎧骸浬馨蛙垣柿蛎鈎劃嚇各廓拡撹格核殻獲確穫覚角赫較郭閣隔革学岳楽額顎掛笠樫�橿梶鰍潟割喝恰括活渇滑葛褐轄且鰹叶椛樺鞄株兜竃蒲釜鎌噛鴨栢茅萱粥刈苅瓦乾侃冠寒刊勘勧巻喚堪姦完官寛干幹患感慣憾換敢柑桓棺款歓汗漢澗潅環甘監看竿管簡緩缶翰肝艦莞観諌貫還鑑間閑関陥韓館舘丸含岸巌玩癌眼岩翫贋雁頑顔願企伎危喜器基奇嬉寄岐希幾忌揮机旗既期棋棄���".split("");for(a=0;a!=t[138].length;++a)if(t[138][a].charCodeAt(0)!==65533){r[t[138][a]]=35328+a;e[35328+a]=t[138][a]}t[139]="����������������������������������������������������������������機帰毅気汽畿祈季稀紀徽規記貴起軌輝飢騎鬼亀偽儀妓宜戯技擬欺犠疑祇義蟻誼議掬菊鞠吉吃喫桔橘詰砧杵黍却客脚虐逆丘久仇休及吸宮弓急救�朽求汲泣灸球究窮笈級糾給旧牛去居巨拒拠挙渠虚許距鋸漁禦魚亨享京供侠僑兇競共凶協匡卿叫喬境峡強彊怯恐恭挟教橋況狂狭矯胸脅興蕎郷鏡響饗驚仰凝尭暁業局曲極玉桐粁僅勤均巾錦斤欣欽琴禁禽筋緊芹菌衿襟謹近金吟銀九倶句区狗玖矩苦躯駆駈駒具愚虞喰空偶寓遇隅串櫛釧屑屈���".split("");for(a=0;a!=t[139].length;++a)if(t[139][a].charCodeAt(0)!==65533){r[t[139][a]]=35584+a;e[35584+a]=t[139][a]}t[140]="����������������������������������������������������������������掘窟沓靴轡窪熊隈粂栗繰桑鍬勲君薫訓群軍郡卦袈祁係傾刑兄啓圭珪型契形径恵慶慧憩掲携敬景桂渓畦稽系経継繋罫茎荊蛍計詣警軽頚鶏芸迎鯨�劇戟撃激隙桁傑欠決潔穴結血訣月件倹倦健兼券剣喧圏堅嫌建憲懸拳捲検権牽犬献研硯絹県肩見謙賢軒遣鍵険顕験鹸元原厳幻弦減源玄現絃舷言諺限乎個古呼固姑孤己庫弧戸故枯湖狐糊袴股胡菰虎誇跨鈷雇顧鼓五互伍午呉吾娯後御悟梧檎瑚碁語誤護醐乞鯉交佼侯候倖光公功効勾厚口向���".split("");for(a=0;a!=t[140].length;++a)if(t[140][a].charCodeAt(0)!==65533){r[t[140][a]]=35840+a;e[35840+a]=t[140][a]}t[141]="����������������������������������������������������������������后喉坑垢好孔孝宏工巧巷幸広庚康弘恒慌抗拘控攻昂晃更杭校梗構江洪浩港溝甲皇硬稿糠紅紘絞綱耕考肯肱腔膏航荒行衡講貢購郊酵鉱砿鋼閤降�項香高鴻剛劫号合壕拷濠豪轟麹克刻告国穀酷鵠黒獄漉腰甑忽惚骨狛込此頃今困坤墾婚恨懇昏昆根梱混痕紺艮魂些佐叉唆嵯左差査沙瑳砂詐鎖裟坐座挫債催再最哉塞妻宰彩才採栽歳済災采犀砕砦祭斎細菜裁載際剤在材罪財冴坂阪堺榊肴咲崎埼碕鷺作削咋搾昨朔柵窄策索錯桜鮭笹匙冊刷���".split("");for(a=0;a!=t[141].length;++a)if(t[141][a].charCodeAt(0)!==65533){r[t[141][a]]=36096+a;e[36096+a]=t[141][a]}t[142]="����������������������������������������������������������������察拶撮擦札殺薩雑皐鯖捌錆鮫皿晒三傘参山惨撒散桟燦珊産算纂蚕讃賛酸餐斬暫残仕仔伺使刺司史嗣四士始姉姿子屍市師志思指支孜斯施旨枝止�死氏獅祉私糸紙紫肢脂至視詞詩試誌諮資賜雌飼歯事似侍児字寺慈持時次滋治爾璽痔磁示而耳自蒔辞汐鹿式識鴫竺軸宍雫七叱執失嫉室悉湿漆疾質実蔀篠偲柴芝屡蕊縞舎写射捨赦斜煮社紗者謝車遮蛇邪借勺尺杓灼爵酌釈錫若寂弱惹主取守手朱殊狩珠種腫趣酒首儒受呪寿授樹綬需囚収周���".split("");for(a=0;a!=t[142].length;++a)if(t[142][a].charCodeAt(0)!==65533){r[t[142][a]]=36352+a;e[36352+a]=t[142][a]}t[143]="����������������������������������������������������������������宗就州修愁拾洲秀秋終繍習臭舟蒐衆襲讐蹴輯週酋酬集醜什住充十従戎柔汁渋獣縦重銃叔夙宿淑祝縮粛塾熟出術述俊峻春瞬竣舜駿准循旬楯殉淳�準潤盾純巡遵醇順処初所暑曙渚庶緒署書薯藷諸助叙女序徐恕鋤除傷償勝匠升召哨商唱嘗奨妾娼宵将小少尚庄床廠彰承抄招掌捷昇昌昭晶松梢樟樵沼消渉湘焼焦照症省硝礁祥称章笑粧紹肖菖蒋蕉衝裳訟証詔詳象賞醤鉦鍾鐘障鞘上丈丞乗冗剰城場壌嬢常情擾条杖浄状畳穣蒸譲醸錠嘱埴飾���".split("");for(a=0;a!=t[143].length;++a)if(t[143][a].charCodeAt(0)!==65533){r[t[143][a]]=36608+a;e[36608+a]=t[143][a]}t[144]="����������������������������������������������������������������拭植殖燭織職色触食蝕辱尻伸信侵唇娠寝審心慎振新晋森榛浸深申疹真神秦紳臣芯薪親診身辛進針震人仁刃塵壬尋甚尽腎訊迅陣靭笥諏須酢図厨�逗吹垂帥推水炊睡粋翠衰遂酔錐錘随瑞髄崇嵩数枢趨雛据杉椙菅頗雀裾澄摺寸世瀬畝是凄制勢姓征性成政整星晴棲栖正清牲生盛精聖声製西誠誓請逝醒青静斉税脆隻席惜戚斥昔析石積籍績脊責赤跡蹟碩切拙接摂折設窃節説雪絶舌蝉仙先千占宣専尖川戦扇撰栓栴泉浅洗染潜煎煽旋穿箭線���".split("");for(a=0;a!=t[144].length;++a)if(t[144][a].charCodeAt(0)!==65533){r[t[144][a]]=36864+a;e[36864+a]=t[144][a]}t[145]="����������������������������������������������������������������繊羨腺舛船薦詮賎践選遷銭銑閃鮮前善漸然全禅繕膳糎噌塑岨措曾曽楚狙疏疎礎祖租粗素組蘇訴阻遡鼠僧創双叢倉喪壮奏爽宋層匝惣想捜掃挿掻�操早曹巣槍槽漕燥争痩相窓糟総綜聡草荘葬蒼藻装走送遭鎗霜騒像増憎臓蔵贈造促側則即息捉束測足速俗属賊族続卒袖其揃存孫尊損村遜他多太汰詑唾堕妥惰打柁舵楕陀駄騨体堆対耐岱帯待怠態戴替泰滞胎腿苔袋貸退逮隊黛鯛代台大第醍題鷹滝瀧卓啄宅托択拓沢濯琢託鐸濁諾茸凧蛸只���".split("");for(a=0;a!=t[145].length;++a)if(t[145][a].charCodeAt(0)!==65533){r[t[145][a]]=37120+a;e[37120+a]=t[145][a]}t[146]="����������������������������������������������������������������叩但達辰奪脱巽竪辿棚谷狸鱈樽誰丹単嘆坦担探旦歎淡湛炭短端箪綻耽胆蛋誕鍛団壇弾断暖檀段男談値知地弛恥智池痴稚置致蜘遅馳築畜竹筑蓄�逐秩窒茶嫡着中仲宙忠抽昼柱注虫衷註酎鋳駐樗瀦猪苧著貯丁兆凋喋寵帖帳庁弔張彫徴懲挑暢朝潮牒町眺聴脹腸蝶調諜超跳銚長頂鳥勅捗直朕沈珍賃鎮陳津墜椎槌追鎚痛通塚栂掴槻佃漬柘辻蔦綴鍔椿潰坪壷嬬紬爪吊釣鶴亭低停偵剃貞呈堤定帝底庭廷弟悌抵挺提梯汀碇禎程締艇訂諦蹄逓���".split("");for(a=0;a!=t[146].length;++a)if(t[146][a].charCodeAt(0)!==65533){r[t[146][a]]=37376+a;e[37376+a]=t[146][a]}t[147]="����������������������������������������������������������������邸鄭釘鼎泥摘擢敵滴的笛適鏑溺哲徹撤轍迭鉄典填天展店添纏甜貼転顛点伝殿澱田電兎吐堵塗妬屠徒斗杜渡登菟賭途都鍍砥砺努度土奴怒倒党冬�凍刀唐塔塘套宕島嶋悼投搭東桃梼棟盗淘湯涛灯燈当痘祷等答筒糖統到董蕩藤討謄豆踏逃透鐙陶頭騰闘働動同堂導憧撞洞瞳童胴萄道銅峠鴇匿得徳涜特督禿篤毒独読栃橡凸突椴届鳶苫寅酉瀞噸屯惇敦沌豚遁頓呑曇鈍奈那内乍凪薙謎灘捺鍋楢馴縄畷南楠軟難汝二尼弐迩匂賑肉虹廿日乳入���".split("");for(a=0;a!=t[147].length;++a)if(t[147][a].charCodeAt(0)!==65533){r[t[147][a]]=37632+a;e[37632+a]=t[147][a]}t[148]="����������������������������������������������������������������如尿韮任妊忍認濡禰祢寧葱猫熱年念捻撚燃粘乃廼之埜嚢悩濃納能脳膿農覗蚤巴把播覇杷波派琶破婆罵芭馬俳廃拝排敗杯盃牌背肺輩配倍培媒梅�楳煤狽買売賠陪這蝿秤矧萩伯剥博拍柏泊白箔粕舶薄迫曝漠爆縛莫駁麦函箱硲箸肇筈櫨幡肌畑畠八鉢溌発醗髪伐罰抜筏閥鳩噺塙蛤隼伴判半反叛帆搬斑板氾汎版犯班畔繁般藩販範釆煩頒飯挽晩番盤磐蕃蛮匪卑否妃庇彼悲扉批披斐比泌疲皮碑秘緋罷肥被誹費避非飛樋簸備尾微枇毘琵眉美���".split("");for(a=0;a!=t[148].length;++a)if(t[148][a].charCodeAt(0)!==65533){r[t[148][a]]=37888+a;e[37888+a]=t[148][a]}t[149]="����������������������������������������������������������������鼻柊稗匹疋髭彦膝菱肘弼必畢筆逼桧姫媛紐百謬俵彪標氷漂瓢票表評豹廟描病秒苗錨鋲蒜蛭鰭品彬斌浜瀕貧賓頻敏瓶不付埠夫婦富冨布府怖扶敷�斧普浮父符腐膚芙譜負賦赴阜附侮撫武舞葡蕪部封楓風葺蕗伏副復幅服福腹複覆淵弗払沸仏物鮒分吻噴墳憤扮焚奮粉糞紛雰文聞丙併兵塀幣平弊柄並蔽閉陛米頁僻壁癖碧別瞥蔑箆偏変片篇編辺返遍便勉娩弁鞭保舗鋪圃捕歩甫補輔穂募墓慕戊暮母簿菩倣俸包呆報奉宝峰峯崩庖抱捧放方朋���".split("");for(a=0;a!=t[149].length;++a)if(t[149][a].charCodeAt(0)!==65533){r[t[149][a]]=38144+a;e[38144+a]=t[149][a]}t[150]="����������������������������������������������������������������法泡烹砲縫胞芳萌蓬蜂褒訪豊邦鋒飽鳳鵬乏亡傍剖坊妨帽忘忙房暴望某棒冒紡肪膨謀貌貿鉾防吠頬北僕卜墨撲朴牧睦穆釦勃没殆堀幌奔本翻凡盆�摩磨魔麻埋妹昧枚毎哩槙幕膜枕鮪柾鱒桝亦俣又抹末沫迄侭繭麿万慢満漫蔓味未魅巳箕岬密蜜湊蓑稔脈妙粍民眠務夢無牟矛霧鵡椋婿娘冥名命明盟迷銘鳴姪牝滅免棉綿緬面麺摸模茂妄孟毛猛盲網耗蒙儲木黙目杢勿餅尤戻籾貰問悶紋門匁也冶夜爺耶野弥矢厄役約薬訳躍靖柳薮鑓愉愈油癒���".split("");for(a=0;a!=t[150].length;++a)if(t[150][a].charCodeAt(0)!==65533){r[t[150][a]]=38400+a;e[38400+a]=t[150][a]}t[151]="����������������������������������������������������������������諭輸唯佑優勇友宥幽悠憂揖有柚湧涌猶猷由祐裕誘遊邑郵雄融夕予余与誉輿預傭幼妖容庸揚揺擁曜楊様洋溶熔用窯羊耀葉蓉要謡踊遥陽養慾抑欲�沃浴翌翼淀羅螺裸来莱頼雷洛絡落酪乱卵嵐欄濫藍蘭覧利吏履李梨理璃痢裏裡里離陸律率立葎掠略劉流溜琉留硫粒隆竜龍侶慮旅虜了亮僚両凌寮料梁涼猟療瞭稜糧良諒遼量陵領力緑倫厘林淋燐琳臨輪隣鱗麟瑠塁涙累類令伶例冷励嶺怜玲礼苓鈴隷零霊麗齢暦歴列劣烈裂廉恋憐漣煉簾練聯���".split("");for(a=0;a!=t[151].length;++a)if(t[151][a].charCodeAt(0)!==65533){r[t[151][a]]=38656+a;e[38656+a]=t[151][a]}t[152]="����������������������������������������������������������������蓮連錬呂魯櫓炉賂路露労婁廊弄朗楼榔浪漏牢狼篭老聾蝋郎六麓禄肋録論倭和話歪賄脇惑枠鷲亙亘鰐詫藁蕨椀湾碗腕��������������������������������������������弌丐丕个丱丶丼丿乂乖乘亂亅豫亊舒弍于亞亟亠亢亰亳亶从仍仄仆仂仗仞仭仟价伉佚估佛佝佗佇佶侈侏侘佻佩佰侑佯來侖儘俔俟俎俘俛俑俚俐俤俥倚倨倔倪倥倅伜俶倡倩倬俾俯們倆偃假會偕偐偈做偖偬偸傀傚傅傴傲���".split("");for(a=0;a!=t[152].length;++a)if(t[152][a].charCodeAt(0)!==65533){r[t[152][a]]=38912+a;e[38912+a]=t[152][a]}t[153]="����������������������������������������������������������������僉僊傳僂僖僞僥僭僣僮價僵儉儁儂儖儕儔儚儡儺儷儼儻儿兀兒兌兔兢竸兩兪兮冀冂囘册冉冏冑冓冕冖冤冦冢冩冪冫决冱冲冰况冽凅凉凛几處凩凭�凰凵凾刄刋刔刎刧刪刮刳刹剏剄剋剌剞剔剪剴剩剳剿剽劍劔劒剱劈劑辨辧劬劭劼劵勁勍勗勞勣勦飭勠勳勵勸勹匆匈甸匍匐匏匕匚匣匯匱匳匸區卆卅丗卉卍凖卞卩卮夘卻卷厂厖厠厦厥厮厰厶參簒雙叟曼燮叮叨叭叺吁吽呀听吭吼吮吶吩吝呎咏呵咎呟呱呷呰咒呻咀呶咄咐咆哇咢咸咥咬哄哈咨���".split("");for(a=0;a!=t[153].length;++a)if(t[153][a].charCodeAt(0)!==65533){r[t[153][a]]=39168+a;e[39168+a]=t[153][a]}t[154]="����������������������������������������������������������������咫哂咤咾咼哘哥哦唏唔哽哮哭哺哢唹啀啣啌售啜啅啖啗唸唳啝喙喀咯喊喟啻啾喘喞單啼喃喩喇喨嗚嗅嗟嗄嗜嗤嗔嘔嗷嘖嗾嗽嘛嗹噎噐營嘴嘶嘲嘸�噫噤嘯噬噪嚆嚀嚊嚠嚔嚏嚥嚮嚶嚴囂嚼囁囃囀囈囎囑囓囗囮囹圀囿圄圉圈國圍圓團圖嗇圜圦圷圸坎圻址坏坩埀垈坡坿垉垓垠垳垤垪垰埃埆埔埒埓堊埖埣堋堙堝塲堡塢塋塰毀塒堽塹墅墹墟墫墺壞墻墸墮壅壓壑壗壙壘壥壜壤壟壯壺壹壻壼壽夂夊夐夛梦夥夬夭夲夸夾竒奕奐奎奚奘奢奠奧奬奩���".split("");for(a=0;a!=t[154].length;++a)if(t[154][a].charCodeAt(0)!==65533){r[t[154][a]]=39424+a;e[39424+a]=t[154][a]}t[155]="����������������������������������������������������������������奸妁妝佞侫妣妲姆姨姜妍姙姚娥娟娑娜娉娚婀婬婉娵娶婢婪媚媼媾嫋嫂媽嫣嫗嫦嫩嫖嫺嫻嬌嬋嬖嬲嫐嬪嬶嬾孃孅孀孑孕孚孛孥孩孰孳孵學斈孺宀�它宦宸寃寇寉寔寐寤實寢寞寥寫寰寶寳尅將專對尓尠尢尨尸尹屁屆屎屓屐屏孱屬屮乢屶屹岌岑岔妛岫岻岶岼岷峅岾峇峙峩峽峺峭嶌峪崋崕崗嵜崟崛崑崔崢崚崙崘嵌嵒嵎嵋嵬嵳嵶嶇嶄嶂嶢嶝嶬嶮嶽嶐嶷嶼巉巍巓巒巖巛巫已巵帋帚帙帑帛帶帷幄幃幀幎幗幔幟幢幤幇幵并幺麼广庠廁廂廈廐廏���".split("");for(a=0;a!=t[155].length;++a)if(t[155][a].charCodeAt(0)!==65533){r[t[155][a]]=39680+a;e[39680+a]=t[155][a]}t[156]="����������������������������������������������������������������廖廣廝廚廛廢廡廨廩廬廱廳廰廴廸廾弃弉彝彜弋弑弖弩弭弸彁彈彌彎弯彑彖彗彙彡彭彳彷徃徂彿徊很徑徇從徙徘徠徨徭徼忖忻忤忸忱忝悳忿怡恠�怙怐怩怎怱怛怕怫怦怏怺恚恁恪恷恟恊恆恍恣恃恤恂恬恫恙悁悍惧悃悚悄悛悖悗悒悧悋惡悸惠惓悴忰悽惆悵惘慍愕愆惶惷愀惴惺愃愡惻惱愍愎慇愾愨愧慊愿愼愬愴愽慂慄慳慷慘慙慚慫慴慯慥慱慟慝慓慵憙憖憇憬憔憚憊憑憫憮懌懊應懷懈懃懆憺懋罹懍懦懣懶懺懴懿懽懼懾戀戈戉戍戌戔戛���".split("");for(a=0;a!=t[156].length;++a)if(t[156][a].charCodeAt(0)!==65533){r[t[156][a]]=39936+a;e[39936+a]=t[156][a]}t[157]="����������������������������������������������������������������戞戡截戮戰戲戳扁扎扞扣扛扠扨扼抂抉找抒抓抖拔抃抔拗拑抻拏拿拆擔拈拜拌拊拂拇抛拉挌拮拱挧挂挈拯拵捐挾捍搜捏掖掎掀掫捶掣掏掉掟掵捫�捩掾揩揀揆揣揉插揶揄搖搴搆搓搦搶攝搗搨搏摧摯摶摎攪撕撓撥撩撈撼據擒擅擇撻擘擂擱擧舉擠擡抬擣擯攬擶擴擲擺攀擽攘攜攅攤攣攫攴攵攷收攸畋效敖敕敍敘敞敝敲數斂斃變斛斟斫斷旃旆旁旄旌旒旛旙无旡旱杲昊昃旻杳昵昶昴昜晏晄晉晁晞晝晤晧晨晟晢晰暃暈暎暉暄暘暝曁暹曉暾暼���".split("");for(a=0;a!=t[157].length;++a)if(t[157][a].charCodeAt(0)!==65533){r[t[157][a]]=40192+a;e[40192+a]=t[157][a]}t[158]="����������������������������������������������������������������曄暸曖曚曠昿曦曩曰曵曷朏朖朞朦朧霸朮朿朶杁朸朷杆杞杠杙杣杤枉杰枩杼杪枌枋枦枡枅枷柯枴柬枳柩枸柤柞柝柢柮枹柎柆柧檜栞框栩桀桍栲桎�梳栫桙档桷桿梟梏梭梔條梛梃檮梹桴梵梠梺椏梍桾椁棊椈棘椢椦棡椌棍棔棧棕椶椒椄棗棣椥棹棠棯椨椪椚椣椡棆楹楷楜楸楫楔楾楮椹楴椽楙椰楡楞楝榁楪榲榮槐榿槁槓榾槎寨槊槝榻槃榧樮榑榠榜榕榴槞槨樂樛槿權槹槲槧樅榱樞槭樔槫樊樒櫁樣樓橄樌橲樶橸橇橢橙橦橈樸樢檐檍檠檄檢檣���".split("");for(a=0;a!=t[158].length;++a)if(t[158][a].charCodeAt(0)!==65533){r[t[158][a]]=40448+a;e[40448+a]=t[158][a]}t[159]="����������������������������������������������������������������檗蘗檻櫃櫂檸檳檬櫞櫑櫟檪櫚櫪櫻欅蘖櫺欒欖鬱欟欸欷盜欹飮歇歃歉歐歙歔歛歟歡歸歹歿殀殄殃殍殘殕殞殤殪殫殯殲殱殳殷殼毆毋毓毟毬毫毳毯�麾氈氓气氛氤氣汞汕汢汪沂沍沚沁沛汾汨汳沒沐泄泱泓沽泗泅泝沮沱沾沺泛泯泙泪洟衍洶洫洽洸洙洵洳洒洌浣涓浤浚浹浙涎涕濤涅淹渕渊涵淇淦涸淆淬淞淌淨淒淅淺淙淤淕淪淮渭湮渮渙湲湟渾渣湫渫湶湍渟湃渺湎渤滿渝游溂溪溘滉溷滓溽溯滄溲滔滕溏溥滂溟潁漑灌滬滸滾漿滲漱滯漲滌���".split("");for(a=0;a!=t[159].length;++a)if(t[159][a].charCodeAt(0)!==65533){r[t[159][a]]=40704+a;e[40704+a]=t[159][a]}t[224]="����������������������������������������������������������������漾漓滷澆潺潸澁澀潯潛濳潭澂潼潘澎澑濂潦澳澣澡澤澹濆澪濟濕濬濔濘濱濮濛瀉瀋濺瀑瀁瀏濾瀛瀚潴瀝瀘瀟瀰瀾瀲灑灣炙炒炯烱炬炸炳炮烟烋烝�烙焉烽焜焙煥煕熈煦煢煌煖煬熏燻熄熕熨熬燗熹熾燒燉燔燎燠燬燧燵燼燹燿爍爐爛爨爭爬爰爲爻爼爿牀牆牋牘牴牾犂犁犇犒犖犢犧犹犲狃狆狄狎狒狢狠狡狹狷倏猗猊猜猖猝猴猯猩猥猾獎獏默獗獪獨獰獸獵獻獺珈玳珎玻珀珥珮珞璢琅瑯琥珸琲琺瑕琿瑟瑙瑁瑜瑩瑰瑣瑪瑶瑾璋璞璧瓊瓏瓔珱���".split("");for(a=0;a!=t[224].length;++a)if(t[224][a].charCodeAt(0)!==65533){r[t[224][a]]=57344+a;e[57344+a]=t[224][a]}t[225]="����������������������������������������������������������������瓠瓣瓧瓩瓮瓲瓰瓱瓸瓷甄甃甅甌甎甍甕甓甞甦甬甼畄畍畊畉畛畆畚畩畤畧畫畭畸當疆疇畴疊疉疂疔疚疝疥疣痂疳痃疵疽疸疼疱痍痊痒痙痣痞痾痿�痼瘁痰痺痲痳瘋瘍瘉瘟瘧瘠瘡瘢瘤瘴瘰瘻癇癈癆癜癘癡癢癨癩癪癧癬癰癲癶癸發皀皃皈皋皎皖皓皙皚皰皴皸皹皺盂盍盖盒盞盡盥盧盪蘯盻眈眇眄眩眤眞眥眦眛眷眸睇睚睨睫睛睥睿睾睹瞎瞋瞑瞠瞞瞰瞶瞹瞿瞼瞽瞻矇矍矗矚矜矣矮矼砌砒礦砠礪硅碎硴碆硼碚碌碣碵碪碯磑磆磋磔碾碼磅磊磬���".split("");for(a=0;a!=t[225].length;++a)if(t[225][a].charCodeAt(0)!==65533){r[t[225][a]]=57600+a;e[57600+a]=t[225][a]}t[226]="����������������������������������������������������������������磧磚磽磴礇礒礑礙礬礫祀祠祗祟祚祕祓祺祿禊禝禧齋禪禮禳禹禺秉秕秧秬秡秣稈稍稘稙稠稟禀稱稻稾稷穃穗穉穡穢穩龝穰穹穽窈窗窕窘窖窩竈窰�窶竅竄窿邃竇竊竍竏竕竓站竚竝竡竢竦竭竰笂笏笊笆笳笘笙笞笵笨笶筐筺笄筍笋筌筅筵筥筴筧筰筱筬筮箝箘箟箍箜箚箋箒箏筝箙篋篁篌篏箴篆篝篩簑簔篦篥籠簀簇簓篳篷簗簍篶簣簧簪簟簷簫簽籌籃籔籏籀籐籘籟籤籖籥籬籵粃粐粤粭粢粫粡粨粳粲粱粮粹粽糀糅糂糘糒糜糢鬻糯糲糴糶糺紆���".split("");for(a=0;a!=t[226].length;++a)if(t[226][a].charCodeAt(0)!==65533){r[t[226][a]]=57856+a;e[57856+a]=t[226][a]}t[227]="����������������������������������������������������������������紂紜紕紊絅絋紮紲紿紵絆絳絖絎絲絨絮絏絣經綉絛綏絽綛綺綮綣綵緇綽綫總綢綯緜綸綟綰緘緝緤緞緻緲緡縅縊縣縡縒縱縟縉縋縢繆繦縻縵縹繃縷�縲縺繧繝繖繞繙繚繹繪繩繼繻纃緕繽辮繿纈纉續纒纐纓纔纖纎纛纜缸缺罅罌罍罎罐网罕罔罘罟罠罨罩罧罸羂羆羃羈羇羌羔羞羝羚羣羯羲羹羮羶羸譱翅翆翊翕翔翡翦翩翳翹飜耆耄耋耒耘耙耜耡耨耿耻聊聆聒聘聚聟聢聨聳聲聰聶聹聽聿肄肆肅肛肓肚肭冐肬胛胥胙胝胄胚胖脉胯胱脛脩脣脯腋���".split("");for(a=0;a!=t[227].length;++a)if(t[227][a].charCodeAt(0)!==65533){r[t[227][a]]=58112+a;e[58112+a]=t[227][a]}t[228]="����������������������������������������������������������������隋腆脾腓腑胼腱腮腥腦腴膃膈膊膀膂膠膕膤膣腟膓膩膰膵膾膸膽臀臂膺臉臍臑臙臘臈臚臟臠臧臺臻臾舁舂舅與舊舍舐舖舩舫舸舳艀艙艘艝艚艟艤�艢艨艪艫舮艱艷艸艾芍芒芫芟芻芬苡苣苟苒苴苳苺莓范苻苹苞茆苜茉苙茵茴茖茲茱荀茹荐荅茯茫茗茘莅莚莪莟莢莖茣莎莇莊荼莵荳荵莠莉莨菴萓菫菎菽萃菘萋菁菷萇菠菲萍萢萠莽萸蔆菻葭萪萼蕚蒄葷葫蒭葮蒂葩葆萬葯葹萵蓊葢蒹蒿蒟蓙蓍蒻蓚蓐蓁蓆蓖蒡蔡蓿蓴蔗蔘蔬蔟蔕蔔蓼蕀蕣蕘蕈���".split("");for(a=0;a!=t[228].length;++a)if(t[228][a].charCodeAt(0)!==65533){r[t[228][a]]=58368+a;e[58368+a]=t[228][a]}t[229]="����������������������������������������������������������������蕁蘂蕋蕕薀薤薈薑薊薨蕭薔薛藪薇薜蕷蕾薐藉薺藏薹藐藕藝藥藜藹蘊蘓蘋藾藺蘆蘢蘚蘰蘿虍乕虔號虧虱蚓蚣蚩蚪蚋蚌蚶蚯蛄蛆蚰蛉蠣蚫蛔蛞蛩蛬�蛟蛛蛯蜒蜆蜈蜀蜃蛻蜑蜉蜍蛹蜊蜴蜿蜷蜻蜥蜩蜚蝠蝟蝸蝌蝎蝴蝗蝨蝮蝙蝓蝣蝪蠅螢螟螂螯蟋螽蟀蟐雖螫蟄螳蟇蟆螻蟯蟲蟠蠏蠍蟾蟶蟷蠎蟒蠑蠖蠕蠢蠡蠱蠶蠹蠧蠻衄衂衒衙衞衢衫袁衾袞衵衽袵衲袂袗袒袮袙袢袍袤袰袿袱裃裄裔裘裙裝裹褂裼裴裨裲褄褌褊褓襃褞褥褪褫襁襄褻褶褸襌褝襠襞���".split("");for(a=0;a!=t[229].length;++a)if(t[229][a].charCodeAt(0)!==65533){r[t[229][a]]=58624+a;e[58624+a]=t[229][a]}t[230]="����������������������������������������������������������������襦襤襭襪襯襴襷襾覃覈覊覓覘覡覩覦覬覯覲覺覽覿觀觚觜觝觧觴觸訃訖訐訌訛訝訥訶詁詛詒詆詈詼詭詬詢誅誂誄誨誡誑誥誦誚誣諄諍諂諚諫諳諧�諤諱謔諠諢諷諞諛謌謇謚諡謖謐謗謠謳鞫謦謫謾謨譁譌譏譎證譖譛譚譫譟譬譯譴譽讀讌讎讒讓讖讙讚谺豁谿豈豌豎豐豕豢豬豸豺貂貉貅貊貍貎貔豼貘戝貭貪貽貲貳貮貶賈賁賤賣賚賽賺賻贄贅贊贇贏贍贐齎贓賍贔贖赧赭赱赳趁趙跂趾趺跏跚跖跌跛跋跪跫跟跣跼踈踉跿踝踞踐踟蹂踵踰踴蹊���".split("");for(a=0;a!=t[230].length;++a)if(t[230][a].charCodeAt(0)!==65533){r[t[230][a]]=58880+a;e[58880+a]=t[230][a]}t[231]="����������������������������������������������������������������蹇蹉蹌蹐蹈蹙蹤蹠踪蹣蹕蹶蹲蹼躁躇躅躄躋躊躓躑躔躙躪躡躬躰軆躱躾軅軈軋軛軣軼軻軫軾輊輅輕輒輙輓輜輟輛輌輦輳輻輹轅轂輾轌轉轆轎轗轜�轢轣轤辜辟辣辭辯辷迚迥迢迪迯邇迴逅迹迺逑逕逡逍逞逖逋逧逶逵逹迸遏遐遑遒逎遉逾遖遘遞遨遯遶隨遲邂遽邁邀邊邉邏邨邯邱邵郢郤扈郛鄂鄒鄙鄲鄰酊酖酘酣酥酩酳酲醋醉醂醢醫醯醪醵醴醺釀釁釉釋釐釖釟釡釛釼釵釶鈞釿鈔鈬鈕鈑鉞鉗鉅鉉鉤鉈銕鈿鉋鉐銜銖銓銛鉚鋏銹銷鋩錏鋺鍄錮���".split("");for(a=0;a!=t[231].length;++a)if(t[231][a].charCodeAt(0)!==65533){r[t[231][a]]=59136+a;e[59136+a]=t[231][a]}t[232]="����������������������������������������������������������������錙錢錚錣錺錵錻鍜鍠鍼鍮鍖鎰鎬鎭鎔鎹鏖鏗鏨鏥鏘鏃鏝鏐鏈鏤鐚鐔鐓鐃鐇鐐鐶鐫鐵鐡鐺鑁鑒鑄鑛鑠鑢鑞鑪鈩鑰鑵鑷鑽鑚鑼鑾钁鑿閂閇閊閔閖閘閙�閠閨閧閭閼閻閹閾闊濶闃闍闌闕闔闖關闡闥闢阡阨阮阯陂陌陏陋陷陜陞陝陟陦陲陬隍隘隕隗險隧隱隲隰隴隶隸隹雎雋雉雍襍雜霍雕雹霄霆霈霓霎霑霏霖霙霤霪霰霹霽霾靄靆靈靂靉靜靠靤靦靨勒靫靱靹鞅靼鞁靺鞆鞋鞏鞐鞜鞨鞦鞣鞳鞴韃韆韈韋韜韭齏韲竟韶韵頏頌頸頤頡頷頽顆顏顋顫顯顰���".split("");for(a=0;a!=t[232].length;++a)if(t[232][a].charCodeAt(0)!==65533){r[t[232][a]]=59392+a;e[59392+a]=t[232][a]}t[233]="����������������������������������������������������������������顱顴顳颪颯颱颶飄飃飆飩飫餃餉餒餔餘餡餝餞餤餠餬餮餽餾饂饉饅饐饋饑饒饌饕馗馘馥馭馮馼駟駛駝駘駑駭駮駱駲駻駸騁騏騅駢騙騫騷驅驂驀驃�騾驕驍驛驗驟驢驥驤驩驫驪骭骰骼髀髏髑髓體髞髟髢髣髦髯髫髮髴髱髷髻鬆鬘鬚鬟鬢鬣鬥鬧鬨鬩鬪鬮鬯鬲魄魃魏魍魎魑魘魴鮓鮃鮑鮖鮗鮟鮠鮨鮴鯀鯊鮹鯆鯏鯑鯒鯣鯢鯤鯔鯡鰺鯲鯱鯰鰕鰔鰉鰓鰌鰆鰈鰒鰊鰄鰮鰛鰥鰤鰡鰰鱇鰲鱆鰾鱚鱠鱧鱶鱸鳧鳬鳰鴉鴈鳫鴃鴆鴪鴦鶯鴣鴟鵄鴕鴒鵁鴿鴾鵆鵈���".split("");for(a=0;a!=t[233].length;++a)if(t[233][a].charCodeAt(0)!==65533){r[t[233][a]]=59648+a;e[59648+a]=t[233][a]}t[234]="����������������������������������������������������������������鵝鵞鵤鵑鵐鵙鵲鶉鶇鶫鵯鵺鶚鶤鶩鶲鷄鷁鶻鶸鶺鷆鷏鷂鷙鷓鷸鷦鷭鷯鷽鸚鸛鸞鹵鹹鹽麁麈麋麌麒麕麑麝麥麩麸麪麭靡黌黎黏黐黔黜點黝黠黥黨黯�黴黶黷黹黻黼黽鼇鼈皷鼕鼡鼬鼾齊齒齔齣齟齠齡齦齧齬齪齷齲齶龕龜龠堯槇遙瑤凜熙�������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[234].length;++a)if(t[234][a].charCodeAt(0)!==65533){r[t[234][a]]=59904+a;e[59904+a]=t[234][a]}t[237]="����������������������������������������������������������������纊褜鍈銈蓜俉炻昱棈鋹曻彅丨仡仼伀伃伹佖侒侊侚侔俍偀倢俿倞偆偰偂傔僴僘兊兤冝冾凬刕劜劦勀勛匀匇匤卲厓厲叝﨎咜咊咩哿喆坙坥垬埈埇﨏�塚增墲夋奓奛奝奣妤妺孖寀甯寘寬尞岦岺峵崧嵓﨑嵂嵭嶸嶹巐弡弴彧德忞恝悅悊惞惕愠惲愑愷愰憘戓抦揵摠撝擎敎昀昕昻昉昮昞昤晥晗晙晴晳暙暠暲暿曺朎朗杦枻桒柀栁桄棏﨓楨﨔榘槢樰橫橆橳橾櫢櫤毖氿汜沆汯泚洄涇浯涖涬淏淸淲淼渹湜渧渼溿澈澵濵瀅瀇瀨炅炫焏焄煜煆煇凞燁燾犱���".split("");for(a=0;a!=t[237].length;++a)if(t[237][a].charCodeAt(0)!==65533){r[t[237][a]]=60672+a;e[60672+a]=t[237][a]}t[238]="����������������������������������������������������������������犾猤猪獷玽珉珖珣珒琇珵琦琪琩琮瑢璉璟甁畯皂皜皞皛皦益睆劯砡硎硤硺礰礼神祥禔福禛竑竧靖竫箞精絈絜綷綠緖繒罇羡羽茁荢荿菇菶葈蒴蕓蕙�蕫﨟薰蘒﨡蠇裵訒訷詹誧誾諟諸諶譓譿賰賴贒赶﨣軏﨤逸遧郞都鄕鄧釚釗釞釭釮釤釥鈆鈐鈊鈺鉀鈼鉎鉙鉑鈹鉧銧鉷鉸鋧鋗鋙鋐﨧鋕鋠鋓錥錡鋻﨨錞鋿錝錂鍰鍗鎤鏆鏞鏸鐱鑅鑈閒隆﨩隝隯霳霻靃靍靏靑靕顗顥飯飼餧館馞驎髙髜魵魲鮏鮱鮻鰀鵰鵫鶴鸙黑��ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹ￢￤＇＂���".split("");for(a=0;a!=t[238].length;++a)if(t[238][a].charCodeAt(0)!==65533){r[t[238][a]]=60928+a;e[60928+a]=t[238][a]}t[250]="����������������������������������������������������������������ⅰⅱⅲⅳⅴⅵⅶⅷⅸⅹⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩ￢￤＇＂㈱№℡∵纊褜鍈銈蓜俉炻昱棈鋹曻彅丨仡仼伀伃伹佖侒侊侚侔俍偀倢俿倞偆偰偂傔僴僘兊�兤冝冾凬刕劜劦勀勛匀匇匤卲厓厲叝﨎咜咊咩哿喆坙坥垬埈埇﨏塚增墲夋奓奛奝奣妤妺孖寀甯寘寬尞岦岺峵崧嵓﨑嵂嵭嶸嶹巐弡弴彧德忞恝悅悊惞惕愠惲愑愷愰憘戓抦揵摠撝擎敎昀昕昻昉昮昞昤晥晗晙晴晳暙暠暲暿曺朎朗杦枻桒柀栁桄棏﨓楨﨔榘槢樰橫橆橳橾櫢櫤毖氿汜沆汯泚洄涇浯���".split("");for(a=0;a!=t[250].length;++a)if(t[250][a].charCodeAt(0)!==65533){r[t[250][a]]=64e3+a;e[64e3+a]=t[250][a]}t[251]="����������������������������������������������������������������涖涬淏淸淲淼渹湜渧渼溿澈澵濵瀅瀇瀨炅炫焏焄煜煆煇凞燁燾犱犾猤猪獷玽珉珖珣珒琇珵琦琪琩琮瑢璉璟甁畯皂皜皞皛皦益睆劯砡硎硤硺礰礼神�祥禔福禛竑竧靖竫箞精絈絜綷綠緖繒罇羡羽茁荢荿菇菶葈蒴蕓蕙蕫﨟薰蘒﨡蠇裵訒訷詹誧誾諟諸諶譓譿賰賴贒赶﨣軏﨤逸遧郞都鄕鄧釚釗釞釭釮釤釥鈆鈐鈊鈺鉀鈼鉎鉙鉑鈹鉧銧鉷鉸鋧鋗鋙鋐﨧鋕鋠鋓錥錡鋻﨨錞鋿錝錂鍰鍗鎤鏆鏞鏸鐱鑅鑈閒隆﨩隝隯霳霻靃靍靏靑靕顗顥飯飼餧館馞驎髙���".split("");for(a=0;a!=t[251].length;++a)if(t[251][a].charCodeAt(0)!==65533){r[t[251][a]]=64256+a;e[64256+a]=t[251][a]}t[252]="����������������������������������������������������������������髜魵魲鮏鮱鮻鰀鵰鵫鶴鸙黑������������������������������������������������������������������������������������������������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[252].length;++a)if(t[252][a].charCodeAt(0)!==65533){r[t[252][a]]=64512+a;e[64512+a]=t[252][a]}return{enc:r,dec:e}}();cptable[936]=function(){var e=[],r={},t=[],a;t[0]="\0\b\t\n\x0B\f\r !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~€�������������������������������������������������������������������������������������������������������������������������������".split("");for(a=0;a!=t[0].length;++a)if(t[0][a].charCodeAt(0)!==65533){r[t[0][a]]=0+a;e[0+a]=t[0][a]}t[129]="����������������������������������������������������������������丂丄丅丆丏丒丗丟丠両丣並丩丮丯丱丳丵丷丼乀乁乂乄乆乊乑乕乗乚乛乢乣乤乥乧乨乪乫乬乭乮乯乲乴乵乶乷乸乹乺乻乼乽乿亀亁亂亃亄亅亇亊�亐亖亗亙亜亝亞亣亪亯亰亱亴亶亷亸亹亼亽亾仈仌仏仐仒仚仛仜仠仢仦仧仩仭仮仯仱仴仸仹仺仼仾伀伂伃伄伅伆伇伈伋伌伒伓伔伕伖伜伝伡伣伨伩伬伭伮伱伳伵伷伹伻伾伿佀佁佂佄佅佇佈佉佊佋佌佒佔佖佡佢佦佨佪佫佭佮佱佲併佷佸佹佺佽侀侁侂侅來侇侊侌侎侐侒侓侕侖侘侙侚侜侞侟価侢�".split("");for(a=0;a!=t[129].length;++a)if(t[129][a].charCodeAt(0)!==65533){r[t[129][a]]=33024+a;e[33024+a]=t[129][a]}t[130]="����������������������������������������������������������������侤侫侭侰侱侲侳侴侶侷侸侹侺侻侼侽侾俀俁係俆俇俈俉俋俌俍俒俓俔俕俖俙俛俠俢俤俥俧俫俬俰俲俴俵俶俷俹俻俼俽俿倀倁倂倃倄倅倆倇倈倉倊�個倎倐們倓倕倖倗倛倝倞倠倢倣値倧倫倯倰倱倲倳倴倵倶倷倸倹倻倽倿偀偁偂偄偅偆偉偊偋偍偐偑偒偓偔偖偗偘偙偛偝偞偟偠偡偢偣偤偦偧偨偩偪偫偭偮偯偰偱偲偳側偵偸偹偺偼偽傁傂傃傄傆傇傉傊傋傌傎傏傐傑傒傓傔傕傖傗傘備傚傛傜傝傞傟傠傡傢傤傦傪傫傭傮傯傰傱傳傴債傶傷傸傹傼�".split("");for(a=0;a!=t[130].length;++a)if(t[130][a].charCodeAt(0)!==65533){r[t[130][a]]=33280+a;e[33280+a]=t[130][a]}t[131]="����������������������������������������������������������������傽傾傿僀僁僂僃僄僅僆僇僈僉僊僋僌働僎僐僑僒僓僔僕僗僘僙僛僜僝僞僟僠僡僢僣僤僥僨僩僪僫僯僰僱僲僴僶僷僸價僺僼僽僾僿儀儁儂儃億儅儈�儉儊儌儍儎儏儐儑儓儔儕儖儗儘儙儚儛儜儝儞償儠儢儣儤儥儦儧儨儩優儫儬儭儮儯儰儱儲儳儴儵儶儷儸儹儺儻儼儽儾兂兇兊兌兎兏児兒兓兗兘兙兛兝兞兟兠兡兣兤兦內兩兪兯兲兺兾兿冃冄円冇冊冋冎冏冐冑冓冔冘冚冝冞冟冡冣冦冧冨冩冪冭冮冴冸冹冺冾冿凁凂凃凅凈凊凍凎凐凒凓凔凕凖凗�".split("");for(a=0;a!=t[131].length;++a)if(t[131][a].charCodeAt(0)!==65533){r[t[131][a]]=33536+a;e[33536+a]=t[131][a]}t[132]="����������������������������������������������������������������凘凙凚凜凞凟凢凣凥処凧凨凩凪凬凮凱凲凴凷凾刄刅刉刋刌刏刐刓刔刕刜刞刟刡刢刣別刦刧刪刬刯刱刲刴刵刼刾剄剅剆則剈剉剋剎剏剒剓剕剗剘�剙剚剛剝剟剠剢剣剤剦剨剫剬剭剮剰剱剳剴創剶剷剸剹剺剻剼剾劀劃劄劅劆劇劉劊劋劌劍劎劏劑劒劔劕劖劗劘劙劚劜劤劥劦劧劮劯劰労劵劶劷劸効劺劻劼劽勀勁勂勄勅勆勈勊勌勍勎勏勑勓勔動勗務勚勛勜勝勞勠勡勢勣勥勦勧勨勩勪勫勬勭勮勯勱勲勳勴勵勶勷勸勻勼勽匁匂匃匄匇匉匊匋匌匎�".split("");for(a=0;a!=t[132].length;++a)if(t[132][a].charCodeAt(0)!==65533){r[t[132][a]]=33792+a;e[33792+a]=t[132][a]}t[133]="����������������������������������������������������������������匑匒匓匔匘匛匜匞匟匢匤匥匧匨匩匫匬匭匯匰匱匲匳匴匵匶匷匸匼匽區卂卄卆卋卌卍卐協単卙卛卝卥卨卪卬卭卲卶卹卻卼卽卾厀厁厃厇厈厊厎厏�厐厑厒厓厔厖厗厙厛厜厞厠厡厤厧厪厫厬厭厯厰厱厲厳厴厵厷厸厹厺厼厽厾叀參叄叅叆叇収叏叐叒叓叕叚叜叝叞叡叢叧叴叺叾叿吀吂吅吇吋吔吘吙吚吜吢吤吥吪吰吳吶吷吺吽吿呁呂呄呅呇呉呌呍呎呏呑呚呝呞呟呠呡呣呥呧呩呪呫呬呭呮呯呰呴呹呺呾呿咁咃咅咇咈咉咊咍咑咓咗咘咜咞咟咠咡�".split("");for(a=0;a!=t[133].length;++a)if(t[133][a].charCodeAt(0)!==65533){r[t[133][a]]=34048+a;e[34048+a]=t[133][a]}t[134]="����������������������������������������������������������������咢咥咮咰咲咵咶咷咹咺咼咾哃哅哊哋哖哘哛哠員哢哣哤哫哬哯哰哱哴哵哶哷哸哹哻哾唀唂唃唄唅唈唊唋唌唍唎唒唓唕唖唗唘唙唚唜唝唞唟唡唥唦�唨唩唫唭唲唴唵唶唸唹唺唻唽啀啂啅啇啈啋啌啍啎問啑啒啓啔啗啘啙啚啛啝啞啟啠啢啣啨啩啫啯啰啱啲啳啴啹啺啽啿喅喆喌喍喎喐喒喓喕喖喗喚喛喞喠喡喢喣喤喥喦喨喩喪喫喬喭單喯喰喲喴営喸喺喼喿嗀嗁嗂嗃嗆嗇嗈嗊嗋嗎嗏嗐嗕嗗嗘嗙嗚嗛嗞嗠嗢嗧嗩嗭嗮嗰嗱嗴嗶嗸嗹嗺嗻嗼嗿嘂嘃嘄嘅�".split("");for(a=0;a!=t[134].length;++a)if(t[134][a].charCodeAt(0)!==65533){r[t[134][a]]=34304+a;e[34304+a]=t[134][a]}t[135]="����������������������������������������������������������������嘆嘇嘊嘋嘍嘐嘑嘒嘓嘔嘕嘖嘗嘙嘚嘜嘝嘠嘡嘢嘥嘦嘨嘩嘪嘫嘮嘯嘰嘳嘵嘷嘸嘺嘼嘽嘾噀噁噂噃噄噅噆噇噈噉噊噋噏噐噑噒噓噕噖噚噛噝噞噟噠噡�噣噥噦噧噭噮噯噰噲噳噴噵噷噸噹噺噽噾噿嚀嚁嚂嚃嚄嚇嚈嚉嚊嚋嚌嚍嚐嚑嚒嚔嚕嚖嚗嚘嚙嚚嚛嚜嚝嚞嚟嚠嚡嚢嚤嚥嚦嚧嚨嚩嚪嚫嚬嚭嚮嚰嚱嚲嚳嚴嚵嚶嚸嚹嚺嚻嚽嚾嚿囀囁囂囃囄囅囆囇囈囉囋囌囍囎囏囐囑囒囓囕囖囘囙囜団囥囦囧囨囩囪囬囮囯囲図囶囷囸囻囼圀圁圂圅圇國圌圍圎圏圐圑�".split("");for(a=0;a!=t[135].length;++a)if(t[135][a].charCodeAt(0)!==65533){r[t[135][a]]=34560+a;e[34560+a]=t[135][a]}t[136]="����������������������������������������������������������������園圓圔圕圖圗團圙圚圛圝圞圠圡圢圤圥圦圧圫圱圲圴圵圶圷圸圼圽圿坁坃坄坅坆坈坉坋坒坓坔坕坖坘坙坢坣坥坧坬坮坰坱坲坴坵坸坹坺坽坾坿垀�垁垇垈垉垊垍垎垏垐垑垔垕垖垗垘垙垚垜垝垞垟垥垨垪垬垯垰垱垳垵垶垷垹垺垻垼垽垾垿埀埁埄埅埆埇埈埉埊埌埍埐埑埓埖埗埛埜埞埡埢埣埥埦埧埨埩埪埫埬埮埰埱埲埳埵埶執埻埼埾埿堁堃堄堅堈堉堊堌堎堏堐堒堓堔堖堗堘堚堛堜堝堟堢堣堥堦堧堨堩堫堬堭堮堯報堲堳場堶堷堸堹堺堻堼堽�".split("");for(a=0;a!=t[136].length;++a)if(t[136][a].charCodeAt(0)!==65533){r[t[136][a]]=34816+a;e[34816+a]=t[136][a]}t[137]="����������������������������������������������������������������堾堿塀塁塂塃塅塆塇塈塉塊塋塎塏塐塒塓塕塖塗塙塚塛塜塝塟塠塡塢塣塤塦塧塨塩塪塭塮塯塰塱塲塳塴塵塶塷塸塹塺塻塼塽塿墂墄墆墇墈墊墋墌�墍墎墏墐墑墔墕墖増墘墛墜墝墠墡墢墣墤墥墦墧墪墫墬墭墮墯墰墱墲墳墴墵墶墷墸墹墺墻墽墾墿壀壂壃壄壆壇壈壉壊壋壌壍壎壏壐壒壓壔壖壗壘壙壚壛壜壝壞壟壠壡壢壣壥壦壧壨壩壪壭壯壱売壴壵壷壸壺壻壼壽壾壿夀夁夃夅夆夈変夊夋夌夎夐夑夒夓夗夘夛夝夞夠夡夢夣夦夨夬夰夲夳夵夶夻�".split("");for(a=0;a!=t[137].length;++a)if(t[137][a].charCodeAt(0)!==65533){r[t[137][a]]=35072+a;e[35072+a]=t[137][a]}t[138]="����������������������������������������������������������������夽夾夿奀奃奅奆奊奌奍奐奒奓奙奛奜奝奞奟奡奣奤奦奧奨奩奪奫奬奭奮奯奰奱奲奵奷奺奻奼奾奿妀妅妉妋妌妎妏妐妑妔妕妘妚妛妜妝妟妠妡妢妦�妧妬妭妰妱妳妴妵妶妷妸妺妼妽妿姀姁姂姃姄姅姇姈姉姌姍姎姏姕姖姙姛姞姟姠姡姢姤姦姧姩姪姫姭姮姯姰姱姲姳姴姵姶姷姸姺姼姽姾娀娂娊娋娍娎娏娐娒娔娕娖娗娙娚娛娝娞娡娢娤娦娧娨娪娫娬娭娮娯娰娳娵娷娸娹娺娻娽娾娿婁婂婃婄婅婇婈婋婌婍婎婏婐婑婒婓婔婖婗婘婙婛婜婝婞婟婠�".split("");for(a=0;a!=t[138].length;++a)if(t[138][a].charCodeAt(0)!==65533){r[t[138][a]]=35328+a;e[35328+a]=t[138][a]}t[139]="����������������������������������������������������������������婡婣婤婥婦婨婩婫婬婭婮婯婰婱婲婳婸婹婻婼婽婾媀媁媂媃媄媅媆媇媈媉媊媋媌媍媎媏媐媑媓媔媕媖媗媘媙媜媝媞媟媠媡媢媣媤媥媦媧媨媩媫媬�媭媮媯媰媱媴媶媷媹媺媻媼媽媿嫀嫃嫄嫅嫆嫇嫈嫊嫋嫍嫎嫏嫐嫑嫓嫕嫗嫙嫚嫛嫝嫞嫟嫢嫤嫥嫧嫨嫪嫬嫭嫮嫯嫰嫲嫳嫴嫵嫶嫷嫸嫹嫺嫻嫼嫽嫾嫿嬀嬁嬂嬃嬄嬅嬆嬇嬈嬊嬋嬌嬍嬎嬏嬐嬑嬒嬓嬔嬕嬘嬙嬚嬛嬜嬝嬞嬟嬠嬡嬢嬣嬤嬥嬦嬧嬨嬩嬪嬫嬬嬭嬮嬯嬰嬱嬳嬵嬶嬸嬹嬺嬻嬼嬽嬾嬿孁孂孃孄孅孆孇�".split("");for(a=0;a!=t[139].length;++a)if(t[139][a].charCodeAt(0)!==65533){r[t[139][a]]=35584+a;e[35584+a]=t[139][a]}t[140]="����������������������������������������������������������������孈孉孊孋孌孍孎孏孒孖孞孠孡孧孨孫孭孮孯孲孴孶孷學孹孻孼孾孿宂宆宊宍宎宐宑宒宔宖実宧宨宩宬宭宮宯宱宲宷宺宻宼寀寁寃寈寉寊寋寍寎寏�寑寔寕寖寗寘寙寚寛寜寠寢寣實寧審寪寫寬寭寯寱寲寳寴寵寶寷寽対尀専尃尅將專尋尌對導尐尒尓尗尙尛尞尟尠尡尣尦尨尩尪尫尭尮尯尰尲尳尵尶尷屃屄屆屇屌屍屒屓屔屖屗屘屚屛屜屝屟屢層屧屨屩屪屫屬屭屰屲屳屴屵屶屷屸屻屼屽屾岀岃岄岅岆岇岉岊岋岎岏岒岓岕岝岞岟岠岡岤岥岦岧岨�".split("");for(a=0;a!=t[140].length;++a)if(t[140][a].charCodeAt(0)!==65533){r[t[140][a]]=35840+a;e[35840+a]=t[140][a]}t[141]="����������������������������������������������������������������岪岮岯岰岲岴岶岹岺岻岼岾峀峂峃峅峆峇峈峉峊峌峍峎峏峐峑峓峔峕峖峗峘峚峛峜峝峞峟峠峢峣峧峩峫峬峮峯峱峲峳峴峵島峷峸峹峺峼峽峾峿崀�崁崄崅崈崉崊崋崌崍崏崐崑崒崓崕崗崘崙崚崜崝崟崠崡崢崣崥崨崪崫崬崯崰崱崲崳崵崶崷崸崹崺崻崼崿嵀嵁嵂嵃嵄嵅嵆嵈嵉嵍嵎嵏嵐嵑嵒嵓嵔嵕嵖嵗嵙嵚嵜嵞嵟嵠嵡嵢嵣嵤嵥嵦嵧嵨嵪嵭嵮嵰嵱嵲嵳嵵嵶嵷嵸嵹嵺嵻嵼嵽嵾嵿嶀嶁嶃嶄嶅嶆嶇嶈嶉嶊嶋嶌嶍嶎嶏嶐嶑嶒嶓嶔嶕嶖嶗嶘嶚嶛嶜嶞嶟嶠�".split("");for(a=0;a!=t[141].length;++a)if(t[141][a].charCodeAt(0)!==65533){r[t[141][a]]=36096+a;e[36096+a]=t[141][a]}t[142]="����������������������������������������������������������������嶡嶢嶣嶤嶥嶦嶧嶨嶩嶪嶫嶬嶭嶮嶯嶰嶱嶲嶳嶴嶵嶶嶸嶹嶺嶻嶼嶽嶾嶿巀巁巂巃巄巆巇巈巉巊巋巌巎巏巐巑巒巓巔巕巖巗巘巙巚巜巟巠巣巤巪巬巭�巰巵巶巸巹巺巻巼巿帀帄帇帉帊帋帍帎帒帓帗帞帟帠帡帢帣帤帥帨帩帪師帬帯帰帲帳帴帵帶帹帺帾帿幀幁幃幆幇幈幉幊幋幍幎幏幐幑幒幓幖幗幘幙幚幜幝幟幠幣幤幥幦幧幨幩幪幫幬幭幮幯幰幱幵幷幹幾庁庂広庅庈庉庌庍庎庒庘庛庝庡庢庣庤庨庩庪庫庬庮庯庰庱庲庴庺庻庼庽庿廀廁廂廃廄廅�".split("");for(a=0;a!=t[142].length;++a)if(t[142][a].charCodeAt(0)!==65533){r[t[142][a]]=36352+a;e[36352+a]=t[142][a]}t[143]="����������������������������������������������������������������廆廇廈廋廌廍廎廏廐廔廕廗廘廙廚廜廝廞廟廠廡廢廣廤廥廦廧廩廫廬廭廮廯廰廱廲廳廵廸廹廻廼廽弅弆弇弉弌弍弎弐弒弔弖弙弚弜弝弞弡弢弣弤�弨弫弬弮弰弲弳弴張弶強弸弻弽弾弿彁彂彃彄彅彆彇彈彉彊彋彌彍彎彏彑彔彙彚彛彜彞彟彠彣彥彧彨彫彮彯彲彴彵彶彸彺彽彾彿徃徆徍徎徏徑従徔徖徚徛徝從徟徠徢徣徤徥徦徧復徫徬徯徰徱徲徳徴徶徸徹徺徻徾徿忀忁忂忇忈忊忋忎忓忔忕忚忛応忞忟忢忣忥忦忨忩忬忯忰忲忳忴忶忷忹忺忼怇�".split("");for(a=0;a!=t[143].length;++a)if(t[143][a].charCodeAt(0)!==65533){r[t[143][a]]=36608+a;e[36608+a]=t[143][a]}t[144]="����������������������������������������������������������������怈怉怋怌怐怑怓怗怘怚怞怟怢怣怤怬怭怮怰怱怲怳怴怶怷怸怹怺怽怾恀恄恅恆恇恈恉恊恌恎恏恑恓恔恖恗恘恛恜恞恟恠恡恥恦恮恱恲恴恵恷恾悀�悁悂悅悆悇悈悊悋悎悏悐悑悓悕悗悘悙悜悞悡悢悤悥悧悩悪悮悰悳悵悶悷悹悺悽悾悿惀惁惂惃惄惇惈惉惌惍惎惏惐惒惓惔惖惗惙惛惞惡惢惣惤惥惪惱惲惵惷惸惻惼惽惾惿愂愃愄愅愇愊愋愌愐愑愒愓愔愖愗愘愙愛愜愝愞愡愢愥愨愩愪愬愭愮愯愰愱愲愳愴愵愶愷愸愹愺愻愼愽愾慀慁慂慃慄慅慆�".split("");for(a=0;a!=t[144].length;++a)if(t[144][a].charCodeAt(0)!==65533){r[t[144][a]]=36864+a;e[36864+a]=t[144][a]}t[145]="����������������������������������������������������������������慇慉態慍慏慐慒慓慔慖慗慘慙慚慛慜慞慟慠慡慣慤慥慦慩慪慫慬慭慮慯慱慲慳慴慶慸慹慺慻慼慽慾慿憀憁憂憃憄憅憆憇憈憉憊憌憍憏憐憑憒憓憕�憖憗憘憙憚憛憜憞憟憠憡憢憣憤憥憦憪憫憭憮憯憰憱憲憳憴憵憶憸憹憺憻憼憽憿懀懁懃懄懅懆懇應懌懍懎懏懐懓懕懖懗懘懙懚懛懜懝懞懟懠懡懢懣懤懥懧懨懩懪懫懬懭懮懯懰懱懲懳懴懶懷懸懹懺懻懼懽懾戀戁戂戃戄戅戇戉戓戔戙戜戝戞戠戣戦戧戨戩戫戭戯戰戱戲戵戶戸戹戺戻戼扂扄扅扆扊�".split("");for(a=0;a!=t[145].length;++a)if(t[145][a].charCodeAt(0)!==65533){r[t[145][a]]=37120+a;e[37120+a]=t[145][a]}t[146]="����������������������������������������������������������������扏扐払扖扗扙扚扜扝扞扟扠扡扢扤扥扨扱扲扴扵扷扸扺扻扽抁抂抃抅抆抇抈抋抌抍抎抏抐抔抙抜抝択抣抦抧抩抪抭抮抯抰抲抳抴抶抷抸抺抾拀拁�拃拋拏拑拕拝拞拠拡拤拪拫拰拲拵拸拹拺拻挀挃挄挅挆挊挋挌挍挏挐挒挓挔挕挗挘挙挜挦挧挩挬挭挮挰挱挳挴挵挶挷挸挻挼挾挿捀捁捄捇捈捊捑捒捓捔捖捗捘捙捚捛捜捝捠捤捥捦捨捪捫捬捯捰捲捳捴捵捸捹捼捽捾捿掁掃掄掅掆掋掍掑掓掔掕掗掙掚掛掜掝掞掟採掤掦掫掯掱掲掵掶掹掻掽掿揀�".split("");for(a=0;a!=t[146].length;++a)if(t[146][a].charCodeAt(0)!==65533){r[t[146][a]]=37376+a;e[37376+a]=t[146][a]}t[147]="����������������������������������������������������������������揁揂揃揅揇揈揊揋揌揑揓揔揕揗揘揙揚換揜揝揟揢揤揥揦揧揨揫揬揮揯揰揱揳揵揷揹揺揻揼揾搃搄搆搇搈搉搊損搎搑搒搕搖搗搘搙搚搝搟搢搣搤�搥搧搨搩搫搮搯搰搱搲搳搵搶搷搸搹搻搼搾摀摂摃摉摋摌摍摎摏摐摑摓摕摖摗摙摚摛摜摝摟摠摡摢摣摤摥摦摨摪摫摬摮摯摰摱摲摳摴摵摶摷摻摼摽摾摿撀撁撃撆撈撉撊撋撌撍撎撏撐撓撔撗撘撚撛撜撝撟撠撡撢撣撥撦撧撨撪撫撯撱撲撳撴撶撹撻撽撾撿擁擃擄擆擇擈擉擊擋擌擏擑擓擔擕擖擙據�".split("");for(a=0;a!=t[147].length;++a)if(t[147][a].charCodeAt(0)!==65533){r[t[147][a]]=37632+a;e[37632+a]=t[147][a]}t[148]="����������������������������������������������������������������擛擜擝擟擠擡擣擥擧擨擩擪擫擬擭擮擯擰擱擲擳擴擵擶擷擸擹擺擻擼擽擾擿攁攂攃攄攅攆攇攈攊攋攌攍攎攏攐攑攓攔攕攖攗攙攚攛攜攝攞攟攠攡�攢攣攤攦攧攨攩攪攬攭攰攱攲攳攷攺攼攽敀敁敂敃敄敆敇敊敋敍敎敐敒敓敔敗敘敚敜敟敠敡敤敥敧敨敩敪敭敮敯敱敳敵敶數敹敺敻敼敽敾敿斀斁斂斃斄斅斆斈斉斊斍斎斏斒斔斕斖斘斚斝斞斠斢斣斦斨斪斬斮斱斲斳斴斵斶斷斸斺斻斾斿旀旂旇旈旉旊旍旐旑旓旔旕旘旙旚旛旜旝旞旟旡旣旤旪旫�".split("");for(a=0;a!=t[148].length;++a)if(t[148][a].charCodeAt(0)!==65533){r[t[148][a]]=37888+a;e[37888+a]=t[148][a]}t[149]="����������������������������������������������������������������旲旳旴旵旸旹旻旼旽旾旿昁昄昅昇昈昉昋昍昐昑昒昖昗昘昚昛昜昞昡昢昣昤昦昩昪昫昬昮昰昲昳昷昸昹昺昻昽昿晀時晄晅晆晇晈晉晊晍晎晐晑晘�晙晛晜晝晞晠晢晣晥晧晩晪晫晬晭晱晲晳晵晸晹晻晼晽晿暀暁暃暅暆暈暉暊暋暍暎暏暐暒暓暔暕暘暙暚暛暜暞暟暠暡暢暣暤暥暦暩暪暫暬暭暯暰暱暲暳暵暶暷暸暺暻暼暽暿曀曁曂曃曄曅曆曇曈曉曊曋曌曍曎曏曐曑曒曓曔曕曖曗曘曚曞曟曠曡曢曣曤曥曧曨曪曫曬曭曮曯曱曵曶書曺曻曽朁朂會�".split("");for(a=0;a!=t[149].length;++a)if(t[149][a].charCodeAt(0)!==65533){r[t[149][a]]=38144+a;e[38144+a]=t[149][a]}t[150]="����������������������������������������������������������������朄朅朆朇朌朎朏朑朒朓朖朘朙朚朜朞朠朡朢朣朤朥朧朩朮朰朲朳朶朷朸朹朻朼朾朿杁杄杅杇杊杋杍杒杔杕杗杘杙杚杛杝杢杣杤杦杧杫杬杮東杴杶�杸杹杺杻杽枀枂枃枅枆枈枊枌枍枎枏枑枒枓枔枖枙枛枟枠枡枤枦枩枬枮枱枲枴枹枺枻枼枽枾枿柀柂柅柆柇柈柉柊柋柌柍柎柕柖柗柛柟柡柣柤柦柧柨柪柫柭柮柲柵柶柷柸柹柺査柼柾栁栂栃栄栆栍栐栒栔栕栘栙栚栛栜栞栟栠栢栣栤栥栦栧栨栫栬栭栮栯栰栱栴栵栶栺栻栿桇桋桍桏桒桖桗桘桙桚桛�".split("");for(a=0;a!=t[150].length;++a)if(t[150][a].charCodeAt(0)!==65533){r[t[150][a]]=38400+a;e[38400+a]=t[150][a]}t[151]="����������������������������������������������������������������桜桝桞桟桪桬桭桮桯桰桱桲桳桵桸桹桺桻桼桽桾桿梀梂梄梇梈梉梊梋梌梍梎梐梑梒梔梕梖梘梙梚梛梜條梞梟梠梡梣梤梥梩梪梫梬梮梱梲梴梶梷梸�梹梺梻梼梽梾梿棁棃棄棅棆棇棈棊棌棎棏棐棑棓棔棖棗棙棛棜棝棞棟棡棢棤棥棦棧棨棩棪棫棬棭棯棲棳棴棶棷棸棻棽棾棿椀椂椃椄椆椇椈椉椊椌椏椑椓椔椕椖椗椘椙椚椛検椝椞椡椢椣椥椦椧椨椩椪椫椬椮椯椱椲椳椵椶椷椸椺椻椼椾楀楁楃楄楅楆楇楈楉楊楋楌楍楎楏楐楑楒楓楕楖楘楙楛楜楟�".split("");for(a=0;a!=t[151].length;++a)if(t[151][a].charCodeAt(0)!==65533){r[t[151][a]]=38656+a;e[38656+a]=t[151][a]}t[152]="����������������������������������������������������������������楡楢楤楥楧楨楩楪楬業楯楰楲楳楴極楶楺楻楽楾楿榁榃榅榊榋榌榎榏榐榑榒榓榖榗榙榚榝榞榟榠榡榢榣榤榥榦榩榪榬榮榯榰榲榳榵榶榸榹榺榼榽�榾榿槀槂槃槄槅槆槇槈槉構槍槏槑槒槓槕槖槗様槙槚槜槝槞槡槢槣槤槥槦槧槨槩槪槫槬槮槯槰槱槳槴槵槶槷槸槹槺槻槼槾樀樁樂樃樄樅樆樇樈樉樋樌樍樎樏樐樑樒樓樔樕樖標樚樛樜樝樞樠樢樣樤樥樦樧権樫樬樭樮樰樲樳樴樶樷樸樹樺樻樼樿橀橁橂橃橅橆橈橉橊橋橌橍橎橏橑橒橓橔橕橖橗橚�".split("");for(a=0;a!=t[152].length;++a)if(t[152][a].charCodeAt(0)!==65533){r[t[152][a]]=38912+a;e[38912+a]=t[152][a];
@@ -174,38 +186,36 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 <script id="app">
 (function () {
   "use strict";
+  // =====================================================================================
+  // Simulador agua y salud: indicadores por localidad de residencia a partir de los
+  // registros individuales pedidos a ASSE (consultas, egresos y población usuaria).
+  // =====================================================================================
+
   // ---------- utilidades ----------
-  function norm(s) { return String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().trim(); }
+  function norm(s) { return String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, "").toUpperCase().replace(/\s+/g, " ").trim(); }
   function parseCSV(txt) {
     var filas = [], fila = [], campo = "", comillas = false, i, c;
-    txt = txt.replace(/^\uFEFF/, "").trim();
+    txt = txt.replace(/^﻿/, "").trim();
     if (!txt) return [];
-    if (txt.indexOf('"') < 0) {  // camino rápido: sin comillas
+    if (txt.indexOf('"') < 0) {
       var lin = txt.split(/\r?\n/), cab0 = lin.shift().split(",").map(function (h) { return h.trim().toLowerCase(); });
       return lin.filter(function (l) { return l.indexOf(",") >= 0; }).map(function (l) {
         var f = l.split(","), o = {}; cab0.forEach(function (h, k) { o[h] = (f[k] || "").trim(); }); return o; });
     }
     for (i = 0; i < txt.length; i++) {
       c = txt[i];
-      if (comillas) {
-        if (c === '"') { if (txt[i + 1] === '"') { campo += '"'; i++; } else comillas = false; }
-        else campo += c;
-      } else if (c === '"') comillas = true;
-      else if (c === "," || c === ";" && false) { fila.push(campo); campo = ""; }
+      if (comillas) { if (c === '"') { if (txt[i + 1] === '"') { campo += '"'; i++; } else comillas = false; } else campo += c; }
+      else if (c === '"') comillas = true;
+      else if (c === ",") { fila.push(campo); campo = ""; }
       else if (c === "\n") { fila.push(campo.replace(/\r$/, "")); filas.push(fila); fila = []; campo = ""; }
       else campo += c;
     }
     fila.push(campo.replace(/\r$/, "")); filas.push(fila);
     var cab = filas.shift().map(function (h) { return h.trim().toLowerCase(); });
     return filas.filter(function (f) { return f.length > 1; }).map(function (f) {
-      var o = {}; cab.forEach(function (h, k) { o[h] = (f[k] || "").trim(); }); return o;
-    });
+      var o = {}; cab.forEach(function (h, k) { o[h] = (f[k] || "").trim(); }); return o; });
   }
-  function fmt(x, dec) {
-    if (x == null || !isFinite(x)) return "–";
-    return x.toLocaleString("es-UY", { minimumFractionDigits: dec, maximumFractionDigits: dec });
-  }
-  // Escala "plasma" (la misma familia de colores de los mapas originales)
+  function fmt(x, dec) { if (x == null || !isFinite(x)) return "–"; return x.toLocaleString("es-UY", { minimumFractionDigits: dec, maximumFractionDigits: dec }); }
   var PLASMA = ["#0d0887", "#46039f", "#7201a8", "#9c179e", "#bd3786", "#d8576b", "#ed7953", "#fb9f3a", "#fdca26", "#f0f921"];
   function hex2rgb(h) { return [parseInt(h.substr(1, 2), 16), parseInt(h.substr(3, 2), 16), parseInt(h.substr(5, 2), 16)]; }
   function colorPlasma(t) {
@@ -214,601 +224,654 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var a = hex2rgb(PLASMA[i]), b = hex2rgb(PLASMA[Math.min(i + 1, PLASMA.length - 1)]);
     return "rgb(" + [0, 1, 2].map(function (k) { return Math.round(a[k] + (b[k] - a[k]) * f); }).join(",") + ")";
   }
-  function el(tag, attrs, padre) {
-    var e = document.createElementNS("http://www.w3.org/2000/svg", tag);
-    for (var k in attrs) e.setAttribute(k, attrs[k]);
-    if (padre) padre.appendChild(e); return e;
-  }
-
-  // Texto con borde (dos capas, así se ve igual en el navegador y en el PNG)
+  function el(tag, attrs, padre) { var e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (padre) padre.appendChild(e); return e; }
   function texto(padre, t, x, y, o) {
     var base = { x: x, y: y, "font-size": o.size || 11, "font-family": "Helvetica, Arial, sans-serif", "pointer-events": "none" };
     if (o.anchor) base["text-anchor"] = o.anchor; if (o.bold) base["font-weight"] = "bold";
     if (o.haloW) { var h = el("text", base, padre); h.setAttribute("fill", o.halo); h.setAttribute("stroke", o.halo);
-      h.setAttribute("stroke-width", o.haloW); h.setAttribute("stroke-linejoin", "round"); h.setAttribute("stroke-opacity", 0.8); h.textContent = t; }
-    var f = el("text", base, padre); f.setAttribute("fill", o.fill); f.textContent = t; return f;
+      h.setAttribute("stroke-width", o.haloW); h.setAttribute("stroke-linejoin", "round"); h.setAttribute("stroke-opacity", 0.85); h.textContent = t; }
+    var f = el("text", base, padre); f.setAttribute("fill", o.fill || "#111"); f.textContent = t; return f;
   }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  var $ = function (id) { return document.getElementById(id); };
 
-  // ---------- datos ----------
-  var META = JSON.parse(document.getElementById("meta").textContent);
-  var DEPTOS = JSON.parse(document.getElementById("geo-deptos").textContent);
-  var EVENTOS = parseCSV(document.getElementById("datos-eventos").textContent);
-  var LOCS = parseCSV(document.getElementById("datos-localidades").textContent);
-  var FILAS = parseCSV(document.getElementById("datos-anual").textContent);
-  var MENS = parseCSV(document.getElementById("datos-mensual").textContent);
-  var USU = parseCSV(document.getElementById("datos-usuarios").textContent);
-  if (META.simulado) document.getElementById("aviso-simulado").style.display = "block";
-
-  var EV = {}; EVENTOS.forEach(function (e) { EV[e.evento] = e; });
-  var LOC = {}; LOCS.forEach(function (l) { LOC[norm(l.localidad)] = l; });
-  var DEP = {}; DEPTOS.forEach(function (d) { DEP[norm(d.nombre)] = d; });
-
-  var anios = {}, edades = {}, criterios = {}, sinArea = {}, REGS = {};
-  // Fechas como número de día (días desde 1/1/1970, en UTC: sin problemas de horario de verano)
+  // fechas como número de día (UTC)
   function diaDe(y, m, d) { return Math.floor(Date.UTC(y, m - 1, d) / 864e5); }
-  function leerFecha(v) { var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(v == null ? "" : v).trim()); return m ? diaDe(+m[1], +m[2], +m[3]) : NaN; }
+  function leerISO(v) { var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(v || "").trim()); return m ? diaDe(+m[1], +m[2], +m[3]) : NaN; }
   function partes(t) { var d = new Date(t * 864e5); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }; }
   function dos(x) { return ("0" + x).slice(-2); }
-  function iso(t) { var p = partes(t); return p.y + "-" + dos(p.m) + "-" + dos(p.d); }
   function ddmm(t) { var p = partes(t); return dos(p.d) + "/" + dos(p.m) + "/" + p.y; }
-  function leerN(v) { v = v == null ? "" : String(v); return /</.test(v) ? { n: 0, sup: 1 } : { n: +v || 0, sup: 0 }; }
-  function prepN(f) {
-    var e = leerN(f.n_especifico != null ? f.n_especifico : f.n), a = leerN(f.n_ampliado);
-    f.ne = e.n; f.se = e.sup; f.na = a.n; f.sa = a.sup;
-    f.clave = norm(f.area); f.registro = f.registro || "";
-    f.dia = leerFecha(f.fecha); f.anio = isFinite(f.dia) ? partes(f.dia).y : parseInt(f.anio, 10);
-    var conocido = f.nivel === "departamento" ? DEP[f.clave] : LOC[f.clave];
-    if (!conocido) sinArea[f.nivel + ": " + f.area] = 1;
-  }
-  FILAS.forEach(function (f) { prepN(f); if (f.anio) anios[f.anio] = 1; if (f.edad) edades[f.edad] = 1; criterios[f.criterio] = 1; REGS[f.registro] = 1; });
-  FILAS = FILAS.filter(function (f) { return f.anio > 0; });
-  MENS.forEach(function (f) { prepN(f); f.mes = +f.mes; });
-  // Por día si todas las filas traen fecha; si no, por año.
-  var DIARIO = FILAS.length > 0 && FILAS.every(function (f) { return isFinite(f.dia); });
-  var HAY_REG = !!(REGS.policlinica || REGS.egreso);
-
-  // Series por evento|criterio|nivel|área|sexo|edad|registro con los casos ordenados por día y sumas acumuladas.
-  // Con datos por año, cada año queda en su 1 de enero.
-  var GL = (function () {
-    var G = {}, lista = [];
-    function grupo(f) {
-      var k = [f.evento, f.criterio, f.nivel, f.clave, f.sexo, f.edad, f.registro].join("|");
-      if (!G[k]) { G[k] = { evento: f.evento, criterio: f.criterio, nivel: f.nivel, clave: f.clave, area: f.area, sexo: f.sexo, edad: f.edad, registro: f.registro, m: {} }; lista.push(G[k]); }
-      return G[k];
-    }
-    function sumarEn(g, t, ne, na, se, sa) { var x = g.m[t] || (g.m[t] = [0, 0, 0, 0]); x[0] += ne; x[1] += na; x[2] += se; x[3] += sa; }
-    if (DIARIO) FILAS.forEach(function (f) { sumarEn(grupo(f), f.dia, f.ne, f.na, f.se, f.sa); });
-    else if (META.dias_simulados && FILAS.length) {
-      // SOLO PARA LOS DATOS SIMULADOS: reparte cada año en días (con la estacionalidad de la tabla mensual)
-      // para poder probar el período por fecha. Con datos reales nunca se inventan fechas.
-      var semilla = 18122026;
-      var azar = function () { semilla |= 0; semilla = semilla + 0x6D2B79F5 | 0; var t = Math.imul(semilla ^ semilla >>> 15, 1 | semilla);
-        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-      var pesos = {};
-      MENS.forEach(function (f) { var k = [f.nivel, f.clave, f.anio, f.evento, f.registro].join("|");
-        (pesos[k] = pesos[k] || [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])[f.mes - 1] += f.ne + f.na + 0.5; });
-      var plano = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
-      FILAS.forEach(function (f) {
-        var g = grupo(f), w = pesos[[f.nivel, f.clave, f.anio, f.evento, f.registro].join("|")] || plano, tot = 0, ac = [];
-        w.forEach(function (x) { tot += x; ac.push(tot); });
-        function unDia() { var u = azar() * tot, m = 0; while (m < 11 && u >= ac[m]) m++;
-          var largo = new Date(Date.UTC(f.anio, m + 1, 0)).getUTCDate(); return diaDe(f.anio, m + 1, 1 + Math.floor(azar() * largo)); }
-        for (var i = 0; i < f.ne; i++) sumarEn(g, unDia(), 1, 0, 0, 0);
-        for (i = 0; i < f.na; i++) sumarEn(g, unDia(), 0, 1, 0, 0);
-        if (f.se || f.sa) sumarEn(g, diaDe(f.anio, 7, 1), 0, 0, f.se, f.sa);
-      });
-      DIARIO = true;
-    } else FILAS.forEach(function (f) { sumarEn(grupo(f), diaDe(f.anio, 1, 1), f.ne, f.na, f.se, f.sa); });
-    lista.forEach(function (g) {
-      var ts = Object.keys(g.m).map(Number).sort(function (a, b) { return a - b; }), n = ts.length;
-      g.t = new Int32Array(ts); g.mes = new Uint8Array(n);
-      g.cne = new Float64Array(n + 1); g.cna = new Float64Array(n + 1); g.cse = new Float64Array(n + 1); g.csa = new Float64Array(n + 1);
-      ts.forEach(function (t, i) { var x = g.m[t]; g.mes[i] = partes(t).m;
-        g.cne[i + 1] = g.cne[i] + x[0]; g.cna[i + 1] = g.cna[i] + x[1]; g.cse[i + 1] = g.cse[i] + x[2]; g.csa[i + 1] = g.csa[i] + x[3]; });
-      delete g.m;
-    });
-    return lista;
-  })();
-  function desde(arr, x) { var lo = 0, hi = arr.length; while (lo < hi) { var m = (lo + hi) >> 1; if (arr[m] < x) lo = m + 1; else hi = m; } return lo; }
-  // Casos de un grupo entre los días t0 y t1 (inclusive)
-  function sumar(g, t0, t1) { var i = desde(g.t, t0), j = desde(g.t, t1 + 1);
-    return { ne: g.cne[j] - g.cne[i], na: g.cna[j] - g.cna[i], se: g.cse[j] - g.cse[i], sa: g.csa[j] - g.csa[i] }; }
-  var T_MIN = Infinity, T_MAX = -Infinity;
-  GL.forEach(function (g) { if (g.t.length) { T_MIN = Math.min(T_MIN, g.t[0]); T_MAX = Math.max(T_MAX, g.t[g.t.length - 1]); } });
-  // Denominadores por nivel|área|año|sexo|edad: usuarios ASSE o, si no hay, población del censo.
-  // Si el denominador tiene un solo año (por ejemplo el censo 2023), se usa para todos los años.
-  var CENSO = USU.length > 0 && USU[0].usuarios_asse == null && USU[0].poblacion != null;
-  var POB = CENSO ? { corto: "habitantes", ficha: "Habitantes (censo)", anio: "habitantes-año", prom: "Habitantes (prom.)", tabAnio: "Habitantes-año", fuente: "población del censo" }
-                  : { corto: "usuarios ASSE", ficha: "Usuarios ASSE", anio: "usuarios-año ASSE", prom: "Usuarios ASSE (prom.)", tabAnio: "Usuarios-año ASSE", fuente: "usuarios ASSE" };
-  var DEN = {}, ANIOS_DEN = {};
-  USU.forEach(function (u) {
-    var y = parseInt(u.anio, 10); y = y > 0 ? y : "*"; ANIOS_DEN[y] = 1;
-    var k = u.nivel + "|" + norm(u.area) + "|" + y + "|" + u.sexo + "|" + u.edad;
-    DEN[k] = (DEN[k] || 0) + (+(CENSO ? u.poblacion : u.usuarios_asse) || 0); if (u.edad) edades[u.edad] = 1;
-  });
-  var DEN_FIJO = Object.keys(ANIOS_DEN).length === 1 ? Object.keys(ANIOS_DEN)[0] : null;
-  if (!FILAS.length) Object.keys(ANIOS_DEN).forEach(function (y) { if (y !== "*") anios[y] = 1; });
-  function kDen(nivel, clave, y, s, e) { return nivel + "|" + clave + "|" + (DEN_FIJO || y) + "|" + s + "|" + e; }
-  var SEXOS_D = {}, EDADES_D = {};
-  USU.forEach(function (u) { SEXOS_D[u.sexo] = 1; EDADES_D[u.edad] = 1; });
-  function usuarios(nivel, clave, anio, sexo, edad) {
-    var t = 0;
-    Object.keys(SEXOS_D).forEach(function (s) { if (sexo && s !== sexo) return;
-      Object.keys(EDADES_D).forEach(function (e) { if (edad && e !== edad) return;
-        t += DEN[kDen(nivel, clave, anio, s, e)] || 0; }); });
-    return t;
-  }
-  function regOK(f, reg) { return !HAY_REG || f.registro === reg; }
-  function nDe(f) { var amp = $("sel-codigos").value === "ampliado"; return { n: f.ne + (amp ? f.na : 0), sup: f.se + (amp ? f.sa : 0) }; }
-  anios = Object.keys(anios).map(Number).sort();
-  edades = Object.keys(edades).sort(function (a, b) { return parseInt(a) - parseInt(b); });
-
-  // ---------- controles ----------
-  var $ = function (id) { return document.getElementById(id); };
-  var porCont = {};
-  EVENTOS.forEach(function (e) { (porCont[e.contaminante] = porCont[e.contaminante] || []).push(e); });
-  Object.keys(porCont).forEach(function (c) {
-    var g = document.createElement("optgroup"); g.label = c;
-    porCont[c].forEach(function (e) {
-      var o = document.createElement("option"); o.value = e.evento;
-      o.textContent = e.nombre + " (" + e.cie10 + ")"; g.appendChild(o);
-    });
-    $("sel-evento").appendChild(g);
-  });
-  anios.forEach(function (a, i) {
-    [$("sel-desde"), $("sel-hasta")].forEach(function (s) { var o = document.createElement("option"); o.value = a; o.textContent = a; s.appendChild(o); });
-  });
-  $("sel-hasta").value = anios[anios.length - 1];
-  if (DIARIO) {
-    [$("sel-desde"), $("sel-hasta")].forEach(function (s) { s.hidden = true; });
-    $("fecha-desde").value = ddmm(T_MIN); $("fecha-hasta").value = ddmm(T_MAX);
-    [$("fecha-desde"), $("fecha-hasta")].forEach(function (s) {
-      s.hidden = false; s.dataset.dia = leerDMA(s.value);
-      s.addEventListener("input", function (e) {   // agrega las barras mientras se escribe: 15 -> 15/ -> 15/03/
-        if (e.inputType && e.inputType.indexOf("delete") === 0) return;
-        var v = s.value.replace(/\/\//g, "/");
-        if (/^\d{2}$/.test(v) || /^\d{1,2}\/\d{2}$/.test(v)) v += "/";
-        if (v !== s.value) s.value = v;
-      });
-      s.addEventListener("change", function () {
-        var t = leerDMA(s.value);
-        if (!isFinite(t)) { s.classList.add("mala"); return; }
-        t = Math.max(T_MIN, Math.min(T_MAX, t)); s.classList.remove("mala"); s.dataset.dia = t; s.value = ddmm(t);
-      });
-    });
-  }
-  // Fecha escrita como día/mes/año (también acepta - o . y año de 2 cifras)
+  function iso(t) { var p = partes(t); return p.y + "-" + dos(p.m) + "-" + dos(p.d); }
   function leerDMA(v) {
     var m = /^\s*(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})\s*$/.exec(String(v || "")); if (!m) return NaN;
     var y = +m[3] < 100 ? 2000 + +m[3] : +m[3], t = diaDe(y, +m[2], +m[1]), p = partes(t);
     return p.y === y && p.m === +m[2] && p.d === +m[1] ? t : NaN;
   }
-  // Período elegido, en días (con datos por año: del 1/1 del primer año al 31/12 del último)
-  function periodo() {
-    var a, b;
-    if (DIARIO) {
-      a = +$("fecha-desde").dataset.dia; b = +$("fecha-hasta").dataset.dia;   // última fecha válida escrita
-      if (!isFinite(a)) a = T_MIN; if (!isFinite(b)) b = T_MAX; if (a > b) { var t = a; a = b; b = t; }
-      a = Math.max(a, T_MIN); b = Math.min(b, T_MAX); if (a > b) b = a;
-      return { t0: a, t1: b, y0: partes(a).y, y1: partes(b).y, txt: a === b ? ddmm(a) : ddmm(a) + " al " + ddmm(b), ini: iso(a), fin: iso(b) };
-    }
-    var d0 = +$("sel-desde").value, d1 = +$("sel-hasta").value; if (d0 > d1) { var u = d0; d0 = d1; d1 = u; }
-    return { t0: diaDe(d0, 1, 1), t1: diaDe(d1, 12, 31), y0: d0, y1: d1, txt: d0 === d1 ? String(d0) : d0 + "–" + d1, ini: String(d0), fin: String(d1) };
-  }
-  // Parte de cada año que cae dentro del período (1 = el año completo)
-  function fracciones(P) {
-    var out = [];
-    for (var y = P.y0; y <= P.y1; y++) { var i = diaDe(y, 1, 1), f = diaDe(y, 12, 31);
-      out.push([y, (Math.min(f, P.t1) - Math.max(i, P.t0) + 1) / (f - i + 1)]); }
-    return out;
-  }
-  if (CENSO) { $("aviso-censo").style.display = "block"; $("opt-tasa").textContent = "Tasa cruda por 10.000 habitantes"; }
-  if (!LOCS.some(function (l) { return l.estado && l.estado !== "seleccionada"; })) $("chk-duda").parentNode.style.display = "none";
-  var oe = document.createElement("option"); oe.value = ""; oe.textContent = "Todas"; $("sel-edad").appendChild(oe);
-  edades.forEach(function (e) { var o = document.createElement("option"); o.value = e; o.textContent = e + " años"; $("sel-edad").appendChild(o); });
-  Array.prototype.forEach.call($("sel-criterio").options, function (o) { if (!criterios[o.value]) o.disabled = true; });
-  if (!criterios[$("sel-criterio").value]) $("sel-criterio").value = Object.keys(criterios)[0];
-  if (META.evento_inicial && EV[META.evento_inicial]) $("sel-evento").value = META.evento_inicial;
-  function ajustarRegistro() {
-    if (!HAY_REG) { $("sel-registro").disabled = true; return; }
-    var e = EV[$("sel-evento").value], r = e && e.registro ? norm(e.registro) : "";
-    var cons = !r || r.indexOf("CONSULTA") >= 0, egr = !r || r.indexOf("EGRESO") >= 0;
-    Array.prototype.forEach.call($("sel-registro").options, function (o) { o.disabled = o.value === "egreso" ? !egr : !cons; });
-    if ($("sel-registro").selectedOptions[0].disabled) $("sel-registro").value = cons ? "policlinica" : "egreso";
-  }
-  ajustarRegistro();
-  $("sel-evento").addEventListener("change", ajustarRegistro);
 
-  // ---------- proyección ----------
-  var W = 1000, H = 760, X0 = 40, Y0 = 92, MW = 560, MH = 600;
-  var lonMin = 1e9, lonMax = -1e9, latMin = 1e9, latMax = -1e9;
-  DEPTOS.forEach(function (d) { d.poligonos.forEach(function (p) { p[0].forEach(function (q) {
-    lonMin = Math.min(lonMin, q[0]); lonMax = Math.max(lonMax, q[0]); latMin = Math.min(latMin, q[1]); latMax = Math.max(latMax, q[1]); }); }); });
-  var kx = Math.cos((latMin + latMax) / 2 * Math.PI / 180);
-  var esc = Math.min(MW / ((lonMax - lonMin) * kx), MH / (latMax - latMin));
-  function proy(lon, lat) { return [X0 + (lon - lonMin) * kx * esc, Y0 + (latMax - lat) * esc]; }
-  DEPTOS.forEach(function (d) {
-    d.path = d.poligonos.map(function (p) { return p.map(function (r) {
-      return "M" + r.map(function (q) { var xy = proy(q[0], q[1]); return xy[0].toFixed(1) + "," + xy[1].toFixed(1); }).join("L") + "Z"; }).join(""); }).join("");
-    d.lab = proy(d.etiqueta[0], d.etiqueta[1]);
+  // ---------- códigos CIE-10 ----------
+  // Regla del pedido: una categoría de 3 caracteres o un rango incluye todas sus subcategorías;
+  // un código de 4 caracteres incluye solo esa subcategoría.
+  function codigo(v) { var m = /([A-Z])\s*(\d{2})(?:\s*\.?\s*([0-9A-Z]))?/.exec(String(v || "").toUpperCase()); return m ? m[1] + m[2] + (m[3] || "") : ""; }
+  function regla(spec) {
+    return String(spec || "").split(/[;,]/).map(function (t) { return t.trim().toUpperCase().replace(/–|—/g, "-"); }).filter(Boolean).map(function (t) {
+      var r = /^([A-Z]\d{2})\s*-\s*([A-Z]\d{2})$/.exec(t);
+      if (r) return { a: r[1], b: r[2] };
+      var c = codigo(t); return c.length > 3 ? { sub: c } : { a: c, b: c };
+    });
+  }
+  function coincide(cod, reglas) {
+    if (!cod || cod === "?") return false;
+    var c3 = cod.slice(0, 3), c4 = cod.slice(0, 4);
+    for (var i = 0; i < reglas.length; i++) { var r = reglas[i]; if (r.sub ? c4 === r.sub : (c3 >= r.a && c3 <= r.b)) return true; }
+    return false;
+  }
+
+  // ---------- datos ----------
+  var META = JSON.parse($("meta").textContent);
+  var DEPTOS = JSON.parse($("geo-deptos").textContent);
+  var EVENTOS = parseCSV($("datos-eventos").textContent);
+  var LOCS = parseCSV($("datos-localidades").textContent);
+  var CONS = parseCSV($("datos-consultas").textContent);
+  var EGR = parseCSV($("datos-egresos").textContent);
+  var USU = parseCSV($("datos-usuarios").textContent);
+  if (META.simulado) $("aviso-simulado").style.display = "block";
+
+  var LOCIDX = {};
+  LOCS.forEach(function (l, i) { l.i = i; [l.localidad].concat(String(l.alias || "").split(";")).forEach(function (n) { if (n.trim()) LOCIDX[norm(n)] = i; }); });
+  var NL = LOCS.length;
+  EVENTOS.forEach(function (e) { e.rp = regla(e.cie10); e.rc = regla(e.cie10_complementarios); });
+  var EV = {}; EVENTOS.forEach(function (e) { EV[e.evento] = e; });
+
+  var GRUPOS = [[0, 4, "0-4"], [5, 14, "5-14"], [15, 44, "15-44"], [45, 64, "45-64"], [65, 200, "65+"]];
+  function grupoDe(edad) { for (var i = 0; i < GRUPOS.length; i++) if (edad >= GRUPOS[i][0] && edad <= GRUPOS[i][1]) return i; return -1; }
+  var NG = GRUPOS.length, SEXOS = ["F", "M"];
+
+  // Registros: R[k] = {t, y, m, g, s, li, tipo, u, est, fall, sinCod, cods}
+  var R = [], sinLoc = {}, sinId = 0, sigId = 1e9;
+  function agregar(o, tipo, fecha, ing, dx, extra) {
+    var li = LOCIDX[norm(o.localidad)]; if (li == null) { sinLoc[o.localidad || "(vacía)"] = (sinLoc[o.localidad || "(vacía)"] || 0) + 1; return; }
+    var t = leerISO(fecha); if (!isFinite(t)) return;
+    var edad = parseInt(o.edad, 10), s = o.sexo === "F" || o.sexo === "M" ? o.sexo : "";
+    var u = o.u !== "" && o.u != null ? +o.u : (sinId++, sigId++);
+    var p = partes(t), ti = leerISO(ing);
+    R.push({ t: t, y: p.y, m: p.m, g: isFinite(edad) ? grupoDe(edad) : -1, s: s, li: li, tipo: tipo, u: u,
+      est: isFinite(ti) ? t - ti : NaN, fall: o.cond === "fallecido", sinCod: dx === "?" || dx === "", dx: dx, extra: extra });
+  }
+  CONS.forEach(function (o) { agregar(o, o.tipo === "U" ? "U" : "NU", o.fecha, "", o.dx, o.motivo ? [o.motivo] : []); });
+  EGR.forEach(function (o) { agregar(o, "E", o.egreso || o.ingreso, o.ingreso, o.dx, o.sec ? o.sec.split(" ") : []); });
+  R.sort(function (a, b) { return a.t - b.t; });
+  var N = R.length;
+  var POR_TIPO = { NU: [], U: [], E: [] }; R.forEach(function (r, k) { POR_TIPO[r.tipo].push(k); });
+  var HAY_ID = sinId < N;
+
+  // Máscara por evento y registro: 1 = diagnóstico (principal) con código principal; 2 = con código complementario;
+  // 4 = motivo de consulta o diagnóstico secundario con código principal; 8 = ídem con complementario.
+  var MASK = {};
+  EVENTOS.forEach(function (e) {
+    var m = new Uint8Array(N);
+    R.forEach(function (r, k) {
+      var x = 0;
+      if (coincide(r.dx, e.rp)) x |= 1; else if (coincide(r.dx, e.rc)) x |= 2;
+      for (var j = 0; j < r.extra.length; j++) { if (coincide(r.extra[j], e.rp)) x |= 4; else if (coincide(r.extra[j], e.rc)) x |= 8; }
+      m[k] = x;
+    });
+    MASK[e.evento] = m;
   });
 
-  // ---------- cálculo ----------
-  // IC95% de un conteo de Poisson (aproximación de Byar)
+  // Denominador: usuarios ASSE por localidad, sexo, grupo de edad y mes (los datos pueden venir por mes o por año).
+  var MESES0 = Infinity, MESES1 = -Infinity, DENOM_MENSUAL = false, DENOM_EDAD_SIMPLE = true, DENOM_AVISO = {};
+  USU.forEach(function (u) { var y = +u.anio; if (y > 0) { MESES0 = Math.min(MESES0, y * 12); MESES1 = Math.max(MESES1, y * 12 + 11); } });
+  R.forEach(function (r) { MESES0 = Math.min(MESES0, r.y * 12 + r.m - 1); MESES1 = Math.max(MESES1, r.y * 12 + r.m - 1); });
+  if (!isFinite(MESES0)) { MESES0 = 2015 * 12; MESES1 = MESES0 + 11; }
+  var NM = MESES1 - MESES0 + 1;
+  var DEN = []; for (var li0 = 0; li0 < NL; li0++) { DEN.push({}); SEXOS.forEach(function (s) { DEN[li0][s] = []; for (var g = 0; g < NG; g++) DEN[li0][s].push(new Float64Array(NM)); }); }
+  USU.forEach(function (u) {
+    var li = LOCIDX[norm(u.localidad)], y = +u.anio, s = u.sexo; if (li == null || !(y > 0) || !DEN[li][s]) return;
+    var ed = String(u.edad), m = /^(\d+)\s*-\s*(\d+)$/.exec(ed), g;
+    if (/^\d+$/.test(ed)) g = grupoDe(+ed);
+    else { DENOM_EDAD_SIMPLE = false; var lo = m ? +m[1] : parseInt(ed, 10), hi = m ? +m[2] : 200; g = grupoDe(lo); if (g >= 0 && hi > GRUPOS[g][1] && hi < 200) DENOM_AVISO[ed] = 1; }
+    if (g < 0) return;
+    var vals = String(u.usuarios).split(" ");
+    if (vals.length === 12) DENOM_MENSUAL = true;
+    for (var mes = 0; mes < 12; mes++) {
+      var v = vals.length === 12 ? +vals[mes] : +vals[0], k = y * 12 + mes - MESES0;
+      if (k >= 0 && k < NM && isFinite(v)) DEN[li][s][g][k] += v;
+    }
+  });
+  // usuarios-año de cada mes del período [t0, t1]
+  function pesosMes(t0, t1) {
+    var w = new Float64Array(NM);
+    for (var k = 0; k < NM; k++) {
+      var y = Math.floor((MESES0 + k) / 12), m = (MESES0 + k) % 12 + 1, a = diaDe(y, m, 1), b = diaDe(m === 12 ? y + 1 : y, m === 12 ? 1 : m + 1, 1) - 1;
+      var d = Math.min(b, t1) - Math.max(a, t0) + 1; w[k] = d > 0 ? d / 365.25 : 0;
+    }
+    return w;
+  }
+  function personaTiempo(li, s, g, w) { var arr = DEN[li][s][g], t = 0; for (var k = 0; k < NM; k++) if (w[k]) t += arr[k] * w[k]; return t; }
+
+  var T_MIN = R.length ? R[0].t : diaDe(Math.floor(MESES0 / 12), 1, 1), T_MAX = R.length ? R[N - 1].t : diaDe(Math.floor(MESES1 / 12), 12, 31);
+  var ANIOS = []; for (var yy = partes(T_MIN).y; yy <= partes(T_MAX).y; yy++) ANIOS.push(yy);
+
+  // ---------- indicadores ----------
+  var IND = {
+    n: { nom: "Número de casos (n)", dec: 0 },
+    tasa: { nom: "Tasa cruda x 10.000 usuarios", dec: 1, ic: true },
+    tasa_est: { nom: "Tasa estandarizada por edad x 10.000", dec: 1, ic: true },
+    rme: { nom: "Razón observados / esperados", dec: 2, ic: true },
+    pct_comp: { nom: "% captado solo por códigos complementarios", dec: 1 },
+    pct_extra: { nom: "% captado solo por motivo de consulta", dec: 1 },
+    rpp: { nom: "Registros por persona", dec: 2 },
+    letal: { nom: "Letalidad hospitalaria (% fallecidos al egreso)", dec: 1, ic: true },
+    estadia: { nom: "Estadía media (días)", dec: 1 }
+  };
+  function indicadoresValidos() {
+    var reg = $("sel-registro").value, e = EV[$("sel-evento").value], l = ["n", "tasa", "tasa_est", "rme"];
+    if (e && e.cie10_complementarios && $("sel-codigos").value === "pc") l.push("pct_comp");
+    if ($("sel-donde").value === "2") l.push("pct_extra");
+    if (HAY_ID) l.push("rpp");
+    if (reg === "E") l.push("letal", "estadia");
+    return l;
+  }
   function icPois(o) {
     if (!(o >= 0)) return [NaN, NaN];
     var z = 1.959964, o1 = o + 1;
-    var lo = o === 0 ? 0 : o * Math.pow(1 - 1 / (9 * o) - z / (3 * Math.sqrt(o)), 3);
-    var hi = o1 * Math.pow(1 - 1 / (9 * o1) + z / (3 * Math.sqrt(o1)), 3);
-    return [lo, hi];
+    return [o === 0 ? 0 : o * Math.pow(1 - 1 / (9 * o) - z / (3 * Math.sqrt(o)), 3), o1 * Math.pow(1 - 1 / (9 * o1) + z / (3 * Math.sqrt(o1)), 3)];
+  }
+  function icWilson(x, n) {
+    if (!(n > 0)) return [NaN, NaN];
+    var z = 1.959964, p = x / n, d = 1 + z * z / n, c = p + z * z / (2 * n), r = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n));
+    return [Math.max(0, (c - r) / d) * 100, Math.min(1, (c + r) / d) * 100];
+  }
+
+  // ---------- controles ----------
+  var porCont = {};
+  EVENTOS.forEach(function (e) { (porCont[e.contaminante] = porCont[e.contaminante] || []).push(e); });
+  Object.keys(porCont).forEach(function (c) {
+    var og = document.createElement("optgroup"); og.label = c;
+    porCont[c].forEach(function (e) { var o = document.createElement("option"); o.value = e.evento; o.textContent = e.nombre + " (" + e.cie10 + ")"; og.appendChild(o); });
+    $("sel-evento").appendChild(og);
+  });
+  if (META.evento_inicial && EV[META.evento_inicial]) $("sel-evento").value = META.evento_inicial;
+  [["", "Todas"]].concat(GRUPOS.map(function (g, i) { return [String(i), g[2] + " años"]; })).forEach(function (x) {
+    var o = document.createElement("option"); o.value = x[0]; o.textContent = x[1]; $("sel-edad").appendChild(o); });
+  if (!HAY_ID) { $("sel-unidad").value = "epi"; $("sel-unidad").options[1].disabled = true; }
+  function ajustarControles() {
+    var reg = $("sel-registro").value, e = EV[$("sel-evento").value], d = $("sel-donde");
+    d.options[0].textContent = reg === "E" ? "Diagnóstico principal de egreso" : "Diagnóstico";
+    d.options[1].textContent = reg === "E" ? "Principal o secundarios" : "Diagnóstico o motivo de consulta";
+    $("sel-codigos").options[1].disabled = !(e && e.cie10_complementarios);
+    if (!(e && e.cie10_complementarios)) $("sel-codigos").value = "p";
+    var ant = $("sel-ind").value, val = indicadoresValidos(); $("sel-ind").innerHTML = "";
+    val.forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = nombreInd(k); $("sel-ind").appendChild(o); });
+    $("sel-ind").value = val.indexOf(ant) >= 0 ? ant : "tasa";
+  }
+  function nombreInd(k) {
+    if (k === "pct_extra") return $("sel-registro").value === "E" ? "% captado solo por diagnóstico secundario" : "% captado solo por motivo de consulta";
+    if (k === "tasa") return $("sel-unidad").value === "per" ? "Tasa cruda x 10.000 usuarios (personas)" : "Tasa cruda x 10.000 usuarios-año";
+    return IND[k].nom;
+  }
+  $("fecha-desde").value = ddmm(T_MIN); $("fecha-hasta").value = ddmm(T_MAX);
+  [$("fecha-desde"), $("fecha-hasta")].forEach(function (s) {
+    s.dataset.dia = leerDMA(s.value);
+    s.addEventListener("input", function (e) {
+      if (e.inputType && e.inputType.indexOf("delete") === 0) return;
+      var v = s.value.replace(/\/\//g, "/");
+      if (/^\d{2}$/.test(v) || /^\d{1,2}\/\d{2}$/.test(v)) v += "/";
+      if (v !== s.value) s.value = v;
+    });
+    s.addEventListener("change", function () {
+      var t = leerDMA(s.value);
+      if (!isFinite(t)) { s.classList.add("mala"); return; }
+      t = Math.max(T_MIN, Math.min(T_MAX, t)); s.classList.remove("mala"); s.dataset.dia = t; s.value = ddmm(t);
+    });
+  });
+  function periodo() {
+    var a = +$("fecha-desde").dataset.dia, b = +$("fecha-hasta").dataset.dia;
+    if (!isFinite(a)) a = T_MIN; if (!isFinite(b)) b = T_MAX; if (a > b) { var t = a; a = b; b = t; }
+    return { t0: a, t1: b, txt: a === b ? ddmm(a) : ddmm(a) + " al " + ddmm(b), anios: (b - a + 1) / 365.25 };
+  }
+  ajustarControles();
+
+  // ---------- cálculo ----------
+  function opciones() {
+    var cod = $("sel-codigos").value, donde = $("sel-donde").value;
+    var wantP = donde === "2" ? 5 : 1, wantAll = cod === "pc" ? (donde === "2" ? 15 : 3) : wantP, wantDx = cod === "pc" ? 3 : 1;
+    return { ev: $("sel-evento").value, reg: $("sel-registro").value, cod: cod, donde: donde, unidad: $("sel-unidad").value,
+      sexo: $("sel-sexo").value, edad: $("sel-edad").value === "" ? -1 : +$("sel-edad").value, P: periodo(), wantP: wantP, wantAll: wantAll, wantDx: wantDx };
+  }
+  // Recorre los registros que cumplen la selección (sin filtrar por localidad)
+  function recorrer(o, t0, t1, fn) {
+    var mask = MASK[o.ev], idx = POR_TIPO[o.reg]; if (!mask) return;
+    for (var j = 0; j < idx.length; j++) {
+      var k = idx[j], r = R[k], m = mask[k];
+      if (!(m & o.wantAll) || r.t < t0 || r.t > t1) continue;
+      if (o.sexo && r.s !== o.sexo) continue; if (o.edad >= 0 && r.g !== o.edad) continue;
+      fn(r, m);
+    }
+  }
+  function nuevaArea(nombre, li) { return { nombre: nombre, li: li, epi: 0, per: 0, ids: {}, nsE: {}, nsP: {}, soloComp: 0, soloExtra: 0, fall: 0, sumEst: 0, nEst: 0, ds: {} }; }
+  function sumarRegistro(a, r, m, o) {
+    var k = r.s + "|" + r.g;
+    a.epi++; a.nsE[k] = (a.nsE[k] || 0) + 1;
+    if (!a.ids[r.u]) { a.ids[r.u] = 1; a.per++; a.nsP[k] = (a.nsP[k] || 0) + 1; }   // estrato de la persona: el de su primer registro
+    if (!(m & o.wantP)) a.soloComp++;                 // solo por código complementario
+    if (!(m & o.wantDx)) a.soloExtra++;
+    if (r.tipo === "E") { if (r.fall) a.fall++; if (isFinite(r.est)) { a.sumEst += r.est; a.nEst++; } }
   }
   function calcular() {
-    var ev = $("sel-evento").value, crit = $("sel-criterio").value, P = periodo(), FR = fracciones(P), sumFr = 0;
-    FR.forEach(function (x) { sumFr += x[1]; });
-    var sexo = $("sel-sexo").value, edad = $("sel-edad").value, duda = $("chk-duda").checked, reg = $("sel-registro").value;
-    var personas = (EV[ev] && EV[ev].tipo_conteo === "personas");
-    var hayAmp = !!(EV[ev] && EV[ev].cie10_ampliados);
-    var SX = Object.keys(SEXOS_D).filter(function (s) { return !sexo || s === sexo; });
-    var ED = Object.keys(EDADES_D).filter(function (e) { return !edad || e === edad; });
-    var areas = {};
-    function area(nivel, clave, nombre) { var k = nivel + "|" + clave;
-      return areas[k] || (areas[k] = { nivel: nivel, clave: clave, nombre: nombre, n: 0, sup: 0, nEsp: 0, nAmp: 0, ns: {}, ds: {} }); }
-    // todas las áreas con denominador aparecen, aunque tengan n = 0
-    USU.forEach(function (u) { area(u.nivel, norm(u.area), u.area); });
-    GL.forEach(function (g) {
-      if (g.evento !== ev || g.criterio !== crit) return;
-      if (sexo && g.sexo !== sexo) return; if (edad && g.edad !== edad) return; if (!regOK(g, reg)) return;
-      var c = sumar(g, P.t0, P.t1); if (!(c.ne || c.na || c.se || c.sa)) return;
-      var a = area(g.nivel, g.clave, g.area), x = nDe(c);
-      a.n += x.n; a.sup += x.sup; a.nEsp += c.ne; a.nAmp += c.na;
-      var k = g.sexo + "|" + g.edad; a.ns[k] = (a.ns[k] || 0) + x.n;
-    });
-    var lista = Object.keys(areas).map(function (k) {
-      var a = areas[k], suma = 0;
-      SX.forEach(function (s) { ED.forEach(function (e) {
-        var d = 0; FR.forEach(function (x) { d += (DEN[kDen(a.nivel, a.clave, x[0], s, e)] || 0) * x[1]; });
-        if (personas) d /= sumFr;
-        a.ds[s + "|" + e] = d; suma += d; }); });
-      a.den = suma;
-      a.tasa = a.den > 0 ? a.n / a.den * 10000 : NaN;
-      var ic = icPois(a.n); a.tasaIC = a.den > 0 ? [ic[0] / a.den * 10000, ic[1] / a.den * 10000] : [NaN, NaN];
-      a.pct = hayAmp && (a.nEsp + a.nAmp) > 0 ? a.nAmp / (a.nEsp + a.nAmp) * 100 : NaN;
-      if (a.nivel === "departamento") { var dd = DEP[a.clave]; if (dd) a.nombre = dd.nombre; }
-      else { var l = LOC[a.clave]; a.loc = l; if (l) a.nombre = l.localidad; }
-      return a;
-    }).filter(function (a) { return !(a.nivel === "localidad" && a.loc && a.loc.estado !== "seleccionada" && !duda); });
-    // Referencia = todo el país (suma de departamentos; si no hay departamentos, suma de localidades)
-    var refNivel = lista.some(function (a) { return a.nivel === "departamento" && a.den > 0; }) ? "departamento" : "localidad";
-    var refN = {}, refD = {}, pesoE = {}, Wtot = 0;
-    lista.forEach(function (a) { if (a.nivel !== refNivel) return;
-      Object.keys(a.ds).forEach(function (k) { refD[k] = (refD[k] || 0) + a.ds[k]; var e = k.split("|")[1]; pesoE[e] = (pesoE[e] || 0) + a.ds[k]; });
-      Object.keys(a.ns).forEach(function (k) { refN[k] = (refN[k] || 0) + a.ns[k]; }); });
-    ED.forEach(function (e) { Wtot += pesoE[e] || 0; });
-    lista.forEach(function (a) {
-      // Tasa estandarizada por edad (método directo; estándar: denominador de todo el país en el período)
+    var o = opciones(), P = o.P, w = pesosMes(P.t0, P.t1), per = o.unidad === "per";
+    var areas = LOCS.map(function (l, i) { return nuevaArea(l.localidad, i); }), tot = nuevaArea("Conjunto de las localidades", -1);
+    recorrer(o, P.t0, P.t1, function (r, m) { sumarRegistro(areas[r.li], r, m, o); sumarRegistro(tot, r, m, o); });
+    var SX = SEXOS.filter(function (s) { return !o.sexo || s === o.sexo; });
+    var GS = []; for (var g = 0; g < NG; g++) if (o.edad < 0 || g === o.edad) GS.push(g);
+    areas.forEach(function (a) { SX.forEach(function (s) { GS.forEach(function (g) {
+      var d = personaTiempo(a.li, s, g, w); if (per) d /= P.anios; a.ds[s + "|" + g] = d; tot.ds[s + "|" + g] = (tot.ds[s + "|" + g] || 0) + d; }); }); });
+    var todas = areas.concat([tot]);
+    // referencia (conjunto) por estrato y pesos de edad del estándar
+    var refN = per ? tot.nsP : tot.nsE, pesoG = {}, Wtot = 0;
+    Object.keys(tot.ds).forEach(function (k) { var g = k.split("|")[1]; pesoG[g] = (pesoG[g] || 0) + tot.ds[k]; });
+    GS.forEach(function (g) { Wtot += pesoG[g] || 0; });
+    todas.forEach(function (a) {
+      var ns = per ? a.nsP : a.nsE; a.n = per ? a.per : a.epi; a.den = 0;
+      Object.keys(a.ds).forEach(function (k) { a.den += a.ds[k]; });
+      a.tasa = a.den > 0 ? a.n / a.den * 1e4 : NaN;
+      var ic = icPois(a.n); a.tasaIC = a.den > 0 ? [ic[0] / a.den * 1e4, ic[1] / a.den * 1e4] : [NaN, NaN];
+      // estandarización directa por edad (estándar: usuarios del conjunto de las localidades en el período)
       var W = 0, dsr = 0, v = 0, O = 0;
-      ED.forEach(function (e) {
-        var ne = 0, de = 0; SX.forEach(function (s) { ne += a.ns[s + "|" + e] || 0; de += a.ds[s + "|" + e] || 0; });
-        var w = pesoE[e] || 0; if (!(w > 0) || !(de > 0)) return;
-        W += w; dsr += w * ne / de; v += w * w * ne / (de * de); O += ne; });
-      a.est = W > 0 && Math.abs(W - Wtot) <= 1e-9 * Wtot ? dsr / W * 10000 : NaN;   // solo si hay denominador en todos los grupos de edad
-      if (isFinite(a.est) && O > 0) { var io = icPois(O), f = Math.sqrt(v / (W * W) * 1e8 / O);
-        a.estIC = [Math.max(0, a.est + f * (io[0] - O)), a.est + f * (io[1] - O)]; }   // método de Dobson
+      GS.forEach(function (g) {
+        var ne = 0, de = 0; SX.forEach(function (s) { ne += ns[s + "|" + g] || 0; de += a.ds[s + "|" + g] || 0; });
+        var wg = pesoG[g] || 0; if (!(wg > 0) || !(de > 0)) return;
+        W += wg; dsr += wg * ne / de; v += wg * wg * ne / (de * de); O += ne; });
+      a.est = W > 0 && Math.abs(W - Wtot) <= 1e-9 * Wtot ? dsr / W * 1e4 : NaN;
+      if (isFinite(a.est) && O > 0) { var io = icPois(O), f = Math.sqrt(v / (W * W) * 1e8 / O); a.estIC = [Math.max(0, a.est + f * (io[0] - O)), a.est + f * (io[1] - O)]; }
       else a.estIC = isFinite(a.est) ? [0, NaN] : [NaN, NaN];
-      // Razón observados / esperados (estandarización indirecta por edad y sexo)
-      var E = 0, Ob = 0, okE = true;
-      Object.keys(a.ds).forEach(function (k) { var d = a.ds[k]; Ob += a.ns[k] || 0; if (!(d > 0)) return;
-        if (!(refD[k] > 0)) { okE = false; return; } E += (refN[k] || 0) / refD[k] * d; });
-      a.esp = okE && E > 0 ? E : NaN; a.obs = Ob;
-      a.rme = a.esp > 0 ? Ob / a.esp : NaN;
-      var ir = icPois(Ob); a.rmeIC = a.esp > 0 ? [ir[0] / a.esp, ir[1] / a.esp] : [NaN, NaN];
+      // observados / esperados (estandarización indirecta por sexo y edad; referencia: el conjunto)
+      var E = 0, ok = true;
+      Object.keys(a.ds).forEach(function (k) { var d = a.ds[k]; if (!(d > 0)) return; if (!(tot.ds[k] > 0)) { ok = false; return; } E += (refN[k] || 0) / tot.ds[k] * d; });
+      a.esp = ok && E > 0 ? E : NaN; a.rme = a.esp > 0 ? a.n / a.esp : NaN;
+      var ir = icPois(a.n); a.rmeIC = a.esp > 0 ? [ir[0] / a.esp, ir[1] / a.esp] : [NaN, NaN];
+      a.pct_comp = a.epi > 0 ? a.soloComp / a.epi * 100 : NaN;
+      a.pct_extra = a.epi > 0 ? a.soloExtra / a.epi * 100 : NaN;
+      a.rpp = a.per > 0 ? a.epi / a.per : NaN;
+      a.letal = a.epi > 0 ? a.fall / a.epi * 100 : NaN; a.letalIC = icWilson(a.fall, a.epi);
+      a.estadia = a.nEst > 0 ? a.sumEst / a.nEst : NaN;
+      a.loc = a.li >= 0 ? LOCS[a.li] : null;
     });
-    return { lista: lista, personas: personas, ev: EV[ev], P: P, d0: P.y0, d1: P.y1, crit: crit, sexo: sexo, edad: edad, reg: reg, cod: $("sel-codigos").value, hayAmp: hayAmp };
+    return { o: o, areas: areas, tot: tot, ev: EV[o.ev], per: per };
   }
-  var IND = {
-    n: { ley: "n", dec: 0 }, tasa: { ley: "x 10.000", dec: 1 }, tasa_est: { ley: "x 10.000 (estand.)", dec: 1 },
-    rme: { ley: "Observados / esperados", dec: 2 }, pct_amp: { ley: "% solo por ampliados", dec: 1 }
-  };
   function oculto(a) { return $("chk-cinco").checked && a.n > 0 && a.n < 5; }
+  function valor(a, ind) { if (oculto(a) && ind !== "n") return NaN; return { n: a.n, tasa: a.tasa, tasa_est: a.est, rme: a.rme, pct_comp: a.pct_comp, pct_extra: a.pct_extra, rpp: a.rpp, letal: a.letal, estadia: a.estadia }[ind]; }
+  function icDe(a, ind) { return { tasa: a.tasaIC, tasa_est: a.estIC, rme: a.rmeIC, letal: a.letalIC }[ind] || [NaN, NaN]; }
+  function textoN(a) { return oculto(a) ? "<5" : fmt(a.n, 0); }
   function textoIC(x, d) { return isFinite(x[0]) && isFinite(x[1]) ? fmt(x[0], d) + "–" + fmt(x[1], d) : "–"; }
-
-  function textoN(a) {
-    var cinco = $("chk-cinco").checked;
-    if (a.sup && a.n === 0) return "<5";
-    if (cinco && a.n > 0 && a.n < 5) return "<5";
-    return fmt(a.n, 0) + (a.sup ? "*" : "");
+  function textoVal(a, ind) {
+    if (ind === "n") return textoN(a);
+    var v = valor(a, ind); return isFinite(v) ? fmt(v, IND[ind].dec) + (/^pct|letal/.test(ind) ? "%" : "") : "–";
   }
-  function valor(a, ind) {
-    if (oculto(a)) return NaN;
-    return { n: a.n, tasa: a.tasa, tasa_est: a.est, rme: a.rme, pct_amp: a.pct }[ind];
+  var REG_TXT = { NU: "consultas no urgentes (HCEA)", U: "consultas urgentes (GEO)", E: "egresos hospitalarios" };
+  function unidadTxt(r) { return r.per ? "personas" : (r.o.reg === "E" ? "egresos" : "consultas"); }
+  function denTxt(r) { return r.per ? "usuarios ASSE (promedio del período)" : "usuarios-año ASSE"; }
+  function descripcion(r) {
+    var o = r.o;
+    return REG_TXT[o.reg] + " · " + (o.cod === "pc" ? "códigos principales + complementarios" : "solo códigos principales") +
+      " · en " + (o.donde === "2" ? (o.reg === "E" ? "diagnóstico principal o secundarios" : "diagnóstico o motivo de consulta") : (o.reg === "E" ? "diagnóstico principal" : "diagnóstico")) +
+      (o.sexo ? " · sexo " + o.sexo : "") + (o.edad >= 0 ? " · " + GRUPOS[o.edad][2] + " años" : "");
   }
 
-  // ---------- dibujo ----------
-  var svg = $("mapa"), tip = $("tip"), ultimo = null;
+  // ---------- mapa ----------
+  var W = 1000, H = 720, X0 = 30, Y0 = 96, MW = 560, MH = 590;
+  var lonMin = 1e9, lonMax = -1e9, latMin = 1e9, latMax = -1e9;
+  DEPTOS.forEach(function (d) { d.poligonos.forEach(function (p) { p[0].forEach(function (q) {
+    lonMin = Math.min(lonMin, q[0]); lonMax = Math.max(lonMax, q[0]); latMin = Math.min(latMin, q[1]); latMax = Math.max(latMax, q[1]); }); }); });
+  var kx = Math.cos((latMin + latMax) / 2 * Math.PI / 180), escala = Math.min(MW / ((lonMax - lonMin) * kx), MH / (latMax - latMin));
+  function proy(lon, lat) { return [X0 + (lon - lonMin) * kx * escala, Y0 + (latMax - lat) * escala]; }
+  DEPTOS.forEach(function (d) {
+    d.path = d.poligonos.map(function (p) { return p.map(function (ring) {
+      return "M" + ring.map(function (q) { var xy = proy(q[0], q[1]); return xy[0].toFixed(1) + "," + xy[1].toFixed(1); }).join("L") + "Z"; }).join(""); }).join("");
+    d.lab = proy(d.etiqueta[0], d.etiqueta[1]);
+  });
+  var svg = $("mapa"), tip = $("tip"), ULT = null, SEL = -1;
   svg.setAttribute("viewBox", "0 0 " + W + " " + H);
   function mostrarTip(ev, html) { tip.innerHTML = html; tip.style.display = "block"; tip.style.left = (ev.clientX + 14) + "px"; tip.style.top = (ev.clientY + 10) + "px"; }
   function ocultarTip() { tip.style.display = "none"; }
-  function fichaHTML(a, r) {
-    var unidad = r.personas ? "personas por 10.000 " + POB.corto + " (promedio del período)" : "registros por 10.000 " + POB.anio;
-    return "<b>" + a.nombre + "</b>" + (a.nivel === "localidad" && a.loc ? " (" + a.loc.departamento + (a.loc.estado !== "seleccionada" ? ", en duda" : "") + ")" : "") +
-      "<br>n = " + textoN(a) + (r.personas ? " personas" : " registros") +
-      "<br>" + POB.ficha + ": " + fmt(a.den, 0) + "<br>" + fmt(a.tasa, 1) + " " + unidad +
-      (oculto(a) ? "" :
-        (isFinite(a.tasa) ? " (IC95% " + textoIC(a.tasaIC, 1) + ")" : "") +
-        (isFinite(a.est) ? "<br>Estandarizada por edad: " + fmt(a.est, 1) + " (IC95% " + textoIC(a.estIC, 1) + ")" : "") +
-        (isFinite(a.rme) ? "<br>Observados/esperados: " + fmt(a.rme, 2) + " (IC95% " + textoIC(a.rmeIC, 2) + "; esperados " + fmt(a.esp, 1) + ")" : "") +
-        (isFinite(a.pct) ? "<br>Captado solo por códigos ampliados: " + fmt(a.pct, 1) + "%" : "")) +
-      (a.sup ? "<br><i>* incluye celdas menores a 5 que no se suman</i>" : "") +
-      (a.nivel === "localidad" && a.loc && a.loc.problemas_senalados ? "<br><br><b>Problemas señalados (13/11):</b> " + a.loc.problemas_senalados : "") +
-      (a.nivel === "localidad" && a.loc && a.loc.fuente_coordenada === "aproximada" ? "<br><i>Ubicación aproximada del punto</i>" : "") +
-      "<br><i>Clic para ver la evolución</i>";
+  function ficha(a, r) {
+    var u = unidadTxt(r);
+    return "<b>" + esc(a.nombre) + "</b>" + (a.loc ? " (" + esc(a.loc.departamento) + ")" : "") +
+      "<br>" + u + ": " + textoN(a) + (r.per ? "" : (HAY_ID ? " · personas: " + (oculto(a) ? "<5" : fmt(a.per, 0)) : "")) +
+      "<br>Denominador: " + fmt(a.den, 0) + " " + denTxt(r) +
+      (oculto(a) ? "" : "<br>Tasa: " + fmt(a.tasa, 1) + " x 10.000 (IC95% " + textoIC(a.tasaIC, 1) + ")" +
+        "<br>Estandarizada por edad: " + fmt(a.est, 1) + " (IC95% " + textoIC(a.estIC, 1) + ")" +
+        "<br>Observados/esperados: " + fmt(a.rme, 2) + " (IC95% " + textoIC(a.rmeIC, 2) + ")" +
+        (r.o.reg === "E" ? "<br>Letalidad: " + fmt(a.letal, 1) + "% · estadía media " + fmt(a.estadia, 1) + " días" : "")) +
+      (a.loc && a.loc.problemas_senalados ? "<br><br><b>Problemas señalados (13/11):</b> " + esc(a.loc.problemas_senalados) : "") +
+      (a.loc && a.loc.fuente_coordenada === "aproximada" ? "<br><i>Ubicación aproximada del punto</i>" : "") + "<br><i>Clic para ver el detalle</i>";
   }
-
-  function dibujar() {
-    var r = calcular(), ind = $("sel-ind").value, nivel = $("sel-nivel").value;
-    ultimo = r; while (svg.firstChild) svg.removeChild(svg.firstChild);
-    el("rect", { x: 0, y: 0, width: W, height: H, fill: "#ffffff" }, svg);
-    var faseTxt = r.ev ? r.ev.fase.toUpperCase() : "";
-    var titulo = el("text", { x: 24, y: 40, "font-size": 26, "font-weight": "bold", "font-family": "Helvetica, Arial, sans-serif", fill: "#111" }, svg);
-    titulo.textContent = r.ev ? (r.ev.nombre.toUpperCase() + (norm(r.ev.nombre).indexOf(norm(faseTxt)) >= 0 ? "" : " (" + faseTxt + ")")) : "";
-    var sub = el("text", { x: 24, y: 64, "font-size": 15, "font-family": "Helvetica, Arial, sans-serif", fill: "#333" }, svg);
-    var indTxt = {
-      n: r.personas ? "Frecuencia absoluta de personas únicas con diagnóstico registrado" : "Frecuencia absoluta de registros del diagnóstico",
-      tasa: r.personas ? "Personas únicas con diagnóstico por 10.000 " + POB.corto : "Registros del diagnóstico por 10.000 " + POB.anio,
-      tasa_est: "Tasa estandarizada por edad por 10.000 " + POB.corto + (r.edad ? " (un solo grupo de edad: igual a la cruda)" : ""),
-      rme: "Casos observados / esperados según las tasas del país por edad y sexo",
-      pct_amp: "% de los casos captado solo por códigos ampliados y de síntomas" + (r.hayAmp ? "" : " (este evento no tiene ampliados)")
-    }[ind];
-    sub.textContent = indTxt + " · " + r.P.txt + " · " + (r.crit === "residencia" ? "por residencia" : "por unidad ejecutora") +
-      (r.sexo ? " · sexo " + r.sexo : "") + (r.edad ? " · " + r.edad + " años" : "");
-    var sub2 = el("text", { x: 24, y: 82, "font-size": 13, "font-family": "Helvetica, Arial, sans-serif", fill: "#555" }, svg);
-    var sinAmp = r.ev && !r.ev.cie10_ampliados;
-    sub2.textContent = "Registro: " + textoRegistro(r.reg) +
-      " · Códigos: " + (r.cod === "ampliado" && !sinAmp ? "específico + ampliados y síntomas" : "solo específico" + (sinAmp ? " (no hay ampliados)" : "")) +
-      (r.ev ? " · CIE-10 " + r.ev.cie10 + (r.cod === "ampliado" && r.ev.cie10_ampliados ? " + " + r.ev.cie10_ampliados : "") : "");
-
-    var deps = r.lista.filter(function (a) { return a.nivel === "departamento"; });
-    var locs = r.lista.filter(function (a) { return a.nivel === "localidad"; });
-    var byDep = {}; deps.forEach(function (a) { byDep[a.clave] = a; });
-    var verDep = nivel !== "localidad", verLoc = nivel !== "departamento";
-    var vd = deps.map(function (a) { return valor(a, ind); }).filter(isFinite);
-    var maxD = vd.length ? Math.max.apply(null, vd) : 1;
-    var gD = el("g", {}, svg);
-    DEPTOS.forEach(function (d) {
-      var a = byDep[norm(d.nombre)], v = a ? valor(a, ind) : NaN;
-      var fill = verDep ? colorPlasma(maxD > 0 ? v / maxD : 0) : "#ececf0";
-      var p = el("path", { d: d.path, fill: fill, "class": "depto", stroke: "#ffffff", "stroke-width": 1.1 }, gD);
-      if (a) { p.addEventListener("mousemove", function (e) { mostrarTip(e, fichaHTML(a, r)); }); p.addEventListener("mouseleave", ocultarTip);
-        p.addEventListener("click", function () { SEL = { nivel: a.nivel, clave: a.clave, nombre: a.nombre }; serie(); }); }
+  function leyenda(x, y, max, titulo, dec) {
+    var h = 150;
+    var corte = titulo.length > 26 ? titulo.lastIndexOf(" ", 26) : -1;
+    if (corte > 0) { texto(svg, titulo.slice(0, corte), x, y - 28, { size: 13, bold: true }); texto(svg, titulo.slice(corte + 1), x, y - 12, { size: 13, bold: true }); }
+    else texto(svg, titulo, x, y - 12, { size: 13, bold: true });
+    for (var i = 0; i < 60; i++) el("rect", { x: x, y: y + h - (i + 1) * h / 60, width: 18, height: h / 60 + 0.6, fill: colorPlasma(i / 59) }, svg);
+    [0, 0.5, 1].forEach(function (f) { texto(svg, fmt(max * f, dec), x + 24, y + h - f * h + 4, { size: 12, fill: "#222" }); });
+  }
+  function dibujarMapa(r, ind) {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    el("rect", { x: 0, y: 0, width: W, height: H, fill: "#fff" }, svg);
+    texto(svg, (r.ev ? r.ev.nombre : "").toUpperCase(), 24, 38, { size: 24, bold: true });
+    texto(svg, nombreInd(ind) + " · " + r.o.P.txt + " · por localidad de residencia", 24, 62, { size: 14, fill: "#333" });
+    texto(svg, descripcion(r) + (r.ev ? " · CIE-10 " + r.ev.cie10 + (r.o.cod === "pc" && r.ev.cie10_complementarios ? " + " + r.ev.cie10_complementarios : "") : ""), 24, 81, { size: 12, fill: "#555" });
+    var g = el("g", {}, svg);
+    DEPTOS.forEach(function (d) { el("path", { d: d.path, fill: "#ececf0", stroke: "#ffffff", "stroke-width": 1.2 }, g); });
+    DEPTOS.forEach(function (d) { texto(g, d.nombre, d.lab[0], d.lab[1], { anchor: "middle", size: 10, fill: "#a4a4ad" }); });
+    var vals = r.areas.map(function (a) { return valor(a, ind); }).filter(isFinite), max = vals.length ? Math.max.apply(null, vals) : 1;
+    if (ind === "rme") max = Math.max(max, 2);
+    var lista = r.areas.slice().sort(function (a, b) { return (valor(b, ind) || 0) - (valor(a, ind) || 0); });
+    var etiquetas = [];
+    lista.forEach(function (a) {
+      var xy = proy(+a.loc.lon, +a.loc.lat), v = valor(a, ind), rad = 8 + 14 * Math.sqrt(isFinite(v) && max > 0 ? v / max : 0);
+      var c = el("circle", { cx: xy[0], cy: xy[1], r: rad, fill: isFinite(v) ? colorPlasma(max > 0 ? v / max : 0) : "#bbbbbb", stroke: SEL === a.li ? "#e8590c" : "#111",
+        "stroke-width": SEL === a.li ? 3.5 : 1.6, "class": "loc" }, svg);
+      c.addEventListener("mousemove", function (e) { mostrarTip(e, ficha(a, r)); }); c.addEventListener("mouseleave", ocultarTip);
+      c.addEventListener("click", function () { SEL = a.li; dibujar(); });
+      etiquetas.push([a.nombre, textoVal(a, ind), xy[0], xy[1], rad]);
     });
-    if (verDep) DEPTOS.forEach(function (d) {
-      var a = byDep[norm(d.nombre)], x = d.lab[0], y = d.lab[1];
-      if (norm(d.nombre) === "MONTEVIDEO") { y += 30; }
-      var lab = a ? (ind === "n" ? "n=" + textoN(a) : fmt(valor(a, ind), IND[ind].dec) + (ind === "pct_amp" && isFinite(valor(a, ind)) ? "%" : "")) : "sin dato";
-      var vv = a ? valor(a, ind) : NaN, claro = isFinite(vv) && maxD > 0 && vv / maxD > 0.62 && norm(d.nombre) !== "MONTEVIDEO";
-      [d.nombre, lab].forEach(function (t, i) {
-        var mvd = norm(d.nombre) === "MONTEVIDEO";
-        texto(svg, t, x, y + i * 13, { anchor: "middle", size: 11, bold: true, fill: (claro || mvd) ? "#111111" : "#ffffff", halo: (claro || mvd) ? "#ffffff" : "#2a2a35", haloW: 2 });
-      });
+    // etiquetas sin superponerse (se corren hacia abajo si chocan)
+    // si hay otra localidad cerca a la derecha, la etiqueta va a la izquierda del círculo
+    etiquetas.forEach(function (e) {
+      var izq = etiquetas.some(function (o) { return o !== e && o[2] > e[2] && o[2] - e[2] < 140 && Math.abs(o[3] - e[3]) < 40; });
+      var x = izq ? e[2] - e[4] - 5 : e[2] + e[4] + 5, an = izq ? "end" : "start";
+      texto(svg, e[0], x, e[3] - 2, { size: 13, bold: true, halo: "#fff", haloW: 3, anchor: an });
+      texto(svg, e[1], x, e[3] + 13, { size: 13, fill: "#333", halo: "#fff", haloW: 3, anchor: an });
     });
-    // leyenda departamentos
-    if (verDep) leyenda(X0 + MW + 30, 470, maxD, IND[ind].ley, "Departamentos", true, IND[ind].dec);
-
-    // localidades
-    if (verLoc && locs.length) {
-      var vl = locs.map(function (a) { return valor(a, ind); }).filter(isFinite);
-      var maxL = vl.length ? Math.max.apply(null, vl) : 1;
-      var gL = el("g", {}, svg), etiquetasLoc = [];
-      locs.sort(function (a, b) { return (valor(b, ind) || 0) - (valor(a, ind) || 0); }).forEach(function (a) {
-        if (!a.loc) return;
-        var xy = proy(+a.loc.lon, +a.loc.lat), v = valor(a, ind);
-        var rad = 6 + 12 * Math.sqrt(isFinite(v) && maxL > 0 ? v / maxL : 0);
-        var c = el("circle", { cx: xy[0], cy: xy[1], r: rad, fill: isFinite(v) ? colorPlasma(maxL > 0 ? v / maxL : 0) : "#bbbbbb", "fill-opacity": 0.95,
-          stroke: "#111", "stroke-width": 1.6, "class": "loc" }, gL);
-        if (a.loc.estado !== "seleccionada") c.setAttribute("stroke-dasharray", "3,2");
-        c.addEventListener("mousemove", function (e) { mostrarTip(e, fichaHTML(a, r)); }); c.addEventListener("mouseleave", ocultarTip);
-        c.addEventListener("click", function () { SEL = { nivel: a.nivel, clave: a.clave, nombre: a.nombre }; serie(); });
-        etiquetasLoc.push([a.nombre, xy[0] + rad + 3, xy[1] + 4]);
-      });
-      etiquetasLoc.forEach(function (e) { texto(gL, e[0], e[1], e[2], { size: 12, bold: true, fill: "#111111", halo: "#ffffff", haloW: 3 }); });
-      leyenda(X0 + MW + 30, verDep ? 250 : 470, maxL, IND[ind].ley, "Localidades (círculos)", false, IND[ind].dec);
-    }
+    leyenda(X0 + MW + 70, 200, max, nombreInd(ind), IND[ind].dec);
+    // conjunto
+    var t = r.tot, xC = X0 + MW + 70;
+    texto(svg, "Conjunto de las 7 localidades:", xC, 420, { size: 13, bold: true });
+    texto(svg, unidadTxt(r) + ": " + fmt(t.n, 0), xC, 440, { size: 12 });
+    texto(svg, "Tasa: " + fmt(t.tasa, 1) + " x 10.000 (" + textoIC(t.tasaIC, 1) + ")", xC, 458, { size: 12 });
+    if (r.o.reg === "E") texto(svg, "Letalidad: " + fmt(t.letal, 1) + "% · estadía " + fmt(t.estadia, 1) + " d", xC, 476, { size: 12 });
     if (META.simulado) {
-      var w = el("text", { x: X0 + MW / 2, y: Y0 + MH / 2, "text-anchor": "middle", "font-size": 54, "font-weight": "bold", "font-family": "Helvetica, Arial, sans-serif",
-        fill: "#b3261e", "fill-opacity": 0.16, transform: "rotate(-28 " + (X0 + MW / 2) + " " + (Y0 + MH / 2) + ")", "pointer-events": "none" }, svg);
-      w.textContent = "DATOS SIMULADOS";
+      var wm = el("text", { x: X0 + MW / 2, y: Y0 + MH / 2, "text-anchor": "middle", "font-size": 54, "font-weight": "bold", "font-family": "Helvetica, Arial, sans-serif",
+        fill: "#b3261e", "fill-opacity": 0.14, transform: "rotate(-28 " + (X0 + MW / 2) + " " + (Y0 + MH / 2) + ")", "pointer-events": "none" }, svg);
+      wm.textContent = "DATOS SIMULADOS";
     }
-    var pie = el("text", { x: 24, y: H - 28, "font-size": 11, "font-family": "Helvetica, Arial, sans-serif", fill: "#333" }, svg);
-    pie.textContent = notaPie(r);
-    var pie2 = el("text", { x: 24, y: H - 12, "font-size": 11, "font-family": "Helvetica, Arial, sans-serif", fill: "#333" }, svg);
-    pie2.textContent = "Tasas por 10.000." + (CENSO ? " Casos de ASSE sobre población total: la tasa queda por debajo de la real." : "") + (META.simulado ? " DATOS SIMULADOS, NO REALES." : "");
-    tablas(r, ind, deps, locs, verDep, verLoc);
-    serie();
-    $("pie").innerHTML = notaPie(r) + " Tasas por 10.000." + (CENSO ? " Casos de ASSE sobre población total: la tasa queda por debajo de la real." : "") + "<br>Límites departamentales: Natural Earth (dominio público). " +
-      (META.simulado ? "<b>Datos simulados</b> generados " + META.fecha + " para probar el formato del pedido a ASSE." : "Datos: " + (META.fuente || "") + " (" + META.fecha + ").") +
-      (Object.keys(sinArea).length ? "<br><b>Áreas del archivo que no se pudieron ubicar en el mapa:</b> " + Object.keys(sinArea).join(", ") : "");
+    texto(svg, notaPie(r), 24, H - 26, { size: 11, fill: "#333" });
+    texto(svg, "Tasas por 10.000. Denominador: " + denTxt(r) + ". Estándar y referencia: el conjunto de las localidades." + (META.simulado ? " DATOS SIMULADOS, NO REALES." : ""), 24, H - 10, { size: 11, fill: "#333" });
   }
-
   function notaPie(r) {
-    return (r.personas ? "Crónico: cada persona cuenta una vez en el período. Denominador: promedio de " + POB.fuente + " del período."
-                       : "Agudo: n corresponde a registros. Denominador: " + POB.fuente + " por año, en proporción a la parte del año que entra en el período (" + POB.anio + ").") +
-      "";
-  }
-  function textoRegistro(reg) {
-    if (!HAY_REG) return "sin dato de registro";
-    return { policlinica: "consultas no urgentes (policlínica, HCEA)", egreso: "egresos hospitalarios" }[reg] || reg;
+    return (r.per ? "Personas: cada usuario cuenta una vez en el período (con el sexo y la edad de su primer registro)."
+                  : "Cada " + (r.o.reg === "E" ? "egreso" : "consulta") + " cuenta una vez; una persona puede tener varias.") +
+      " Localidad de residencia al momento de la atención.";
   }
 
-  // ---------- evolución por año y por mes ----------
-  var SEL = null;
+  // ---------- gráfico de tasas con IC95% (o barras) ----------
+  function dibujarForest(r, ind) {
+    var f = $("forest"); while (f.firstChild) f.removeChild(f.firstChild);
+    var filas = r.areas.slice().sort(function (a, b) { return (valor(b, ind) || -1) - (valor(a, ind) || -1); }).concat([r.tot]);
+    var w = 1000, alto = 70 + filas.length * 30 + 40, x0 = 250, x1 = 800;
+    f.setAttribute("viewBox", "0 0 " + w + " " + alto);
+    el("rect", { x: 0, y: 0, width: w, height: alto, fill: "#fff" }, f);
+    var conIC = !!IND[ind].ic;
+    texto(f, nombreInd(ind) + (conIC ? " con intervalo de confianza del 95%" : ""), 24, 28, { size: 15, bold: true });
+    texto(f, (r.ev ? r.ev.nombre : "") + " · " + REG_TXT[r.o.reg] + " · " + r.o.P.txt, 24, 48, { size: 12, fill: "#555" });
+    var max = 0;
+    filas.forEach(function (a) { var v = valor(a, ind), ic = icDe(a, ind); if (isFinite(v)) max = Math.max(max, v); if (conIC && isFinite(ic[1]) && isFinite(v)) max = Math.max(max, ic[1]); });
+    if (ind === "rme") max = Math.max(max, 1.5); max = max > 0 ? max * 1.05 : 1;
+    var sx = function (v) { return x0 + Math.min(v, max) / max * (x1 - x0); }, y0 = 70;
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (q) { var x = sx(max * q);
+      el("line", { x1: x, x2: x, y1: y0 - 8, y2: y0 + filas.length * 30, stroke: "#e2e2e8" }, f);
+      texto(f, fmt(max * q, IND[ind].dec > 1 ? 1 : IND[ind].dec), x, y0 + filas.length * 30 + 16, { anchor: "middle", size: 11, fill: "#555" }); });
+    var ref = ind === "rme" ? 1 : valor(r.tot, ind);
+    if (isFinite(ref) && ind !== "n") { el("line", { x1: sx(ref), x2: sx(ref), y1: y0 - 8, y2: y0 + filas.length * 30, stroke: "#b3261e", "stroke-dasharray": "5,4", "stroke-width": 1.5 }, f);
+      texto(f, ind === "rme" ? "1 = igual al conjunto" : "conjunto", sx(ref) + 4, y0 - 12, { size: 11, fill: "#b3261e" }); }
+    filas.forEach(function (a, i) {
+      var y = y0 + i * 30 + 15, v = valor(a, ind), ic = icDe(a, ind), esTot = a.li < 0;
+      texto(f, a.nombre, 24, y + 4, { size: 13, bold: esTot || SEL === a.li, fill: SEL === a.li ? "#e8590c" : "#111" });
+      if (!isFinite(v)) { texto(f, oculto(a) ? "menos de 5 casos" : "sin dato", x0 + 4, y + 4, { size: 11, fill: "#888" }); return; }
+      var col = colorPlasma(max > 0 ? v / max : 0);
+      if (conIC && isFinite(ic[0])) {
+        el("line", { x1: sx(ic[0]), x2: sx(isFinite(ic[1]) ? ic[1] : max), y1: y, y2: y, stroke: "#333", "stroke-width": 2 }, f);
+        [ic[0], ic[1]].forEach(function (q) { if (isFinite(q) && q <= max) el("line", { x1: sx(q), x2: sx(q), y1: y - 6, y2: y + 6, stroke: "#333", "stroke-width": 2 }, f); });
+        el(esTot ? "rect" : "circle", esTot ? { x: sx(v) - 7, y: y - 7, width: 14, height: 14, fill: "#111", transform: "rotate(45 " + sx(v) + " " + y + ")" } : { cx: sx(v), cy: y, r: 7, fill: col, stroke: "#111", "stroke-width": 1.2 }, f);
+        texto(f, fmt(v, IND[ind].dec) + " (" + textoIC(ic, IND[ind].dec) + ")", x1 + 8, y + 4, { size: 11, fill: "#333" });
+      } else {
+        el("rect", { x: x0, y: y - 9, width: Math.max(1, sx(v) - x0), height: 18, fill: esTot ? "#555" : col }, f);
+        texto(f, textoVal(a, ind), sx(v) + 6, y + 4, { size: 11, fill: "#333" });
+      }
+    });
+    if (META.simulado) texto(f, "DATOS SIMULADOS", w - 24, 28, { anchor: "end", size: 13, bold: true, fill: "#b3261e" });
+  }
+
+  // ---------- tabla por localidad ----------
+  function conIC(a, ind, ic, d) { var v = textoVal(a, ind); return v === "–" || oculto(a) ? v : v + " <span style='color:#666'>(" + textoIC(ic, d) + ")</span>"; }
+  function columnas(r) {
+    var o = r.o, c = [
+      ["n " + unidadTxt(r), function (a) { return textoN(a); }],
+      [r.per ? "Usuarios (prom.)" : "Usuarios-año", function (a) { return fmt(a.den, 0); }],
+      ["Tasa x 10.000 (IC95%)", function (a) { return conIC(a, "tasa", a.tasaIC, 1); }],
+      ["Estandarizada x 10.000 (IC95%)", function (a) { return conIC(a, "tasa_est", a.estIC, 1); }],
+      ["O/E (IC95%)", function (a) { return conIC(a, "rme", a.rmeIC, 2); }]];
+    if (!r.per && HAY_ID) c.splice(1, 0, ["Personas", function (a) { return oculto(a) ? "–" : fmt(a.per, 0); }]);
+    if (HAY_ID) c.push(["Registros por persona", function (a) { return textoVal(a, "rpp"); }]);
+    if (r.ev && r.ev.cie10_complementarios && o.cod === "pc") c.push(["% solo complementarios", function (a) { return textoVal(a, "pct_comp"); }]);
+    if (o.donde === "2") c.push([o.reg === "E" ? "% solo diag. secundario" : "% solo motivo", function (a) { return textoVal(a, "pct_extra"); }]);
+    if (o.reg === "E") c.push(["Letalidad % (IC95%)", function (a) { return conIC(a, "letal", a.letalIC, 1); }],
+      ["Estadía media (días)", function (a) { return textoVal(a, "estadia"); }]);
+    return c;
+  }
+  function dibujarTabla(r, ind) {
+    var cols = columnas(r), filas = r.areas.slice().sort(function (a, b) { return (valor(b, ind) || -1) - (valor(a, ind) || -1); });
+    var h = "<table><thead><tr><th>Localidad de residencia</th>" + cols.map(function (c) { return "<th>" + c[0] + "</th>"; }).join("") + "</tr></thead><tbody>";
+    filas.concat([r.tot]).forEach(function (a) {
+      h += "<tr data-li='" + a.li + "' class='" + (a.li < 0 ? "total" : "") + (a.li === SEL ? " elegida" : "") + "'><td>" + esc(a.nombre) + "</td>" +
+        cols.map(function (c) { return "<td>" + c[1](a) + "</td>"; }).join("") + "</tr>";
+    });
+    $("tabla").innerHTML = h + "</tbody></table>";
+    Array.prototype.forEach.call($("tabla").querySelectorAll("tbody tr"), function (tr) { tr.addEventListener("click", function () { SEL = +tr.dataset.li; dibujar(); }); });
+    $("nota-tabla").innerHTML = "Denominador: " + denTxt(r) + (DENOM_MENSUAL ? " (usuarios de cada mes, en proporción a los días del período)" : " (usuarios de cada año, en proporción a los días del período)") +
+      ". IC95%: Poisson (Byar) para tasas y O/E; Dobson para la estandarizada; Wilson para la letalidad. Estandarizada: método directo por edad (" +
+      GRUPOS.map(function (g) { return g[2]; }).join(", ") + "), con los usuarios del conjunto de las localidades como población estándar. O/E: casos observados sobre los esperados con las tasas del conjunto por sexo y edad (1 = igual al conjunto)." +
+      ($("chk-cinco").checked ? " Conteos de 1 a 4: «<5» y sin tasas." : "");
+  }
+
+  // ---------- evolución y estacionalidad ----------
   var MESES_TXT = ["E", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
-  function barras(titulo, etiquetas, valores, dec, nota) {
-    var w = 420, h = 150, m = { l: 40, r: 8, t: 22, b: 22 }, iw = w - m.l - m.r, ih = h - m.t - m.b;
+  function barras(titulo, etiquetas, valores, dec, nota, ancho) {
+    var w = ancho || 460, h = 150, m = { l: 44, r: 8, t: 22, b: 22 }, iw = w - m.l - m.r, ih = h - m.t - m.b;
     var max = Math.max.apply(null, valores.map(function (v) { return isFinite(v) ? v : 0; }).concat([0])) || 1;
     var bw = iw / etiquetas.length, s = "<svg viewBox='0 0 " + w + " " + h + "' width='100%' xmlns='http://www.w3.org/2000/svg' font-family='Helvetica, Arial, sans-serif'>";
-    s += "<text x='" + m.l + "' y='13' font-size='12' font-weight='bold' fill='#111'>" + titulo + "</text>";
+    s += "<rect width='" + w + "' height='" + h + "' fill='#fff'/><text x='" + m.l + "' y='13' font-size='12' font-weight='bold' fill='#111'>" + titulo + "</text>";
     [0, 0.5, 1].forEach(function (f) { var y = m.t + ih - f * ih;
-      s += "<line x1='" + m.l + "' x2='" + (w - m.r) + "' y1='" + y + "' y2='" + y + "' stroke='#e2e2e8'/>";
-      s += "<text x='" + (m.l - 4) + "' y='" + (y + 4) + "' font-size='10' text-anchor='end' fill='#555'>" + fmt(max * f, dec) + "</text>"; });
+      s += "<line x1='" + m.l + "' x2='" + (w - m.r) + "' y1='" + y + "' y2='" + y + "' stroke='#e2e2e8'/><text x='" + (m.l - 4) + "' y='" + (y + 4) + "' font-size='10' text-anchor='end' fill='#555'>" + fmt(max * f, dec) + "</text>"; });
     etiquetas.forEach(function (e, i) {
       var v = valores[i], bh = isFinite(v) ? v / max * ih : 0, x = m.l + i * bw;
       s += "<rect x='" + (x + bw * 0.15) + "' y='" + (m.t + ih - bh) + "' width='" + (bw * 0.7) + "' height='" + bh + "' fill='" + colorPlasma(0.15 + 0.7 * (isFinite(v) ? v / max : 0)) + "'><title>" + e + ": " + fmt(v, dec) + "</title></rect>";
       s += "<text x='" + (x + bw / 2) + "' y='" + (h - 6) + "' font-size='10' text-anchor='middle' fill='#333'>" + e + "</text>"; });
-    s += "</svg>";
-    return s + (nota ? "<div class='nota-tabla' style='margin-top:0'>" + nota + "</div>" : "");
+    return s + "</svg>" + (nota ? "<div class='nota'>" + nota + "</div>" : "");
   }
-  function serie() {
-    var r = ultimo; if (!r || !r.ev) { $("serie-caja").innerHTML = ""; return; }
-    var ind = $("sel-ind").value, ev = r.ev.evento, sel = SEL;
-    function dentro(f) {
-      if (sel) return f.nivel === sel.nivel && f.clave === sel.clave;
-      return f.nivel === "departamento";  // todo el país = suma de departamentos
-    }
-    var porAnio = {}, denAnio = {}, porMes = {};
-    anios.forEach(function (y) { porAnio[y] = 0; denAnio[y] = 0; });
-    var amp = $("sel-codigos").value === "ampliado", hayMes = false;
-    MESES_TXT.forEach(function (x, i) { porMes[i + 1] = 0; });
-    GL.forEach(function (g) {
-      if (g.evento !== ev || g.criterio !== r.crit || !dentro(g)) return;
-      if (r.sexo && g.sexo !== r.sexo) return; if (r.edad && g.edad !== r.edad) return; if (!regOK(g, r.reg)) return;
-      anios.forEach(function (y) { porAnio[y] += nDe(sumar(g, diaDe(y, 1, 1), diaDe(y, 12, 31))).n; });
-      if (DIARIO) {   // por mes, dentro del período elegido
-        for (var i = desde(g.t, r.P.t0), j = desde(g.t, r.P.t1 + 1); i < j; i++) {
-          porMes[g.mes[i]] += g.cne[i + 1] - g.cne[i] + (amp ? g.cna[i + 1] - g.cna[i] : 0); hayMes = true; }
-      }
+  function dibujarSerie(r) {
+    var o = r.o, nombre = SEL >= 0 ? LOCS[SEL].localidad : "Conjunto de las localidades", per = r.per;
+    var porAnio = {}, idsAnio = {}, porMes = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    ANIOS.forEach(function (y) { porAnio[y] = 0; idsAnio[y] = {}; });
+    recorrer(o, T_MIN, T_MAX, function (rg) {
+      if (SEL >= 0 && rg.li !== SEL) return;
+      if (per) { if (!idsAnio[rg.y][rg.u]) { idsAnio[rg.y][rg.u] = 1; porAnio[rg.y]++; } } else porAnio[rg.y]++;
+      if (rg.t >= o.P.t0 && rg.t <= o.P.t1) porMes[rg.m - 1]++;
     });
-    var keysDen = {};
-    USU.forEach(function (u) { if (!dentro({ nivel: u.nivel, clave: norm(u.area) })) return; keysDen[u.nivel + "|" + norm(u.area)] = [u.nivel, norm(u.area)]; });
-    anios.forEach(function (y) { Object.keys(keysDen).forEach(function (k) { denAnio[y] += usuarios(keysDen[k][0], keysDen[k][1], y, r.sexo, r.edad); }); });
-    if (!DIARIO) MENS.forEach(function (f) {
-      if (f.evento !== ev || f.criterio !== "residencia" || !dentro(f) || f.anio < r.d0 || f.anio > r.d1 || !regOK(f, r.reg)) return;
-      porMes[f.mes] += nDe(f).n; hayMes = true;
+    var tasas = ANIOS.map(function (y) {
+      var w = pesosMes(diaDe(y, 1, 1), diaDe(y, 12, 31)), d = 0;
+      LOCS.forEach(function (l, li) { if (SEL >= 0 && li !== SEL) return;
+        SEXOS.forEach(function (s) { if (o.sexo && s !== o.sexo) return; for (var g = 0; g < NG; g++) if (o.edad < 0 || g === o.edad) d += personaTiempo(li, s, g, w); }); });
+      return d > 0 ? porAnio[y] / d * 1e4 : NaN;
     });
-    var nombre = sel ? sel.nombre : "Todo el país (suma de departamentos)";
-    var vals = anios.map(function (y) { return ind !== "n" ? (denAnio[y] > 0 ? porAnio[y] / denAnio[y] * 10000 : NaN) : porAnio[y]; });
-    var html = "<h2>Evolución: " + nombre + "</h2><div class='sub'>" + r.ev.nombre + " · " + textoRegistro(r.reg) +
-      (sel ? " · <a id='lnk-pais'>ver todo el país</a>" : " · clic en el mapa para elegir un área") + "</div>";
-    html += barras(ind !== "n" ? "Por año (tasa cruda por 10.000 " + POB.corto + ")" : "Por año (n)", anios.map(function (y) { return "'" + String(y).slice(2); }), vals, ind !== "n" ? 1 : 0,
-      r.personas ? "Crónico: personas con diagnóstico en cada año." : "");
-    if (hayMes) html += barras("Por mes, suma " + r.P.txt + " (n)", MESES_TXT, MESES_TXT.map(function (x, i) { return porMes[i + 1]; }), 0,
-      DIARIO ? "Estacionalidad en el período elegido." : "Estacionalidad: por residencia, todas las edades y ambos sexos.");
-    $("serie-caja").innerHTML = html;
-    var l = document.getElementById("lnk-pais"); if (l) l.addEventListener("click", function () { SEL = null; serie(); });
+    var h = "<h2>Evolución: " + esc(nombre) + "</h2><div class='nota'>" + (r.ev ? esc(r.ev.nombre) : "") + " · " + descripcion(r) +
+      (SEL >= 0 ? " · <a id='lnk-todas' style='color:#46039f;cursor:pointer;text-decoration:underline'>ver el conjunto</a>" : " · clic en una localidad para elegirla") + "</div>";
+    h += barras("Tasa por año x 10.000 " + (per ? "usuarios (personas)" : "usuarios-año"), ANIOS.map(function (y) { return "'" + String(y).slice(2); }), tasas, 1, "");
+    h += barras("Por mes del año, suma del período " + o.P.txt + " (n " + unidadTxt(r).replace("personas", "registros") + ")", MESES_TXT, porMes, 0, "Estacionalidad: todos los registros del período, por mes calendario.");
+    $("serie-caja").innerHTML = h;
+    var l = $("lnk-todas"); if (l) l.addEventListener("click", function () { SEL = -1; dibujar(); });
   }
 
-  function leyenda(x, y, max, titulo, sub, conBarra, dec) {
-    var g = el("g", {}, svg), h = 150, wbar = 18;
-    var t1 = el("text", { x: x, y: y - 26, "font-size": 12, "font-family": "Helvetica, Arial, sans-serif", fill: "#555" }, g); t1.textContent = sub;
-    var t2 = el("text", { x: x, y: y - 8, "font-size": 15, "font-weight": "bold", "font-family": "Helvetica, Arial, sans-serif", fill: "#111" }, g); t2.textContent = titulo;
-    for (var i = 0; i < 60; i++) el("rect", { x: x, y: y + h - (i + 1) * h / 60, width: wbar, height: h / 60 + 0.6, fill: colorPlasma(i / 59) }, g);
-    [0, 0.5, 1].forEach(function (f) {
-      var tt = el("text", { x: x + wbar + 6, y: y + h - f * h + 4, "font-size": 12, "font-family": "Helvetica, Arial, sans-serif", fill: "#222" }, g);
-      tt.textContent = fmt(max * f, dec == null ? 1 : dec);
+  // ---------- tasas por sexo y edad ----------
+  function dibujarSexoEdad(r) {
+    var o = r.o, per = r.per, w = pesosMes(o.P.t0, o.P.t1), n = {}, ids = {};
+    recorrer({ ev: o.ev, reg: o.reg, wantAll: o.wantAll, sexo: "", edad: -1 }, o.P.t0, o.P.t1, function (rg) {
+      if (SEL >= 0 && rg.li !== SEL) return;
+      var k = rg.s + "|" + rg.g;
+      if (per) { if (ids[rg.u]) return; ids[rg.u] = 1; }
+      n[k] = (n[k] || 0) + 1;
     });
+    function den(s, g) { var d = 0; LOCS.forEach(function (l, li) { if (SEL < 0 || li === SEL) d += personaTiempo(li, s, g, w); }); return per ? d / o.P.anios : d; }
+    var cinco = $("chk-cinco").checked;
+    function celda(x, d) { if (cinco && x > 0 && x < 5) return "<td>&lt;5</td><td>–</td>"; return "<td>" + fmt(x, 0) + "</td><td>" + (d > 0 ? fmt(x / d * 1e4, 1) : "–") + "</td>"; }
+    var h = "<h2>Tasas por sexo y grupo de edad: " + esc(SEL >= 0 ? LOCS[SEL].localidad : "conjunto de las localidades") + "</h2>" +
+      "<div class='nota'>" + (r.ev ? esc(r.ev.nombre) : "") + " · " + REG_TXT[o.reg] + " · " + o.P.txt + " · tasa x 10.000 " + (per ? "usuarios" : "usuarios-año") + "</div>" +
+      "<div class='caja-tabla'><table><thead><tr><th rowspan='2'>Edad</th><th colspan='2'><span class='sx' style='background:#bd3786'></span>Femenino</th><th colspan='2'><span class='sx' style='background:#0d0887'></span>Masculino</th><th colspan='2'>Total</th></tr>" +
+      "<tr><th>n</th><th>tasa</th><th>n</th><th>tasa</th><th>n</th><th>tasa</th></tr></thead><tbody>";
+    var barrasF = [], barrasM = [], tF = 0, tM = 0, dF = 0, dM = 0;
+    GRUPOS.forEach(function (g, i) {
+      var nf = n["F|" + i] || 0, nm = n["M|" + i] || 0, df = den("F", i), dm = den("M", i);
+      tF += nf; tM += nm; dF += df; dM += dm;
+      barrasF.push(df > 0 && !(cinco && nf > 0 && nf < 5) ? nf / df * 1e4 : NaN); barrasM.push(dm > 0 && !(cinco && nm > 0 && nm < 5) ? nm / dm * 1e4 : NaN);
+      h += "<tr><td>" + g[2] + "</td>" + celda(nf, df) + celda(nm, dm) + celda(nf + nm, df + dm) + "</tr>";
+    });
+    h += "<tr class='total'><td>Todas</td>" + celda(tF, dF) + celda(tM, dM) + celda(tF + tM, dF + dM) + "</tr></tbody></table></div>";
+    // gráfico de barras agrupadas
+    var W2 = 460, H2 = 170, ml = 44, ih = 120, max = Math.max.apply(null, barrasF.concat(barrasM).filter(isFinite).concat([0])) || 1, bw = (W2 - ml - 10) / GRUPOS.length;
+    var s = "<svg viewBox='0 0 " + W2 + " " + H2 + "' width='100%' xmlns='http://www.w3.org/2000/svg' font-family='Helvetica, Arial, sans-serif'><rect width='" + W2 + "' height='" + H2 + "' fill='#fff'/>";
+    [0, 0.5, 1].forEach(function (f) { var y = 16 + ih - f * ih; s += "<line x1='" + ml + "' x2='" + (W2 - 10) + "' y1='" + y + "' y2='" + y + "' stroke='#e2e2e8'/><text x='" + (ml - 4) + "' y='" + (y + 4) + "' font-size='10' text-anchor='end' fill='#555'>" + fmt(max * f, 1) + "</text>"; });
+    GRUPOS.forEach(function (g, i) {
+      [[barrasF[i], "#bd3786", 0], [barrasM[i], "#0d0887", 1]].forEach(function (b) {
+        var hh = isFinite(b[0]) ? b[0] / max * ih : 0, x = ml + i * bw + bw * 0.12 + b[2] * bw * 0.38;
+        s += "<rect x='" + x + "' y='" + (16 + ih - hh) + "' width='" + (bw * 0.36) + "' height='" + hh + "' fill='" + b[1] + "'><title>" + g[2] + ": " + fmt(b[0], 1) + "</title></rect>"; });
+      s += "<text x='" + (ml + i * bw + bw / 2) + "' y='" + (H2 - 14) + "' font-size='11' text-anchor='middle' fill='#333'>" + g[2] + "</text>";
+    });
+    $("sexo-edad").innerHTML = h + s + "</svg><div class='nota'>Tasa específica por sexo y edad x 10.000. Barras: <span class='sx' style='background:#bd3786'></span>femenino, <span class='sx' style='background:#0d0887'></span>masculino.</div>";
   }
 
-  function tablas(r, ind, deps, locs, verDep, verLoc) {
-    var html = "", den = r.personas ? POB.prom : POB.tabAnio;
-    var extra = {
-      n: [], tasa: [["IC95%", function (a) { return textoIC(a.tasaIC, 1); }]],
-      tasa_est: [["Estand. x 10.000", function (a) { return fmt(a.est, 1); }], ["IC95%", function (a) { return textoIC(a.estIC, 1); }]],
-      rme: [["Esperados", function (a) { return fmt(a.esp, 1); }], ["O/E", function (a) { return fmt(a.rme, 2); }], ["IC95%", function (a) { return textoIC(a.rmeIC, 2); }]],
-      pct_amp: [["% solo ampliados", function (a) { return isFinite(a.pct) ? fmt(a.pct, 1) + "%" : "–"; }]]
-    }[ind];
-    function bloque(tit, lista) {
-      lista = lista.slice().sort(function (a, b) { var va = valor(a, ind), vb = valor(b, ind);
-        return (isFinite(vb) ? vb : -1) - (isFinite(va) ? va : -1); });
-      var s = "<table><thead><tr><th>" + tit + "</th><th>n</th><th>" + den + "</th><th>x 10.000</th>" +
-        extra.map(function (c) { return "<th>" + c[0] + "</th>"; }).join("") + "</tr></thead><tbody>";
-      lista.forEach(function (a) {
-        var cls = a.nivel === "localidad" && a.loc && a.loc.estado !== "seleccionada" ? " class='duda'" : "";
-        var tasa = oculto(a) ? "–" : fmt(a.tasa, 1);
-        s += "<tr" + cls + "><td>" + a.nombre + "</td><td>" + textoN(a) + "</td><td>" + fmt(a.den, 0) + "</td><td>" + tasa + "</td>" +
-          extra.map(function (c) { return "<td>" + (oculto(a) ? "–" : c[1](a)) + "</td>"; }).join("") + "</tr>";
-      });
-      return s + "</tbody></table>";
-    }
-    if (verLoc && locs.length) html += bloque("Localidad", locs) +
-      (locs.some(function (a) { return a.loc && a.loc.estado !== "seleccionada"; }) ? "<div class='nota-tabla'>En cursiva: localidades en duda.</div>" : "");
-    if (verDep) html += bloque("Departamento", deps);
-    var expl = {
-      tasa: "IC95%: intervalo de confianza de Poisson (Byar). En áreas con pocos casos el intervalo es amplio.",
-      tasa_est: "Estandarización directa por edad. Población estándar: " + POB.fuente + " de todo el país en el período. IC95% por el método de Dobson. Solo se calcula si el área tiene denominador en todos los grupos de edad.",
-      rme: "Esperados: casos que tendría el área con las tasas del país por edad y sexo. O/E mayor a 1: más casos que los esperados; si el IC95% incluye el 1, la diferencia no es estadísticamente significativa.",
-      pct_amp: "Parte de los casos que aparece solo con los códigos ampliados y de síntomas (no con el código específico). Un valor alto sugiere subregistro o mala codificación del código específico."
-    }[ind];
-    if (expl) html += "<div class='nota-tabla'>" + expl + "</div>";
-    $("tablas").innerHTML = html;
+  // ---------- calidad del dato ----------
+  function dibujarCalidad(r) {
+    var o = r.o, idx = POR_TIPO[o.reg], tot = 0, sinCod = 0, sinEdad = 0, sinSexo = 0;
+    idx.forEach(function (k) { var x = R[k]; if (x.t < o.P.t0 || x.t > o.P.t1) return; tot++; if (x.sinCod) sinCod++; if (x.g < 0) sinEdad++; if (!x.s) sinSexo++; });
+    var pct = function (a) { return tot ? fmt(a / tot * 100, 1) + "%" : "–"; }, nl = Object.keys(sinLoc).reduce(function (s, k) { return s + sinLoc[k]; }, 0);
+    var filas = [
+      ["Registros de " + REG_TXT[o.reg] + " en el período", fmt(tot, 0)],
+      ["Sin código CIE-10 (texto libre o sin mapear)", fmt(sinCod, 0) + " (" + pct(sinCod) + ")"],
+      ["Sin edad / sin sexo", fmt(sinEdad, 0) + " / " + fmt(sinSexo, 0)],
+      ["Con el evento solo en " + (o.reg === "E" ? "un diagnóstico secundario" : "el motivo de consulta") + " (" + (r.ev ? r.ev.nombre : "") + ")", o.donde === "2" ? fmt(r.tot.soloExtra, 0) + " de " + fmt(r.tot.epi, 0) : "(elegir «" + $("sel-donde").options[1].textContent + "»)"],
+      ["Con el evento solo por código complementario", r.ev && r.ev.cie10_complementarios ? (o.cod === "pc" ? fmt(r.tot.soloComp, 0) + " de " + fmt(r.tot.epi, 0) : "(elegir «principales + complementarios»)") : "el evento no tiene complementarios"],
+      ["Registros con localidad que no es de las 7 (no se usan)", fmt(nl, 0)],
+      ["Identificador de usuario", HAY_ID ? (sinId ? fmt(sinId, 0) + " registros sin identificador" : "todos los registros lo tienen") : "no viene: no se pueden contar personas"],
+      ["Denominador", (DENOM_MENSUAL ? "por mes" : "por año") + ", " + (DENOM_EDAD_SIMPLE ? "edad simple" : "grupos de edad") + (Object.keys(DENOM_AVISO).length ? " (atención: grupos que no coinciden con los del simulador: " + Object.keys(DENOM_AVISO).join(", ") + ")" : "")]
+    ];
+    $("calidad").innerHTML = "<h2>Calidad del dato</h2><div class='caja-tabla'><table><tbody>" +
+      filas.map(function (f) { return "<tr style='cursor:default'><td>" + esc(f[0]) + "</td><td style='text-align:right'>" + esc(f[1]) + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+      "<div class='nota'>Sirve para ver cuánto se pierde según cómo se busque el evento y qué tan completos vienen los datos de ASSE.</div>";
+  }
+
+  // ---------- ficha de indicadores ----------
+  function dibujarFicha() {
+    var F = [
+      ["Número de consultas o egresos", "Registros con el evento en el período.", "Consultas (HCEA, GEO) o egresos", "Localidad, sexo, edad, tipo de registro, período, mes"],
+      ["Número de personas", "Usuarios distintos (identificador seudonimizado) con al menos un registro del evento en el período.", "Consultas o egresos con identificador de usuario", "Ídem"],
+      ["Tasa cruda", "Consultas o egresos / usuarios-año ASSE × 10.000 (personas: / usuarios promedio del período). IC95% de Poisson.", "Registros + población usuaria de ASSE (por mes, sexo y edad simple)", "Localidad, sexo, edad, tipo de registro, período"],
+      ["Tasa específica por sexo y edad", "Igual que la tasa cruda, dentro de cada sexo y grupo de edad.", "Ídem", "Sexo × grupo de edad, por localidad"],
+      ["Tasa estandarizada por edad", "Método directo; población estándar: usuarios del conjunto de las localidades. IC95% de Dobson. Permite comparar localidades con distinta estructura de edad.", "Ídem", "Localidad, sexo, tipo de registro, período"],
+      ["Razón observados / esperados", "Casos observados / esperados con las tasas del conjunto por sexo y edad (estandarización indirecta). 1 = igual al conjunto. IC95% de Poisson.", "Ídem", "Localidad, tipo de registro, período"],
+      ["Evolución y estacionalidad", "Tasa por año y número de registros por mes calendario.", "Registros con fecha (día, mes y año) + usuarios por mes", "Localidad, año, mes"],
+      ["Registros por persona", "Consultas o egresos / personas: cuánto se repite la consulta.", "Registros con identificador de usuario", "Localidad, tipo de registro"],
+      ["% captado solo por códigos complementarios", "Parte de los registros que aparece solo con los códigos complementarios (síntomas, inespecíficos).", "Diagnóstico con código CIE-10", "Localidad, evento"],
+      ["% captado solo por motivo de consulta / diagnóstico secundario", "Parte de los registros que no tiene el evento en el diagnóstico principal.", "Motivo de consulta (consultas) o diagnósticos secundarios (egresos)", "Localidad, evento"],
+      ["Letalidad hospitalaria", "Egresos con condición «fallecido» / egresos del evento × 100. IC95% de Wilson.", "Egresos: condición al egreso", "Localidad, sexo, edad, período"],
+      ["Estadía media", "Promedio de días entre la fecha de ingreso y la de egreso.", "Egresos: fechas de ingreso y egreso", "Localidad, período"],
+      ["Calidad del dato", "% sin código CIE-10, sin edad o sin sexo; registros de otras localidades.", "Todas las bases", "Tipo de registro, período"]
+    ];
+    $("ficha").innerHTML = "<h2>Indicadores que se obtendrían con los datos pedidos a ASSE</h2><div class='caja-tabla'><table><thead><tr><th>Indicador</th><th>Cómo se calcula</th><th>Qué datos del pedido usa</th><th>Se puede ver por</th></tr></thead><tbody>" +
+      F.map(function (f) { return "<tr><td>" + f[0] + "</td><td>" + f[1] + "</td><td>" + f[2] + "</td><td>" + f[3] + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+      "<div class='nota'>Todo se calcula por localidad de residencia del usuario al momento de la atención (no por departamento ni por lugar de atención). Si se suman localidades comparadoras, se agregan en la lista de localidades con grupo «comparadora».</div>";
+  }
+
+  // ---------- todo ----------
+  function dibujar() {
+    var r = calcular(), ind = $("sel-ind").value; ULT = r;
+    dibujarMapa(r, ind); dibujarForest(r, ind); dibujarTabla(r, ind); dibujarSerie(r); dibujarSexoEdad(r); dibujarCalidad(r);
+    $("pie").innerHTML = "Límites departamentales: Natural Earth (dominio público), solo como referencia. " +
+      (META.simulado ? "<b>Datos simulados</b> generados " + esc(META.fecha) + " con la forma del pedido a ASSE." : "Datos: " + esc(META.fuente || "ASSE") + " (" + esc(META.fecha) + ").") +
+      (Object.keys(sinLoc).length ? "<br>Registros con localidad que no está en la lista (no se usan): " + esc(Object.keys(sinLoc).slice(0, 12).map(function (k) { return k + " (" + sinLoc[k] + ")"; }).join(", ")) : "");
   }
 
   // ---------- descargas ----------
-  $("btn-csv").addEventListener("click", function () {
-    var r = ultimo; if (!r) return;
-    var lin = ["nivel,area,n,suprimidas,denominador_" + (CENSO ? "censo" : "usuarios_asse") + ",tasa_x10000,tasa_ic95_inf,tasa_ic95_sup,tasa_estandarizada,estand_ic95_inf,estand_ic95_sup,esperados,razon_obs_esp,oe_ic95_inf,oe_ic95_sup,pct_solo_ampliados,evento,registro,codigos,criterio,desde,hasta,sexo,edad,datos"];
-    var nf = function (x, d) { return isFinite(x) ? x.toFixed(d) : ""; };
-    r.lista.forEach(function (a) {
-      lin.push([a.nivel, '"' + a.nombre + '"', a.n, a.sup, Math.round(a.den), nf(a.tasa, 2), nf(a.tasaIC[0], 2), nf(a.tasaIC[1], 2), nf(a.est, 2), nf(a.estIC[0], 2), nf(a.estIC[1], 2),
-        nf(a.esp, 2), nf(a.rme, 3), nf(a.rmeIC[0], 3), nf(a.rmeIC[1], 3), nf(a.pct, 1),
-        r.ev ? r.ev.evento : "", HAY_REG ? r.reg : "sin dato", r.cod, r.crit, r.P.ini, r.P.fin, r.sexo || "todos", r.edad || "todas", META.simulado ? "SIMULADOS" : "reales"].join(","));
-    });
-    var b = new Blob(["﻿" + lin.join("\n")], { type: "text/csv;charset=utf-8" });
-    descargar(b, "tabla_" + (r.ev ? r.ev.evento : "evento") + "_" + r.P.ini + "_" + r.P.fin + (META.simulado ? "_SIMULADO" : "") + ".csv");
-  });
-  $("btn-png").addEventListener("click", function () {
-    var r = ultimo, s = new XMLSerializer().serializeToString(svg);
-    var img = new Image(), url = URL.createObjectURL(new Blob([s], { type: "image/svg+xml;charset=utf-8" }));
-    img.onload = function () {
-      var c = document.createElement("canvas"); c.width = W * 2; c.height = H * 2;
-      var ctx = c.getContext("2d"); ctx.scale(2, 2); ctx.drawImage(img, 0, 0, W, H); URL.revokeObjectURL(url);
-      c.toBlob(function (b) { descargar(b, "mapa_" + (r && r.ev ? r.ev.evento : "evento") + (META.simulado ? "_SIMULADO" : "") + ".png"); });
-    };
-    img.src = url;
-  });
   function descargar(blob, nombre) {
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre.replace(/[^A-Za-z0-9_.\-]/g, "_");
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
+  $("btn-csv").addEventListener("click", function () {
+    var r = ULT; if (!r) return;
+    var nf = function (x, d) { return isFinite(x) ? x.toFixed(d) : ""; };
+    var lin = ["localidad,n,personas,episodios,denominador,tasa_x10000,tasa_ic95_inf,tasa_ic95_sup,tasa_estandarizada,estand_ic95_inf,estand_ic95_sup,esperados,razon_obs_esp,oe_ic95_inf,oe_ic95_sup,pct_solo_complementarios,pct_solo_motivo_o_secundario,registros_por_persona,letalidad_pct,estadia_media,evento,registro,codigos,donde,unidad,desde,hasta,sexo,edad,datos"];
+    r.areas.concat([r.tot]).forEach(function (a) {
+      var s = oculto(a);
+      lin.push(['"' + a.nombre + '"', s ? "<5" : a.n, s ? "" : a.per, s ? "" : a.epi, nf(a.den, 1), s ? "" : nf(a.tasa, 2), s ? "" : nf(a.tasaIC[0], 2), s ? "" : nf(a.tasaIC[1], 2),
+        s ? "" : nf(a.est, 2), s ? "" : nf(a.estIC[0], 2), s ? "" : nf(a.estIC[1], 2), s ? "" : nf(a.esp, 2), s ? "" : nf(a.rme, 3), s ? "" : nf(a.rmeIC[0], 3), s ? "" : nf(a.rmeIC[1], 3),
+        s ? "" : nf(a.pct_comp, 1), s ? "" : nf(a.pct_extra, 1), s ? "" : nf(a.rpp, 2), s || r.o.reg !== "E" ? "" : nf(a.letal, 1), s || r.o.reg !== "E" ? "" : nf(a.estadia, 1),
+        r.o.ev, r.o.reg, r.o.cod, r.o.donde, r.o.unidad, iso(r.o.P.t0), iso(r.o.P.t1), r.o.sexo || "todos", r.o.edad >= 0 ? GRUPOS[r.o.edad][2] : "todas", META.simulado ? "SIMULADOS" : "reales"].join(","));
+    });
+    descargar(new Blob(["﻿" + lin.join("\n")], { type: "text/csv;charset=utf-8" }), "tabla_" + r.o.ev + "_" + r.o.reg + "_" + iso(r.o.P.t0) + "_" + iso(r.o.P.t1) + (META.simulado ? "_SIMULADO" : "") + ".csv");
+  });
+  $("btn-png").addEventListener("click", function () {
+    var r = ULT, s = new XMLSerializer().serializeToString(svg), img = new Image(), url = URL.createObjectURL(new Blob([s], { type: "image/svg+xml;charset=utf-8" }));
+    img.onload = function () {
+      var c = document.createElement("canvas"); c.width = W * 2; c.height = H * 2; var ctx = c.getContext("2d"); ctx.scale(2, 2); ctx.drawImage(img, 0, 0, W, H); URL.revokeObjectURL(url);
+      c.toBlob(function (b) { descargar(b, "mapa_" + (r ? r.o.ev : "evento") + (META.simulado ? "_SIMULADO" : "") + ".png"); });
+    };
+    img.src = url;
+  });
 
-  ["sel-evento", "sel-criterio", "sel-nivel", "sel-desde", "sel-hasta", "fecha-desde", "fecha-hasta", "sel-sexo", "sel-edad", "sel-registro", "sel-codigos", "sel-ind", "chk-duda", "chk-cinco"].forEach(function (id) { $(id).addEventListener("change", dibujar); });
+  ["sel-evento", "sel-registro", "sel-codigos", "sel-donde", "sel-unidad"].forEach(function (id) { $(id).addEventListener("change", ajustarControles); });
+  ["sel-evento", "sel-registro", "sel-codigos", "sel-donde", "sel-unidad", "fecha-desde", "fecha-hasta", "sel-sexo", "sel-edad", "sel-ind", "chk-cinco"].forEach(function (id) { $(id).addEventListener("change", dibujar); });
+  dibujarFicha();
   dibujar();
+  window.__SIMULADOR__ = { calcular: calcular, N: N };   // para pruebas
 })();
 </script>
 <script id="cargador">
 (function () {
   "use strict";
-  // Carga de planillas (CSV o Excel) en el propio navegador. Nada sale de la computadora.
+  // Carga de las bases de ASSE (CSV o Excel) en el propio navegador. Nada sale de la computadora.
   var $ = function (id) { return document.getElementById(id); };
   function sinTildes(s) { return String(s == null ? "" : s).normalize("NFD").replace(/[̀-ͯ]/g, ""); }
-  function clave(s) { return sinTildes(s).toLowerCase().trim().replace(/\s+/g, "_"); }
-  // Nombres de columna equivalentes (se compara sin tildes y en minúsculas: «Año» llega como «ano»)
-  var ALIAS = { ano: "anio", anos: "anio", year: "anio", mes_nro: "mes", casos: "n", cantidad: "n", frecuencia: "n", n_casos: "n",
-    n_ampliados: "n_ampliado", usuarios: "usuarios_asse", usuarios_de_asse: "usuarios_asse", afiliados: "usuarios_asse",
-    afiliados_asse: "usuarios_asse", departamento_o_localidad: "area", localidad_o_departamento: "area",
-    habitantes: "poblacion", poblacion_censo: "poblacion", poblacion_total: "poblacion", censo: "poblacion", personas_censo: "poblacion",
-    fecha_consulta: "fecha", fecha_de_consulta: "fecha", fecha_egreso: "fecha", fecha_de_egreso: "fecha", fecha_atencion: "fecha",
-    fecha_de_atencion: "fecha", fecha_ingreso: "fecha", fecha_de_ingreso: "fecha", date: "fecha", day: "dia" };
+  function clave(s) { return sinTildes(s).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, ""); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
-
-  var COLS = {
-    anual: ["criterio", "nivel", "area", "anio", "fecha", "sexo", "edad", "evento", "registro", "n_especifico", "n_ampliado"],
-    mensual: ["criterio", "nivel", "area", "anio", "mes", "evento", "registro", "n_especifico", "n_ampliado"],
-    usuarios: ["nivel", "area", "anio", "sexo", "edad", "usuarios_asse"],
-    poblacion: ["nivel", "area", "anio", "sexo", "edad", "poblacion"],
-    eventos: ["evento", "contaminante", "nombre", "fase", "cie10", "cie10_ampliados", "tipo_conteo", "registro"],
-    localidades: ["localidad", "departamento", "estado", "lat", "lon", "fuente_coordenada", "contaminantes", "problemas_senalados"]
-  };
-  var OPCIONALES = {
-    anual: ["registro", "n_ampliado", "anio", "fecha"], mensual: ["registro", "n_ampliado"], usuarios: [], poblacion: ["anio"],
-    eventos: ["fase", "cie10_ampliados", "registro"], localidades: ["fuente_coordenada", "problemas_senalados", "estado", "departamento"]
-  };
-  var NOMBRE = { anual: "casos", mensual: "casos por mes", usuarios: "usuarios ASSE (denominador)", poblacion: "población del censo (denominador)",
-    eventos: "lista de eventos", localidades: "lista de localidades" };
+  // Nombres de columna del anexo técnico (y variantes) -> nombre interno
+  var REGLAS = [
+    [/^(identificador_de_usuario|id_usuario|usuario_id|id_paciente|codigo_de_usuario|codigo_usuario|usuario|paciente|id_persona)/, "id_usuario"],
+    [/^(identificador_de_consulta|id_consulta)/, "id_consulta"],
+    [/^(identificador_de_internacion|id_internacion|id_egreso)/, "id_internacion"],
+    [/^(fecha_de_ingreso|fecha_ingreso)/, "fecha_ingreso"],
+    [/^(fecha_de_egreso|fecha_egreso|fecha_de_alta)/, "fecha_egreso"],
+    [/^(fecha_de_consulta|fecha_consulta|fecha_de_atencion|fecha_atencion|fecha)$/, "fecha"],
+    [/^(edad|edad_al_momento.*|edad_en_anos|edad_anos)$/, "edad"],
+    [/^(edad_o_grupo_etario|grupo_etario|grupo_de_edad|tramo_de_edad)$/, "edad"],
+    [/^(sexo|genero)$/, "sexo"],
+    [/^(departamento_de_residencia|departamento|depto)$/, "departamento"],
+    [/^(localidad_de_residencia|localidad|localidad_residencia)$/, "localidad"],
+    [/^(tipo_de_consulta|tipo_consulta|tipo)$/, "tipo_consulta"],
+    [/^(establecimiento|establecimiento_asistencial|unidad_asistencial|centro)$/, "establecimiento"],
+    [/^(motivo_de_consulta|motivo_consulta|motivo)$/, "motivo"],
+    [/^(diagnosticos_secundarios|diagnostico_secundario|diagnosticos_secundarios_de_egreso|otros_diagnosticos)/, "dx_secundarios"],
+    [/^(diagnostico_principal|diagnostico_al_final|diagnostico|dx_principal|dx|cie_?10)/, "dx"],
+    [/^(condicion_al_egreso|condicion_de_egreso|condicion_egreso|tipo_de_egreso)/, "condicion"],
+    [/^(ano|anio|year)$/, "anio"],
+    [/^(mes|mes_o_fecha_de_corte|fecha_de_corte|mes_de_referencia)$/, "mes"],
+    [/^(numero_de_usuarios|usuarios|n_usuarios|cantidad_de_usuarios|usuarios_asse|cantidad)$/, "usuarios"]
+  ];
+  function nombreCol(k) { if (k === "cie10" || k === "cie10_complementarios" || k === "contaminante" || k === "lat" || k === "lon") return k; for (var i = 0; i < REGLAS.length; i++) if (REGLAS[i][0].test(k)) return REGLAS[i][1]; return k; }
+  function cabecera(c0) { var cab = c0.map(function (h) { return nombreCol(clave(h)); }); return cab.map(function (k, i) { return cab.indexOf(k) < i ? clave(c0[i]) : k; }); }
 
   // ---------- lectura ----------
   function separar(txt) {
     txt = txt.replace(/^﻿/, "");
-    var prim = txt.split(/\r?\n/, 1)[0] || "";
-    var cuenta = function (ch) { return prim.split(ch).length - 1; };
+    var prim = txt.split(/\r?\n/, 1)[0] || "", cuenta = function (ch) { return prim.split(ch).length - 1; };
     var sep = [";", ",", "\t"].sort(function (a, b) { return cuenta(b) - cuenta(a); })[0];
     var filas = [], fila = [], campo = "", q = false, i, c;
     for (i = 0; i < txt.length; i++) {
@@ -821,107 +884,11 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     }
     if (campo !== "" || fila.length) { fila.push(campo.replace(/\r$/, "")); filas.push(fila); }
     filas = filas.filter(function (f) { return f.some(function (x) { return String(x).trim() !== ""; }); });
-    var cab0 = (filas.shift() || []).map(clave), cab = cab0.map(function (k) { return ALIAS[k] || k; });
-    // un alias no pisa a una columna que ya viene con el nombre exacto
-    cab = cab.map(function (k, i) { return k !== cab0[i] && cab0.indexOf(k) >= 0 ? cab0[i] : k; });
-    return { cab: cab, filas: filas };
+    var c0 = filas.shift() || [];
+    return { cab: cabecera(c0), orig: c0, filas: filas };
   }
-  function tipoDe(cab) {
-    var t = function (c) { return cab.indexOf(c) >= 0; };
-    if (t("usuarios_asse")) return "usuarios";
-    if (t("poblacion") && !t("evento")) return "poblacion";
-    if (t("localidad") && t("lat")) return "localidades";
-    if (t("cie10") && t("contaminante")) return "eventos";
-    if (t("mes") && t("evento") && !t("dia") && !t("fecha")) return "mensual";
-    if (t("evento") && t("area")) return "anual";
-    return null;
-  }
-
-  // ---------- normalización ----------
-  function numero(v) {
-    v = String(v == null ? "" : v).trim().replace(/\s/g, "");
-    if (/^</.test(v)) return v;                               // "<5" se mantiene
-    if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, ""); // 1.234 -> 1234
-    return v.replace(",", ".");
-  }
-  function sexo(v) {
-    var s = clave(v);
-    if (/^(f|fem|femenino|mujer|mujeres)$/.test(s)) return "F";
-    if (/^(m|masc|masculino|hombre|hombres|varon|varones)$/.test(s)) return "M";
-    return String(v == null ? "" : v).trim();
-  }
-  function registro(v) {
-    var s = clave(v);
-    if (!s || s === "todos") return "";
-    if (s.indexOf("egreso") === 0 || s.indexOf("internacion") === 0) return "egreso";
-    if (s.indexOf("policlin") === 0 || s === "hcea") return "policlinica";
-    if (s.indexOf("urgen") === 0 || s.indexOf("emergen") === 0 || s === "geo" || s.indexOf("geosalud") === 0 || s.indexOf("geo_salud") === 0) return "urgencia";
-    if (s.indexOf("consulta") === 0 || s.indexOf("no_urgente") === 0) return "policlinica";   // consultas no urgentes
-    return s;
-  }
-  function criterio(v) { var s = clave(v); return s.indexOf("unidad") === 0 ? "unidad_ejecutora" : s.indexOf("resid") === 0 ? "residencia" : s; }
-  function nivel(v) { var s = clave(v); return s.indexOf("depart") === 0 ? "departamento" : s.indexOf("local") === 0 ? "localidad" : s; }
-  function edad(v) {
-    var s = sinTildes(v).toLowerCase().replace(/anos?/g, "").replace(/\s+/g, "");
-    if (/^65(y|o)?mas$/.test(s) || /^(mas)?de65$/.test(s)) return "65+";
-    return s.replace(/^(\d+)a(\d+)$/, "$1-$2");   // "0 a 4" -> "0-4"
-  }
-  // Fecha: día/mes/año (como se escribe en Uruguay) o año-mes-día. Queda como aaaa-mm-dd; si no se entiende, se marca con «?».
-  function fecha(v) {
-    var s = String(v == null ? "" : v).trim(), m, y, mo, d;
-    if (!s) return "";
-    if ((m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[ T].*)?$/.exec(s))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
-    else if ((m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2}|\d{4})(?:[ T].*)?$/.exec(s))) { d = +m[1]; mo = +m[2]; y = +m[3]; if (y < 100) y += 2000; }
-    else return "?" + s;
-    var t = new Date(Date.UTC(y, mo - 1, d));
-    if (t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return "?" + s;
-    return y + "-" + ("0" + mo).slice(-2) + "-" + ("0" + d).slice(-2);
-  }
-  var ARREGLO = { anio: numero, mes: numero, n_especifico: numero, n_ampliado: numero, usuarios_asse: numero, poblacion: numero, fecha: fecha,
-    sexo: sexo, registro: registro, criterio: criterio, nivel: nivel, edad: edad };
-
-  function citar(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-
-  // Convierte una tabla leída al formato que usa el mapa. Devuelve {texto, filas} o lanza un error.
-  function convertir(tipo, tabla, origen) {
-    var cab = tabla.cab.slice();
-    if ((tipo === "anual" || tipo === "mensual") && cab.indexOf("n_especifico") < 0 && cab.indexOf("n") >= 0) cab[cab.indexOf("n")] = "n_especifico";
-    var filasIn = tabla.filas;
-    if (tipo === "anual") {
-      // día, mes y año en columnas separadas -> una sola fecha
-      if (cab.indexOf("fecha") < 0 && cab.indexOf("dia") >= 0 && cab.indexOf("mes") >= 0 && cab.indexOf("anio") >= 0) {
-        var iD = cab.indexOf("dia"), iM = cab.indexOf("mes"), iA = cab.indexOf("anio");
-        cab = cab.concat(["fecha"]);
-        filasIn = filasIn.map(function (f) { return f.concat([String(f[iD]).trim() + "/" + String(f[iM]).trim() + "/" + String(f[iA]).trim()]); });
-      }
-      if (cab.indexOf("anio") < 0 && cab.indexOf("fecha") < 0) throw new Error(origen + ": falta la columna fecha (día/mes/año) o la columna anio (se encontraron: " + tabla.cab.join(", ") + ").");
-    }
-    var cols = COLS[tipo];
-    var faltan = cols.filter(function (c) { return cab.indexOf(c) < 0 && OPCIONALES[tipo].indexOf(c) < 0; });
-    if (faltan.length) throw new Error(origen + ": faltan las columnas " + faltan.join(", ") + " (se encontraron: " + tabla.cab.join(", ") + ").");
-    var idx = cols.map(function (c) { return cab.indexOf(c); });
-    var tablaTipo = tipo === "eventos" || tipo === "localidades";
-    var lineas = [cols.join(",")];
-    var malas = [];
-    filasIn.forEach(function (f) {
-      lineas.push(cols.map(function (c, k) {
-        var v = idx[k] >= 0 ? f[idx[k]] : "";
-        v = ARREGLO[c] && !tablaTipo ? ARREGLO[c](v) : String(v == null ? "" : v).trim();
-        if (c === "fecha" && v.charAt(0) === "?" && malas.length < 3) malas.push(v.slice(1));
-        return tablaTipo ? citar(v) : v.replace(/,/g, " ");
-      }).join(","));
-    });
-    if (malas.length) throw new Error(origen + ": no se entiende la fecha «" + malas.join("», «") + "». Escríbala como día/mes/año, por ejemplo 15/03/2024.");
-    var texto = lineas.join("\n");
-    if (/<\/script/i.test(texto)) throw new Error(origen + ": contiene texto no permitido.");
-    var otros = 0;
-    if (tipo === "anual") { var iR = cols.indexOf("registro"); lineas.slice(1).forEach(function (l) { var r = l.split(",")[iR]; if (r && r !== "policlinica" && r !== "egreso") otros++; }); }
-    var conFecha = tipo === "anual" && lineas.slice(1).some(function (l) { return l.split(",")[cols.indexOf("fecha")] !== ""; });
-    return { texto: texto, filas: filasIn.length, otros: otros, conFecha: conFecha };
-  }
-
   function hoja(ws) {
-    if (!ws || !ws["!ref"]) return { cab: [], filas: [] };
+    if (!ws || !ws["!ref"]) return { cab: [], orig: [], filas: [] };
     var R = XLSX.utils.decode_range(ws["!ref"]), aoa = [];
     for (var i = R.s.r; i <= R.e.r; i++) {
       var fila = [];
@@ -937,10 +904,113 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       }
       if (fila.some(function (x) { return String(x).trim() !== ""; })) aoa.push(fila);
     }
-    var cab0 = (aoa.shift() || []).map(clave), cab = cab0.map(function (k) { return ALIAS[k] || k; });
-    cab = cab.map(function (k, i) { return k !== cab0[i] && cab0.indexOf(k) >= 0 ? cab0[i] : k; });
-    return { cab: cab, filas: aoa };
+    var c0 = aoa.shift() || [];
+    return { cab: cabecera(c0), orig: c0, filas: aoa };
   }
+  function tipoDe(cab) {
+    var t = function (c) { return cab.indexOf(c) >= 0; };
+    if (t("cie10") && t("contaminante")) return "eventos";
+    if (t("localidad") && t("lat")) return "localidades";
+    if (t("usuarios") && t("localidad")) return "usuarios";
+    if (t("fecha_egreso") || t("condicion") || t("id_internacion") || t("dx_secundarios")) return "egresos";
+    if (t("fecha") && (t("dx") || t("motivo"))) return "consultas";
+    return null;
+  }
+  var NOMBRE = { consultas: "consultas ambulatorias", egresos: "egresos hospitalarios", usuarios: "población usuaria de ASSE (denominador)", eventos: "lista de eventos", localidades: "lista de localidades" };
+  var OBLIG = { consultas: ["fecha", "localidad"], egresos: ["localidad"], usuarios: ["anio", "localidad", "sexo", "edad", "usuarios"], eventos: ["evento", "cie10"], localidades: ["localidad", "lat", "lon"] };
+
+  // ---------- normalización ----------
+  function fecha(v) {
+    var s = String(v == null ? "" : v).trim(), m, y, mo, d;
+    if (!s) return "";
+    if ((m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?:[ T].*)?$/.exec(s))) { y = +m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2}|\d{4})(?:[ T].*)?$/.exec(s))) { d = +m[1]; mo = +m[2]; y = +m[3]; if (y < 100) y += 2000; }
+    else return "?";
+    var t = new Date(Date.UTC(y, mo - 1, d));
+    if (t.getUTCFullYear() !== y || t.getUTCMonth() !== mo - 1 || t.getUTCDate() !== d) return "?";
+    return y + "-" + ("0" + mo).slice(-2) + "-" + ("0" + d).slice(-2);
+  }
+  function sexo(v) { var s = clave(v); return /^(f|fem|femenino|mujer)$/.test(s) ? "F" : /^(m|masc|masculino|hombre|varon)$/.test(s) ? "M" : ""; }
+  function edadSimple(v) { var s = clave(v); if (!s) return ""; if (/mes|dia|^0_/.test(s) && !/^\d+_?a/.test(s)) return "0"; var m = /\d+/.exec(s); return m ? String(+m[0]) : ""; }
+  function edadDen(v) {
+    var s = sinTildes(v).toLowerCase().replace(/anos?/g, "").replace(/\s+/g, "");
+    if (/^\d+$/.test(s)) return String(+s);
+    if (/^(\d+)(y|o)?(mas|\+)$/.test(s) || /^(mas)?de(\d+)$/.test(s)) return (/\d+/.exec(s)[0]) + "+";
+    var m = /^(\d+)(?:a|-|–)(\d+)$/.exec(s); return m ? (+m[1]) + "-" + (+m[2]) : s;
+  }
+  function numero(v) { v = String(v == null ? "" : v).trim().replace(/\s/g, ""); if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, ""); return v.replace(",", "."); }
+  function cod(v) {
+    var s = String(v == null ? "" : v).trim(); if (!s) return "";
+    var m = /\b([A-Za-z])(\d{2})(?:\.?([0-9A-Za-z]))?\b/.exec(s);
+    return m ? (m[1] + m[2] + (m[3] || "")).toUpperCase() : "?";   // sin código: texto libre o sin mapear
+  }
+  function cods(v) { var out = [], re = /\b([A-Za-z])(\d{2})(?:\.?([0-9A-Za-z]))?\b/g, m; while ((m = re.exec(String(v || "")))) out.push((m[1] + m[2] + (m[3] || "")).toUpperCase()); return out.join(" "); }
+  function tipoConsulta(v) { var s = clave(v); if (!s) return ""; if (/no_?urg|policlin|hcea|program|coordin/.test(s)) return "NU"; if (/urg|emerg|geo/.test(s)) return "U"; return ""; }
+  function condicion(v) { var s = clave(v); if (!s) return ""; if (/fallec|muert|obito|defunc|exitus/.test(s)) return "fallecido"; if (/trasl/.test(s)) return "traslado"; if (/alta/.test(s)) return "alta"; return s.slice(0, 20); }
+  function campo(v) { return String(v == null ? "" : v).replace(/[,\r\n"]/g, " ").trim(); }
+  function citar(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+
+  var IDS = {}, SIG = 1;
+  function idUsuario(v) { v = String(v == null ? "" : v).trim(); if (!v) return ""; if (!IDS[v]) IDS[v] = SIG++; return IDS[v]; }
+
+  function convertir(tipo, tabla, origen, avisos) {
+    var cab = tabla.cab, ix = function (c) { return cab.indexOf(c); };
+    var faltan = OBLIG[tipo].filter(function (c) { return ix(c) < 0; });
+    if (tipo === "egresos" && ix("fecha_egreso") < 0 && ix("fecha_ingreso") < 0 && ix("fecha") < 0) faltan.push("fecha de egreso");
+    if (tipo !== "usuarios" && tipo !== "eventos" && tipo !== "localidades" && ix("dx") < 0 && ix("motivo") < 0) faltan.push("diagnóstico");
+    if (faltan.length) throw new Error(origen + ": faltan las columnas " + faltan.join(", ") + " (se encontraron: " + tabla.orig.join(", ") + ").");
+    var g = function (f, c) { var i = ix(c); return i >= 0 ? f[i] : ""; }, malas = [], lineas, sinTipo = 0;
+    if (tipo === "eventos" || tipo === "localidades") {
+      return { texto: [cab.join(",")].concat(tabla.filas.map(function (f) { return f.map(citar).join(","); })).join("\n"), filas: tabla.filas.length };
+    }
+    if (tipo === "consultas") {
+      lineas = ["u,fecha,edad,sexo,localidad,tipo,motivo,dx"];
+      tabla.filas.forEach(function (f) {
+        var fe = fecha(g(f, "fecha")); if (fe === "?") { if (malas.length < 3) malas.push(g(f, "fecha")); return; }
+        var tp = tipoConsulta(g(f, "tipo_consulta")); if (!tp) sinTipo++;
+        lineas.push([idUsuario(g(f, "id_usuario")), fe, edadSimple(g(f, "edad")), sexo(g(f, "sexo")), campo(g(f, "localidad")), tp || "NU", cod(g(f, "motivo")), cod(g(f, "dx"))].join(","));
+      });
+      if (sinTipo) avisos.push(origen + ": " + sinTipo.toLocaleString("es-UY") + " consultas sin tipo reconocible (urgente / no urgente); se tomaron como no urgentes");
+    } else if (tipo === "egresos") {
+      lineas = ["u,ingreso,egreso,edad,sexo,localidad,dx,sec,cond"];
+      tabla.filas.forEach(function (f) {
+        var fi = fecha(g(f, "fecha_ingreso")), fe = fecha(g(f, "fecha_egreso") || g(f, "fecha"));
+        if (fi === "?" || fe === "?") { if (malas.length < 3) malas.push(g(f, "fecha_egreso") || g(f, "fecha_ingreso")); return; }
+        lineas.push([idUsuario(g(f, "id_usuario")), fi, fe || fi, edadSimple(g(f, "edad")), sexo(g(f, "sexo")), campo(g(f, "localidad")), cod(g(f, "dx")), cods(g(f, "dx_secundarios")), condicion(g(f, "condicion"))].join(","));
+      });
+    } else {   // usuarios: se agrupan los meses en una sola fila por localidad, año, sexo y edad
+      var A = {}, orden = [], MESES = {};
+      tabla.filas.forEach(function (f) {
+        var y = parseInt(numero(g(f, "anio")), 10), mes = String(g(f, "mes")).trim(), mm = NaN;
+        if (mes) { var fx = fecha(mes); if (fx && fx !== "?") { mm = +fx.slice(5, 7); if (!(y > 0)) y = +fx.slice(0, 4); } else mm = parseInt(mes, 10); }
+        if (!(y > 0)) return;
+        var k = [campo(g(f, "localidad")), y, sexo(g(f, "sexo")), edadDen(g(f, "edad"))].join(","), v = +numero(g(f, "usuarios"));
+        if (!A[k]) { A[k] = { anual: NaN, m: [], y: y }; orden.push(k); }
+        if (mm >= 1 && mm <= 12) { A[k].m[mm - 1] = (A[k].m[mm - 1] || 0) + (v || 0); (MESES[y] = MESES[y] || {})[mm - 1] = 1; }
+        else A[k].anual = (A[k].anual || 0) + (v || 0);
+      });
+      // Meses que vienen en algún estrato de ese año: si a un estrato le falta uno de esos meses, tiene 0 usuarios.
+      // Meses que no vienen en ningún estrato (cortes trimestrales, por ejemplo): se repite el último corte anterior.
+      lineas = ["localidad,anio,sexo,edad,usuarios"];
+      orden.forEach(function (k) {
+        var x = A[k], v, hay = MESES[x.y] || {};
+        if (x.m.length) {
+          var ult = NaN, prim = x.m.filter(function (q) { return q != null; })[0]; v = [];
+          for (var i = 0; i < 12; i++) {
+            if (hay[i]) { ult = x.m[i] != null ? x.m[i] : 0; v.push(ult); }
+            else v.push(isFinite(ult) ? ult : (isFinite(x.anual) ? x.anual : prim));
+          }
+          v = v.join(" ");
+        } else v = x.anual;
+        lineas.push(k + "," + v);
+      });
+    }
+    if (malas.length) throw new Error(origen + ": no se entiende la fecha «" + malas.join("», «") + "». Escríbala como día/mes/año, por ejemplo 15/03/2024.");
+    var texto = lineas.join("\n");
+    if (/<\/script/i.test(texto)) throw new Error(origen + ": contiene texto no permitido.");
+    return { texto: texto, filas: lineas.length - 1 };
+  }
+
   function leerArchivo(file) {
     return new Promise(function (ok, mal) {
       var r = new FileReader(), excel = /\.(xlsx|xls|ods)$/i.test(file.name);
@@ -963,93 +1033,83 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var doc = new DOMParser().parseFromString(window.__INICIO__, "text/html");
     Object.keys(datos).forEach(function (k) { doc.getElementById("datos-" + k).textContent = "\n" + datos[k] + "\n"; });
     doc.getElementById("meta").textContent = JSON.stringify(meta);
-    ["app", "cargador"].forEach(function (id) {
-      var s = doc.createElement("script"); s.id = id; s.textContent = $(id).textContent; doc.body.appendChild(s);
-    });
+    ["app", "cargador"].forEach(function (id) { var s = doc.createElement("script"); s.id = id; s.textContent = $(id).textContent; doc.body.appendChild(s); });
     return "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
   }
   function metaActual() { return JSON.parse($("meta").textContent); }
   function hoy() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
-
   function estado(html, error) { var e = $("carga-estado"); e.innerHTML = html; e.className = error ? "carga-error" : ""; }
 
   function cargar(files) {
     if (!files || !files.length) return;
     estado("Leyendo " + files.length + " archivo(s)…");
+    IDS = {}; SIG = 1;
     Promise.all(Array.prototype.map.call(files, leerArchivo)).then(function (listas) {
-      var hojas = [].concat.apply([], listas), datos = {}, detalle = [], ignoradas = [];
+      var hojas = [].concat.apply([], listas), datos = {}, ignoradas = [], avisos = [];
       hojas.forEach(function (h) {
+        if (!h.tabla.filas.length) return;
         var t = tipoDe(h.tabla.cab);
-        if (!h.tabla.filas.length) return;   // hoja vacía (por ejemplo, la hoja «usuarios» sin completar)
         if (!t) { ignoradas.push(h.origen); return; }
         if (datos[t]) throw new Error("Hay dos archivos de " + NOMBRE[t] + ": " + datos[t].origen + " y " + h.origen + ".");
-        var c = convertir(t, h.tabla, h.origen); c.origen = h.origen; datos[t] = c;
+        var c = convertir(t, h.tabla, h.origen, avisos); c.origen = h.origen; datos[t] = c;
       });
-      if (!Object.keys(datos).length) throw new Error("No se reconoció ninguna planilla. Revise los nombres de las columnas (vea «Formato de las planillas»).");
-      if (datos.usuarios && datos.poblacion) { ignoradas.push(datos.poblacion.origen + " (hay usuarios ASSE: la población del censo no se usa)"); delete datos.poblacion; }
-      if (datos.poblacion) { datos.usuarios = datos.poblacion; delete datos.poblacion; datos.usuarios.censo = true; }
-      if (!!datos.anual !== !!datos.usuarios) throw new Error("Hay que cargar juntos los casos y el denominador (usuarios ASSE o población del censo); falta " + (datos.anual ? "el denominador." : "la planilla de casos."));
+      if (!Object.keys(datos).length) throw new Error("No se reconoció ninguna planilla. Revise los nombres de las columnas (vea «Qué planillas acepta»).");
+      var registros = datos.consultas || datos.egresos;
+      if (registros && !datos.usuarios) throw new Error("Falta la planilla de población usuaria de ASSE (el denominador).");
+      if (datos.usuarios && !registros) throw new Error("Falta la planilla de consultas o la de egresos.");
       var nuevos = {}, archivos = [];
-      Object.keys(datos).forEach(function (t) { nuevos[t] = datos[t].texto;
-        archivos.push({ tipo: t === "usuarios" && datos[t].censo ? NOMBRE.poblacion : NOMBRE[t], origen: datos[t].origen, filas: datos[t].filas }); });
-      if (datos.anual && datos.anual.otros) ignoradas.push(datos.anual.otros.toLocaleString("es-UY") + " filas de casos con un registro que no es policlínica ni egreso (por ejemplo urgencia y emergencia): no se muestran");
-      if (datos.anual && !datos.mensual && !datos.anual.conFecha) { nuevos.mensual = COLS.mensual.join(","); archivos.push({ tipo: NOMBRE.mensual, origen: "(no se cargó: sin gráfico por mes)", filas: 0 }); }
+      Object.keys(datos).forEach(function (t) { nuevos[t] = datos[t].texto; archivos.push({ tipo: NOMBRE[t], origen: datos[t].origen, filas: datos[t].filas }); });
+      if (registros) {
+        if (!datos.consultas) { nuevos.consultas = "u,fecha,edad,sexo,localidad,tipo,motivo,dx"; avisos.push("no se cargaron consultas"); }
+        if (!datos.egresos) { nuevos.egresos = "u,ingreso,egreso,edad,sexo,localidad,dx,sec,cond"; avisos.push("no se cargaron egresos"); }
+      }
       var meta = metaActual();
-      if (datos.anual) { meta.simulado = !$("carga-reales").checked; meta.fuente = $("carga-reales").checked ? "ASSE" : meta.fuente; meta.dias_simulados = false; }
-      meta.fecha = hoy(); meta.archivos = archivos; meta.ignoradas = ignoradas;
+      if (registros) { meta.simulado = !$("carga-reales").checked; meta.fuente = $("carga-reales").checked ? "ASSE" : meta.fuente; }
+      meta.fecha = hoy(); meta.archivos = archivos; meta.ignoradas = ignoradas; meta.avisos = avisos;
       var html = armar(nuevos, meta);
       document.open(); document.write(html); document.close();
     }).catch(function (e) { estado("<b>No se cargaron los datos.</b> " + esc(e.message), true); });
   }
 
   function guardar() {
-    var m = metaActual();
-    var html = armar({}, m);
-    var b = new Blob([html], { type: "text/html;charset=utf-8" });
-    var a = document.createElement("a"); a.href = URL.createObjectURL(b);
-    a.download = "mapa_agua_salud_" + (m.simulado ? "SIMULADO_" : "ASSE_") + (m.fecha || hoy()) + ".html";
+    var m = metaActual(), b = new Blob([armar({}, m)], { type: "text/html;charset=utf-8" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(b); a.download = "simulador_agua_salud_" + (m.simulado ? "SIMULADO_" : "ASSE_") + (m.fecha || hoy()) + ".html";
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
   function modelo() {
     if (typeof XLSX === "undefined") return;
     var wb = XLSX.utils.book_new();
-    var inst = [["Planilla modelo para el mapa agua y salud"], [""],
-      ["Complete la hoja «casos» y un denominador: «usuarios» (usuarios ASSE) o, si ASSE no los da, «poblacion» (población del censo)."],
-      ["La hoja «mensual» es opcional y solo sirve si los casos vienen por año (sin fecha)."],
-      ["Luego, en el mapa: «Cargar datos» y elegir este archivo. Los datos no salen de la computadora."], [""],
-      ["criterio", "residencia o unidad_ejecutora"], ["nivel", "departamento o localidad"],
-      ["area", "nombre del departamento o la localidad (mayúsculas y tildes no importan)"],
-      ["fecha", "día/mes/año de la consulta o del egreso (por ejemplo 15/03/2024). Con la fecha, el período del mapa se elige por días."],
-      ["anio", "año (2015). Solo si no hay fecha: entonces el período se elige por años."],
-      ["sexo", "F o M (también acepta Femenino / Masculino)"],
-      ["edad", "0-4, 5-14, 15-64 o 65+"], ["evento", "clave del evento de la matriz (por ejemplo A09, E03, D59.3)"],
-      ["registro", "policlinica (consultas no urgentes, HCEA) o egreso (egresos hospitalarios). Se muestran por separado."],
-      ["n_especifico", "casos con el código específico (puede venir como <5)"],
-      ["n_ampliado", "casos que se suman con los códigos ampliados y de síntomas (opcional)"],
-      ["usuarios_asse", "usuarios ASSE del área, año, sexo y edad (denominador)"],
-      ["poblacion", "solo si no hay usuarios ASSE: población del censo (INE) del área por sexo y edad; si es un solo censo, deje anio vacío o ponga 2023 y se usa para todos los años"],
-      [""], ["Claves de evento:"]];
-    var ev = document.getElementById("datos-eventos").textContent.trim().split(/\r?\n/).slice(1);
-    ev.forEach(function (l) { var p = l.split(","); inst.push([p[0], p[2] || ""]); });
+    var inst = [["Planilla modelo del simulador agua y salud (mismas variables del anexo técnico del pedido a ASSE)"], [""],
+      ["Hojas: «consultas» (una fila por consulta), «egresos» (una fila por internación) y «usuarios» (población usuaria de ASSE)."],
+      ["Se puede cargar solo consultas o solo egresos, pero siempre con «usuarios». Luego, en el simulador: «Cargar los datos de ASSE»."], [""],
+      ["Identificador de usuario", "código seudonimizado; el mismo en consultas y egresos. Al cargar se reemplaza por un número."],
+      ["Fechas", "día/mes/año (15/03/2024) o fecha de Excel"],
+      ["Edad", "edad simple en años (0 para menores de 1 año)"], ["Sexo", "F o M (también Femenino / Masculino)"],
+      ["Localidad de residencia", "localidad al momento de la atención (una de las 7 del pedido)"],
+      ["Tipo de consulta", "Urgente o No urgente"],
+      ["Motivo de consulta / Diagnóstico", "código CIE-10, con o sin descripción (por ejemplo «K52.1 - Colitis y gastroenteritis tóxicas»)"],
+      ["Diagnósticos secundarios", "uno o varios códigos separados por ; o espacio"],
+      ["Condición al egreso", "Alta, Fallecido, Traslado (según el registro institucional)"],
+      ["Mes o fecha de corte", "1 a 12, o la fecha de corte; si se deja vacío, el número de usuarios vale para todo el año"],
+      ["Número de usuarios", "usuarios únicos de ASSE en cada estrato (localidad, año, mes, sexo y edad)"]];
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(inst), "instrucciones");
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([COLS.anual]), "casos");
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([COLS.usuarios]), "usuarios");
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([COLS.poblacion]), "poblacion");
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([COLS.mensual]), "mensual");
-    XLSX.writeFile(wb, "planilla_modelo_mapa_agua_salud.xlsx");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Identificador de usuario", "Identificador de consulta", "Fecha de consulta", "Edad", "Sexo", "Departamento de residencia", "Localidad de residencia", "Tipo de consulta", "Establecimiento asistencial", "Motivo de consulta", "Diagnóstico principal"]]), "consultas");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Identificador de usuario", "Identificador de internación", "Fecha de ingreso", "Fecha de egreso", "Edad", "Sexo", "Departamento de residencia", "Localidad de residencia", "Establecimiento asistencial", "Diagnóstico principal de egreso", "Diagnósticos secundarios", "Condición al egreso"]]), "egresos");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Año", "Mes", "Departamento", "Localidad", "Sexo", "Edad", "Número de usuarios"]]), "usuarios");
+    XLSX.writeFile(wb, "planilla_modelo_simulador_agua_salud.xlsx");
   }
 
   // ---------- interfaz ----------
   var m = metaActual();
   if (m.archivos && m.archivos.length) {
     var h = "<b>Datos cargados el " + esc(m.fecha) + (m.simulado ? " (marcados como simulados)" : "") + ":</b><ul>";
-    m.archivos.forEach(function (a) { h += "<li>" + esc(a.tipo) + ": " + esc(a.origen) + (a.filas ? " (" + a.filas.toLocaleString("es-UY") + " filas)" : "") + "</li>"; });
+    m.archivos.forEach(function (a) { h += "<li>" + esc(a.tipo) + ": " + esc(a.origen) + " (" + Number(a.filas).toLocaleString("es-UY") + " filas)</li>"; });
     h += "</ul>";
-    if (m.ignoradas && m.ignoradas.length) h += "No se usaron: " + esc(m.ignoradas.join("; ")) + ".";
-    h += " Para no tener que volver a cargarlos, use «Guardar mapa con estos datos».";
-    estado(h);
-    $("panel-carga").open = true;
+    if (m.avisos && m.avisos.length) h += "Avisos: " + esc(m.avisos.join("; ")) + ". ";
+    if (m.ignoradas && m.ignoradas.length) h += "No se usaron (columnas no reconocidas): " + esc(m.ignoradas.join("; ")) + ". ";
+    h += "Para no tener que volver a cargarlos, use «Guardar simulador con estos datos» (ese archivo contiene los datos: guardarlo solo en lugares de acceso restringido).";
+    estado(h); $("panel-carga").open = true;
   }
   $("carga-archivos").addEventListener("change", function () { cargar(this.files); this.value = ""; });
   var zona = $("panel-carga");

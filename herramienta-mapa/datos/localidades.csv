@@ -1,8 +1,8 @@
-localidad,departamento,estado,lat,lon,fuente_coordenada,contaminantes,problemas_senalados
-Guichón,Paysandú,seleccionada,-32.355,-57.199,aproximada,Cianotoxinas; Agrotóxicos / plaguicidas,Agua potable: cianobacterias neurotóxicas y hepatotóxicas (Ao. Guayabos Chico). Agua de recreo: agrotóxicos. Fumigación. Exposición laboral.
-Bella Unión,Artigas,seleccionada,-30.2596,-57.6,Natural Earth,Cianotoxinas,Agua potable: cianobacterias. Cultivos de caña de azúcar y tabaco. Adolescentes que trabajan.
-José Batlle y Ordóñez,Lavalleja,seleccionada,-33.47,-55.12,Natural Earth,Cianotoxinas,Agua potable: cianobacterias.
-Villa Serrana,Lavalleja,seleccionada,-34.317,-54.983,aproximada,Contaminación fecal / microbiológica,Agua potable: contaminación fecal. No se bañan en el embalse (usan piscina).
-Lascano,Rocha,seleccionada,-33.6696,-54.2,Natural Earth,Cianotoxinas; Agrotóxicos / plaguicidas; Contaminación fecal / microbiológica,"Agua potable: cianobacterias, agrotóxicos y contaminación fecal. Fumigación y molinos. Exposición laboral. Se mencionaron linfomas."
-18 de Julio,Rocha,seleccionada,-33.683,-53.55,aproximada,Agrotóxicos / plaguicidas,"Agua potable: agrotóxicos (glifosato, campamento). Recreo: arroyo San Miguel. Fumigación."
-Carmelo,Colonia,seleccionada,-33.9896,-58.3,Natural Earth,Cianotoxinas; Contaminación fecal / microbiológica,Agua potable y de recreo: cianobacterias. Agua de recreo: contaminación fecal.
+localidad,departamento,grupo,lat,lon,fuente_coordenada,alias,problemas_senalados
+Guichón,Paysandú,estudio,-32.355,-57.199,aproximada,,Agua potable: cianobacterias neurotóxicas y hepatotóxicas (Ao. Guayabos Chico). Agua de recreo: agrotóxicos. Fumigación. Exposición laboral.
+Bella Unión,Artigas,estudio,-30.2596,-57.6,Natural Earth,,Agua potable: cianobacterias. Cultivos de caña de azúcar y tabaco. Adolescentes que trabajan.
+José Batlle y Ordóñez,Lavalleja,estudio,-33.47,-55.12,Natural Earth,Batlle y Ordóñez; JBO,Agua potable: cianobacterias.
+Villa Serrana,Lavalleja,estudio,-34.317,-54.983,aproximada,,Agua potable: contaminación fecal. No se bañan en el embalse (usan piscina).
+Lascano,Rocha,estudio,-33.6696,-54.2,Natural Earth,,"Agua potable: cianobacterias, agrotóxicos y contaminación fecal. Fumigación y molinos. Exposición laboral. Se mencionaron linfomas."
+Villa 18 de Julio (San Miguel),Rocha,estudio,-33.683,-53.55,aproximada,18 de Julio; Villa 18 de Julio; San Miguel,"Agua potable: agrotóxicos (glifosato, campamento). Recreo: arroyo San Miguel. Fumigación."
+Carmelo,Colonia,estudio,-33.9896,-58.3,Natural Earth,,Agua potable y de recreo: cianobacterias. Agua de recreo: contaminación fecal.
