@@ -2,13 +2,12 @@
 Nada de esto sale de datos reales. Sirve solo para mostrar qué se vería si ASSE entrega lo pedido.
 
 Lo que se simula (una fila por registro, como en el anexo técnico del pedido):
-  - consultas ambulatorias urgentes (GEO) y no urgentes (HCEA): usuario seudonimizado, fecha, edad simple,
+  - consultas no urgentes y urgentes: usuario seudonimizado, fecha, edad simple,
     sexo, departamento y localidad, tipo de consulta, establecimiento, motivo y diagnóstico;
   - egresos hospitalarios: usuario, fechas de ingreso y egreso, edad, sexo, localidad, establecimiento,
     diagnóstico principal, diagnósticos secundarios y condición al egreso;
   - población usuaria de ASSE por año, mes, localidad, sexo y edad simple (denominador).
-Solo las 7 localidades del pedido, por localidad. Período de prueba: 2015 a 2024
-(el período del pedido todavía no está definido).
+Solo las 7 localidades del pedido, por localidad. Período: 01/01/2015 al 31/12/2025.
 Uso: python3 simular_datos.py   (escribe en ./datos/)
 """
 import csv, datetime, math, os, random
@@ -18,8 +17,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 DATOS = os.path.join(AQUI, "datos")
 os.makedirs(DATOS, exist_ok=True)
 
-ANIOS = list(range(2015, 2025))
-INI, FIN = datetime.date(2015, 1, 1), datetime.date(2024, 12, 31)
+ANIOS = list(range(2015, 2026))
+INI, FIN = datetime.date(2015, 1, 1), datetime.date(2025, 12, 31)
 DIAS = (FIN - INI).days + 1
 
 # ---------------------------------------------------------------------------------------------

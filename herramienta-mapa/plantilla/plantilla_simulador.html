@@ -61,7 +61,7 @@
 <body>
 <header>
   <h1>Agua y salud humana: qué veríamos si ASSE entrega los datos pedidos</h1>
-  <p>Simulador armado sobre el pedido de información a ASSE (Pedido_ASSE_AYS): consultas ambulatorias urgentes (GEO) y no urgentes (HCEA), egresos hospitalarios y población usuaria de ASSE, para las 7 localidades del pedido y <b>siempre por localidad de la consulta o del egreso</b> (donde se hizo la consulta o la internación). Elija el evento, el registro, el período y el indicador. Haga clic en una localidad (en el mapa o en la tabla) para ver su evolución y sus tasas por sexo y edad.</p>
+  <p>Simulador armado sobre el pedido de información a ASSE (Pedido_ASSE_AYS): consultas no urgentes, consultas urgentes, egresos hospitalarios y población usuaria de ASSE, del 01/01/2015 al 31/12/2025, para las 7 localidades del pedido y <b>siempre por localidad de la consulta o del egreso</b> (donde se hizo la consulta o la internación). Elija el evento, el registro, el período y el indicador. Haga clic en una localidad (en el mapa o en la tabla) para ver su evolución y sus tasas por sexo y edad.</p>
 </header>
 <div class="aviso" id="aviso-simulado" style="display:none"><b>DATOS SIMULADOS.</b> Las cifras son ficticias: muestran la forma de lo que se obtendría con los datos pedidos a ASSE. No describen la realidad de ninguna localidad.</div>
 
@@ -92,8 +92,8 @@
 <div class="controles">
   <label>Evento <select id="sel-evento"></select></label>
   <label>Registro <select id="sel-registro">
-    <option value="NU">Consultas no urgentes (HCEA)</option>
-    <option value="U">Consultas urgentes (GEO)</option>
+    <option value="NU">Consultas no urgentes</option>
+    <option value="U">Consultas urgentes</option>
     <option value="E">Egresos hospitalarios</option></select></label>
   <label>Códigos CIE-10 <select id="sel-codigos">
     <option value="p">Solo los principales</option>
@@ -563,7 +563,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var v = valor(a, ind); return isFinite(v) ? fmt(v, IND[ind].dec) + (/^pct|letal/.test(ind) ? "%" : "") : "–";
   }
   function locTxt(r) { return r.o.reg === "E" ? "localidad del egreso" : "localidad de la consulta"; }
-  var REG_TXT = { NU: "consultas no urgentes (HCEA)", U: "consultas urgentes (GEO)", E: "egresos hospitalarios" };
+  var REG_TXT = { NU: "consultas no urgentes", U: "consultas urgentes", E: "egresos hospitalarios" };
   function unidadTxt(r) { return r.per ? "personas" : (r.o.reg === "E" ? "egresos" : "consultas"); }
   function denTxt(r) { return r.per ? "usuarios ASSE (promedio del período)" : "usuarios-año ASSE"; }
   function descripcion(r) {
@@ -833,7 +833,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   // ---------- ficha de indicadores ----------
   function dibujarFicha() {
     var F = [
-      ["Número de consultas o egresos", "Registros con el evento en el período.", "Consultas (HCEA, GEO) o egresos", "Localidad, sexo, edad, tipo de registro, período, mes"],
+      ["Número de consultas o egresos", "Registros con el evento en el período.", "Consultas no urgentes, consultas urgentes o egresos hospitalarios", "Localidad, sexo, edad, tipo de registro, período, mes"],
       ["Número de personas", "Usuarios distintos (identificador seudonimizado) con al menos un registro del evento en el período.", "Consultas o egresos con identificador de usuario", "Ídem"],
       ["Tasa cruda", "Consultas o egresos / usuarios-año ASSE × 10.000 (personas: / usuarios promedio del período). IC95% de Poisson.", "Registros + población usuaria de ASSE (por mes, sexo y edad simple)", "Localidad, sexo, edad, tipo de registro, período"],
       ["Tasa específica por sexo y edad", "Igual que la tasa cruda, dentro de cada sexo y grupo de edad.", "Ídem", "Sexo × grupo de edad, por localidad"],

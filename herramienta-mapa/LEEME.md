@@ -2,12 +2,14 @@
 
 Versión del 14/12/2026, armada sobre el pedido de información a ASSE (**Pedido_ASSE_AYS.docx**, de Anahí) y los comentarios de Alicia Alemán («¿vamos a calcular tasas por departamento? no estamos pidiendo casos por departamento»; «quizás podríamos armar los indicadores a obtener»).
 
+**Período:** del 01/01/2015 al 31/12/2025.
+
 **Los datos de esta versión son ficticios.** Tienen exactamente la forma de lo que se pide a ASSE, pero no describen ninguna localidad real.
 
 ## Qué cambió respecto del mapa anterior (v5)
 - **Todo por localidad de la consulta o del egreso** (la localidad donde se hizo la consulta o la internación). Se quitó el departamento como unidad de análisis: el mapa muestra solo las 7 localidades del pedido. Los límites de los departamentos quedan en gris, solo como referencia.
 - **Datos individuales**, como en el anexo técnico del pedido: una fila por consulta y una fila por egreso, con usuario seudonimizado, fecha, edad simple, sexo, localidad de la consulta o del egreso, tipo de consulta, motivo, diagnóstico principal, diagnósticos secundarios y condición al egreso. El simulador cuenta solo los eventos a partir de los códigos CIE-10.
-- **Registros**, siempre por separado: consultas no urgentes (HCEA), consultas urgentes (GEO) y egresos hospitalarios. El pedido incluye las urgentes, así que volvieron.
+- **Registros**, siempre por separado: consultas no urgentes, consultas urgentes y egresos hospitalarios. El pedido incluye las urgentes, así que volvieron.
 - **Eventos y códigos** según la tabla del pedido: principales y complementarios, incluidos el cáncer anal (exploratorio), la queratinización (L85), el cáncer de piel no melanoma (C44) y Z58.2. Se aplica la regla del pedido: una categoría de 3 caracteres o un rango incluye todas sus subcategorías, y un código de 4 caracteres incluye solo esa subcategoría.
 - **Denominador:** usuarios de ASSE por localidad, año, mes, sexo y edad simple. Si ASSE da cortes en vez de meses, se repite el último corte. Si da grupos de edad en vez de edad simple, también funciona.
 - **Indicadores explícitos** (abajo), con una tabla de «Indicadores que se obtendrían» dentro del simulador.
