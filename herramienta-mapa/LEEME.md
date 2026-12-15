@@ -5,8 +5,8 @@ Versión del 14/12/2026, armada sobre el pedido de información a ASSE (**Pedido
 **Los datos de esta versión son ficticios.** Tienen exactamente la forma de lo que se pide a ASSE, pero no describen ninguna localidad real.
 
 ## Qué cambió respecto del mapa anterior (v5)
-- **Todo por localidad del evento.** Se quitó el departamento como unidad de análisis: el mapa muestra solo las 7 localidades del pedido. Los límites de los departamentos quedan en gris, solo como referencia.
-- **Datos individuales**, como en el anexo técnico del pedido: una fila por consulta y una fila por egreso, con usuario seudonimizado, fecha, edad simple, sexo, localidad del evento, tipo de consulta, motivo, diagnóstico principal, diagnósticos secundarios y condición al egreso. El simulador cuenta solo los eventos a partir de los códigos CIE-10.
+- **Todo por localidad de la consulta o del egreso** (la localidad donde se hizo la consulta o la internación). Se quitó el departamento como unidad de análisis: el mapa muestra solo las 7 localidades del pedido. Los límites de los departamentos quedan en gris, solo como referencia.
+- **Datos individuales**, como en el anexo técnico del pedido: una fila por consulta y una fila por egreso, con usuario seudonimizado, fecha, edad simple, sexo, localidad de la consulta o del egreso, tipo de consulta, motivo, diagnóstico principal, diagnósticos secundarios y condición al egreso. El simulador cuenta solo los eventos a partir de los códigos CIE-10.
 - **Registros**, siempre por separado: consultas no urgentes (HCEA), consultas urgentes (GEO) y egresos hospitalarios. El pedido incluye las urgentes, así que volvieron.
 - **Eventos y códigos** según la tabla del pedido: principales y complementarios, incluidos el cáncer anal (exploratorio), la queratinización (L85), el cáncer de piel no melanoma (C44) y Z58.2. Se aplica la regla del pedido: una categoría de 3 caracteres o un rango incluye todas sus subcategorías, y un código de 4 caracteres incluye solo esa subcategoría.
 - **Denominador:** usuarios de ASSE por localidad, año, mes, sexo y edad simple. Si ASSE da cortes en vez de meses, se repite el último corte. Si da grupos de edad en vez de edad simple, también funciona.
@@ -29,7 +29,7 @@ Versión del 14/12/2026, armada sobre el pedido de información a ASSE (**Pedido
 | Estadía media | Días entre el ingreso y el egreso |
 | Calidad del dato | % sin código CIE-10 (texto libre), sin edad o sin sexo; registros de otras localidades |
 
-Todos se pueden ver por localidad del evento, sexo, grupo de edad, tipo de registro y período (día/mes/año), con solo los códigos principales o con los complementarios, buscando en el diagnóstico o también en el motivo de consulta o en los diagnósticos secundarios.
+Todos se pueden ver por localidad de la consulta o del egreso, sexo, grupo de edad, tipo de registro y período (día/mes/año), con solo los códigos principales o con los complementarios, buscando en el diagnóstico o también en el motivo de consulta o en los diagnósticos secundarios.
 
 **Conjunto de referencia:** como no se piden datos de todo el país, la estandarización y la razón O/E se comparan con el conjunto de las 7 localidades. Si se suman **localidades comparadoras** (eso todavía está abierto en el pedido), se agregan en `datos/localidades.csv` con `grupo = comparadora`.
 
@@ -56,6 +56,6 @@ Se recalcularon los indicadores en Python, en forma independiente y desde los CS
 - Algunas localidades tienen el punto en una ubicación aproximada (Guichón, Villa Serrana y Villa 18 de Julio).
 - Con muy pocos usuarios (Villa Serrana) los intervalos son muy amplios.
 - «Personas» cuenta a cada usuario una vez en el período, con el sexo y la edad de su primer registro. Para eso hace falta que ASSE mantenga el mismo identificador en todo el período, como se pide.
-- **Localidad del evento:** al cargar, si la planilla trae una columna «Localidad del evento» (o «localidad de atención»), se usa esa; si no, la columna «Localidad». El denominador son los usuarios de ASSE de cada localidad, como se pide.
+- **Localidad de la consulta o del egreso:** al cargar, si la planilla trae una columna «Localidad de la consulta», «Localidad del egreso» (o «localidad de atención»), se usa esa; si no, la columna «Localidad». **Ojo:** el pedido a ASSE, tal como está, trae la localidad de residencia y el establecimiento, pero no la localidad de la consulta; hay que pedirla o armarla a partir del establecimiento. El denominador son los usuarios de ASSE de cada localidad, como se pide.
 - La referencia (el conjunto de las 7 localidades) no es la población del país: una O/E mayor a 1 quiere decir «más que el promedio de estas localidades».
 - Son registros asistenciales: las diferencias pueden reflejar acceso y calidad del registro, no solo enfermedad.
