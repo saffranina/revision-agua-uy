@@ -3,11 +3,11 @@ Nada de esto sale de datos reales. Sirve solo para mostrar qué se vería si ASS
 
 Lo que se simula (una fila por registro, como en el anexo técnico del pedido):
   - consultas ambulatorias urgentes (GEO) y no urgentes (HCEA): usuario seudonimizado, fecha, edad simple,
-    sexo, departamento y localidad de residencia, tipo de consulta, establecimiento, motivo y diagnóstico;
-  - egresos hospitalarios: usuario, fechas de ingreso y egreso, edad, sexo, residencia, establecimiento,
+    sexo, departamento y localidad, tipo de consulta, establecimiento, motivo y diagnóstico;
+  - egresos hospitalarios: usuario, fechas de ingreso y egreso, edad, sexo, localidad, establecimiento,
     diagnóstico principal, diagnósticos secundarios y condición al egreso;
   - población usuaria de ASSE por año, mes, localidad, sexo y edad simple (denominador).
-Solo las 7 localidades del pedido, por localidad de residencia. Período de prueba: 2015 a 2024
+Solo las 7 localidades del pedido, por localidad. Período de prueba: 2015 a 2024
 (el período del pedido todavía no está definido).
 Uso: python3 simular_datos.py   (escribe en ./datos/)
 """

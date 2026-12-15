@@ -5,7 +5,7 @@ Versión del 14/12/2026, armada sobre el pedido de información a ASSE (**Pedido
 **Los datos de esta versión son ficticios.** Tienen exactamente la forma de lo que se pide a ASSE, pero no describen ninguna localidad real.
 
 ## Qué cambió respecto del mapa anterior (v5)
-- **Todo por localidad de residencia** del usuario al momento de la atención. Se quitó el departamento como unidad de análisis: el mapa muestra solo las 7 localidades del pedido. Los límites de los departamentos quedan en gris, solo como referencia.
+- **Todo por localidad.** Se quitó el departamento como unidad de análisis: el mapa muestra solo las 7 localidades del pedido. Los límites de los departamentos quedan en gris, solo como referencia.
 - **Datos individuales**, como en el anexo técnico del pedido: una fila por consulta y una fila por egreso, con usuario seudonimizado, fecha, edad simple, sexo, localidad, tipo de consulta, motivo, diagnóstico principal, diagnósticos secundarios y condición al egreso. El simulador cuenta solo los eventos a partir de los códigos CIE-10.
 - **Registros**, siempre por separado: consultas no urgentes (HCEA), consultas urgentes (GEO) y egresos hospitalarios. El pedido incluye las urgentes, así que volvieron.
 - **Eventos y códigos** según la tabla del pedido: principales y complementarios, incluidos el cáncer anal (exploratorio), la queratinización (L85), el cáncer de piel no melanoma (C44) y Z58.2. Se aplica la regla del pedido: una categoría de 3 caracteres o un rango incluye todas sus subcategorías, y un código de 4 caracteres incluye solo esa subcategoría.

@@ -62,7 +62,7 @@
 <body>
 <header>
   <h1>Agua y salud humana: qué veríamos si ASSE entrega los datos pedidos</h1>
-  <p>Simulador armado sobre el pedido de información a ASSE (Pedido_ASSE_AYS): consultas ambulatorias urgentes (GEO) y no urgentes (HCEA), egresos hospitalarios y población usuaria de ASSE, para las 7 localidades del pedido y <b>siempre por localidad de residencia del usuario al momento de la atención</b>. Elija el evento, el registro, el período y el indicador. Haga clic en una localidad (en el mapa o en la tabla) para ver su evolución y sus tasas por sexo y edad.</p>
+  <p>Simulador armado sobre el pedido de información a ASSE (Pedido_ASSE_AYS): consultas ambulatorias urgentes (GEO) y no urgentes (HCEA), egresos hospitalarios y población usuaria de ASSE, para las 7 localidades del pedido y <b>siempre por localidad</b>. Elija el evento, el registro, el período y el indicador. Haga clic en una localidad (en el mapa o en la tabla) para ver su evolución y sus tasas por sexo y edad.</p>
 </header>
 <div class="aviso" id="aviso-simulado" style="display:none"><b>DATOS SIMULADOS.</b> Las cifras son ficticias: muestran la forma de lo que se obtendría con los datos pedidos a ASSE. No describen la realidad de ninguna localidad.</div>
 
@@ -80,11 +80,11 @@
     </div>
     <div class="ayuda"><b>Qué planillas acepta</b> (las mismas bases del anexo técnico del pedido; cada una se reconoce por sus columnas):
       <ul>
-        <li><b>Consultas ambulatorias</b> (una fila por consulta): identificador de usuario, fecha de consulta, edad, sexo, localidad de residencia, tipo de consulta (urgente / no urgente), motivo de consulta y diagnóstico principal. Opcionales: identificador de consulta, departamento, establecimiento.</li>
-        <li><b>Egresos hospitalarios</b> (una fila por internación): identificador de usuario, fecha de ingreso, fecha de egreso, edad, sexo, localidad de residencia, diagnóstico principal de egreso, diagnósticos secundarios y condición al egreso.</li>
+        <li><b>Consultas ambulatorias</b> (una fila por consulta): identificador de usuario, fecha de consulta, edad, sexo, localidad, tipo de consulta (urgente / no urgente), motivo de consulta y diagnóstico principal. Opcionales: identificador de consulta, departamento, establecimiento.</li>
+        <li><b>Egresos hospitalarios</b> (una fila por internación): identificador de usuario, fecha de ingreso, fecha de egreso, edad, sexo, localidad, diagnóstico principal de egreso, diagnósticos secundarios y condición al egreso.</li>
         <li><b>Población usuaria de ASSE</b>: año, mes (o fecha de corte; si no hay, se usa el año), localidad, sexo, edad (simple o en grupos) y número de usuarios.</li>
       </ul>
-      Los diagnósticos pueden venir como «K52.1», «K521» o «K52.1 - Colitis…»: se toma el código. Los registros sin código (texto libre) se cuentan aparte, como calidad del dato. El departamento de residencia no se usa. Los identificadores de usuario se reemplazan por números al cargar.</div>
+      Los diagnósticos pueden venir como «K52.1», «K521» o «K52.1 - Colitis…»: se toma el código. Los registros sin código (texto libre) se cuentan aparte, como calidad del dato. El departamento no se usa. Los identificadores de usuario se reemplazan por números al cargar.</div>
     <div id="carga-estado"></div>
   </div>
 </details>
@@ -120,7 +120,7 @@
     <svg id="forest" xmlns="http://www.w3.org/2000/svg"></svg>
   </div>
   <div id="col-tabla">
-    <h2>Indicadores por localidad de residencia</h2>
+    <h2>Indicadores por localidad</h2>
     <div class="caja-tabla" id="tabla"></div>
     <div id="nota-tabla" class="nota"></div>
     <div id="serie-caja"></div>
@@ -25539,7 +25539,7 @@ Carmelo,2024,M,89,15 15 15 15 15 15 15 15 15 15 15 15
 Carmelo,2024,M,90,11 11 11 11 11 11 11 11 11 11 11 11
 </script>
 <script type="application/json" id="meta">
-{"simulado": true, "fecha": "2026-12-14", "fuente": "simulación", "evento_inicial": "K52.1"}
+{"simulado": true, "fecha": "2026-12-15", "fuente": "simulación", "evento_inicial": "K52.1"}
 </script>
 <script id="lib-xlsx">
 /*! xlsx.js (C) 2013-present SheetJS -- http://sheetjs.com */
@@ -25571,7 +25571,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
 (function () {
   "use strict";
   // =====================================================================================
-  // Simulador agua y salud: indicadores por localidad de residencia a partir de los
+  // Simulador agua y salud: indicadores por localidad a partir de los
   // registros individuales pedidos a ASSE (consultas, egresos y población usuaria).
   // =====================================================================================
 
@@ -25942,7 +25942,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     el("rect", { x: 0, y: 0, width: W, height: H, fill: "#fff" }, svg);
     texto(svg, (r.ev ? r.ev.nombre : "").toUpperCase(), 24, 38, { size: 24, bold: true });
-    texto(svg, nombreInd(ind) + " · " + r.o.P.txt + " · por localidad de residencia", 24, 62, { size: 14, fill: "#333" });
+    texto(svg, nombreInd(ind) + " · " + r.o.P.txt + " · por localidad", 24, 62, { size: 14, fill: "#333" });
     texto(svg, descripcion(r) + (r.ev ? " · CIE-10 " + r.ev.cie10 + (r.o.cod === "pc" && r.ev.cie10_complementarios ? " + " + r.ev.cie10_complementarios : "") : ""), 24, 81, { size: 12, fill: "#555" });
     var g = el("g", {}, svg);
     DEPTOS.forEach(function (d) { el("path", { d: d.path, fill: "#ececf0", stroke: "#ffffff", "stroke-width": 1.2 }, g); });
@@ -25985,7 +25985,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function notaPie(r) {
     return (r.per ? "Personas: cada usuario cuenta una vez en el período (con el sexo y la edad de su primer registro)."
                   : "Cada " + (r.o.reg === "E" ? "egreso" : "consulta") + " cuenta una vez; una persona puede tener varias.") +
-      " Localidad de residencia al momento de la atención.";
+      "";
   }
 
   // ---------- gráfico de tasas con IC95% (o barras) ----------
@@ -26045,7 +26045,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   }
   function dibujarTabla(r, ind) {
     var cols = columnas(r), filas = r.areas.slice().sort(function (a, b) { return (valor(b, ind) || -1) - (valor(a, ind) || -1); });
-    var h = "<table><thead><tr><th>Localidad de residencia</th>" + cols.map(function (c) { return "<th>" + c[0] + "</th>"; }).join("") + "</tr></thead><tbody>";
+    var h = "<table><thead><tr><th>Localidad</th>" + cols.map(function (c) { return "<th>" + c[0] + "</th>"; }).join("") + "</tr></thead><tbody>";
     filas.concat([r.tot]).forEach(function (a) {
       h += "<tr data-li='" + a.li + "' class='" + (a.li < 0 ? "total" : "") + (a.li === SEL ? " elegida" : "") + "'><td>" + esc(a.nombre) + "</td>" +
         cols.map(function (c) { return "<td>" + c[1](a) + "</td>"; }).join("") + "</tr>";
@@ -26172,7 +26172,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     ];
     $("ficha").innerHTML = "<h2>Indicadores que se obtendrían con los datos pedidos a ASSE</h2><div class='caja-tabla'><table><thead><tr><th>Indicador</th><th>Cómo se calcula</th><th>Qué datos del pedido usa</th><th>Se puede ver por</th></tr></thead><tbody>" +
       F.map(function (f) { return "<tr><td>" + f[0] + "</td><td>" + f[1] + "</td><td>" + f[2] + "</td><td>" + f[3] + "</td></tr>"; }).join("") + "</tbody></table></div>" +
-      "<div class='nota'>Todo se calcula por localidad de residencia del usuario al momento de la atención (no por departamento ni por lugar de atención). Si se suman localidades comparadoras, se agregan en la lista de localidades con grupo «comparadora».</div>";
+      "<div class='nota'>Todo se calcula por localidad (no por departamento). Si se suman localidades comparadoras, se agregan en la lista de localidades con grupo «comparadora».</div>";
   }
 
   // ---------- todo ----------
@@ -26470,7 +26470,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       ["Identificador de usuario", "código seudonimizado; el mismo en consultas y egresos. Al cargar se reemplaza por un número."],
       ["Fechas", "día/mes/año (15/03/2024) o fecha de Excel"],
       ["Edad", "edad simple en años (0 para menores de 1 año)"], ["Sexo", "F o M (también Femenino / Masculino)"],
-      ["Localidad de residencia", "localidad al momento de la atención (una de las 7 del pedido)"],
+      ["Localidad", "una de las 7 localidades del pedido"],
       ["Tipo de consulta", "Urgente o No urgente"],
       ["Motivo de consulta / Diagnóstico", "código CIE-10, con o sin descripción (por ejemplo «K52.1 - Colitis y gastroenteritis tóxicas»)"],
       ["Diagnósticos secundarios", "uno o varios códigos separados por ; o espacio"],
@@ -26478,8 +26478,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       ["Mes o fecha de corte", "1 a 12, o la fecha de corte; si se deja vacío, el número de usuarios vale para todo el año"],
       ["Número de usuarios", "usuarios únicos de ASSE en cada estrato (localidad, año, mes, sexo y edad)"]];
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(inst), "instrucciones");
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Identificador de usuario", "Identificador de consulta", "Fecha de consulta", "Edad", "Sexo", "Departamento de residencia", "Localidad de residencia", "Tipo de consulta", "Establecimiento asistencial", "Motivo de consulta", "Diagnóstico principal"]]), "consultas");
-    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Identificador de usuario", "Identificador de internación", "Fecha de ingreso", "Fecha de egreso", "Edad", "Sexo", "Departamento de residencia", "Localidad de residencia", "Establecimiento asistencial", "Diagnóstico principal de egreso", "Diagnósticos secundarios", "Condición al egreso"]]), "egresos");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Identificador de usuario", "Identificador de consulta", "Fecha de consulta", "Edad", "Sexo", "Localidad", "Tipo de consulta", "Establecimiento asistencial", "Motivo de consulta", "Diagnóstico principal"]]), "consultas");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Identificador de usuario", "Identificador de internación", "Fecha de ingreso", "Fecha de egreso", "Edad", "Sexo", "Localidad", "Establecimiento asistencial", "Diagnóstico principal de egreso", "Diagnósticos secundarios", "Condición al egreso"]]), "egresos");
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Año", "Mes", "Departamento", "Localidad", "Sexo", "Edad", "Número de usuarios"]]), "usuarios");
     XLSX.writeFile(wb, "planilla_modelo_simulador_agua_salud.xlsx");
   }
