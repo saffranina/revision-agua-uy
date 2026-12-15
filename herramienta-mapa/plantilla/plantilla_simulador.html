@@ -82,6 +82,7 @@
         <li><b>Consultas ambulatorias</b> (una fila por consulta): identificador de usuario, fecha de consulta, edad, sexo, localidad de la consulta, tipo de consulta (urgente / no urgente), motivo de consulta y diagnóstico principal. Opcionales: identificador de consulta, departamento, establecimiento.</li>
         <li><b>Egresos hospitalarios</b> (una fila por internación): identificador de usuario, fecha de ingreso, fecha de egreso, edad, sexo, localidad del egreso, diagnóstico principal de egreso, diagnósticos secundarios y condición al egreso.</li>
         <li><b>Población usuaria de ASSE</b>: año, mes (o fecha de corte; si no hay, se usa el año), localidad, sexo, edad (simple o en grupos) y número de usuarios.</li>
+        <li><b>Monitoreo del agua de OSE</b> (opcional; una fila por muestra): fecha de la muestra, localidad, contaminante o compuesto y resultado («fuera de norma» / «dentro de norma», o el valor y el límite). Sirve para la razón de tasas con agua fuera de norma.</li>
       </ul>
       Los diagnósticos pueden venir como «K52.1», «K521» o «K52.1 - Colitis…»: se toma el código. Los registros sin código (texto libre) se cuentan aparte, como calidad del dato. El departamento no se usa. Los identificadores de usuario se reemplazan por números al cargar.</div>
     <div id="carga-estado"></div>
@@ -150,6 +151,9 @@ __CONSULTAS_CSV__
 </script>
 <script type="text/plain" id="datos-egresos">
 __EGRESOS_CSV__
+</script>
+<script type="text/plain" id="datos-monitoreo">
+__MONITOREO_CSV__
 </script>
 <script type="text/plain" id="datos-usuarios">
 __USUARIOS_CSV__
@@ -274,6 +278,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   var CONS = parseCSV($("datos-consultas").textContent);
   var EGR = parseCSV($("datos-egresos").textContent);
   var USU = parseCSV($("datos-usuarios").textContent);
+  var MON = parseCSV(($("datos-monitoreo") || { textContent: "" }).textContent);
   if (META.simulado) $("aviso-simulado").style.display = "block";
 
   var LOCIDX = {};
@@ -352,6 +357,35 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   var T_MIN = R.length ? R[0].t : diaDe(Math.floor(MESES0 / 12), 1, 1), T_MAX = R.length ? R[N - 1].t : diaDe(Math.floor(MESES1 / 12), 12, 31);
   var ANIOS = []; for (var yy = partes(T_MIN).y; yy <= partes(T_MAX).y; yy++) ANIOS.push(yy);
 
+  // Monitoreo de OSE: para cada localidad y contaminante, los días «expuestos» = la semana (lunes a domingo)
+  // de una muestra fuera de norma y las 2 semanas siguientes. EXPO[li][CONT] = Uint8Array por día desde T_MIN.
+  var ND = T_MAX - T_MIN + 1, EXPO = [], MON_N = 0, MON_FUERA = 0, MON_CONT = {};
+  for (var li1 = 0; li1 < NL; li1++) EXPO.push({});
+  MON.forEach(function (m) {
+    var li = LOCIDX[norm(m.localidad)], t = leerISO(m.fecha); if (li == null || !isFinite(t)) return;
+    var c = norm(m.contaminante); MON_N++; MON_CONT[c] = 1;
+    if (m.fuera !== "1") return; MON_FUERA++;
+    var lunes = t - ((new Date(t * 864e5).getUTCDay() + 6) % 7), arr = EXPO[li][c] || (EXPO[li][c] = new Uint8Array(ND));
+    for (var d = lunes; d < lunes + 21; d++) if (d >= T_MIN && d <= T_MAX) arr[d - T_MIN] = 1;
+  });
+  var AGUA_CONT = norm("Exposición al agua contaminada");
+  function expoDe(li, cont) {   // días expuestos de una localidad para el contaminante del evento (Z58.2: cualquiera)
+    var c = norm(cont);
+    if (c !== AGUA_CONT) return EXPO[li][c] || null;
+    var ks = Object.keys(EXPO[li]); if (!ks.length) return null;
+    var u = new Uint8Array(ND); ks.forEach(function (k) { var a = EXPO[li][k]; for (var i = 0; i < ND; i++) if (a[i]) u[i] = 1; }); return u;
+  }
+  function hayMonitoreo(ev) { if (!ev || !MON_N) return false; var c = norm(ev.contaminante); return c === AGUA_CONT || !!MON_CONT[c]; }
+  // usuarios-año de cada mes del período, solo en los días expuestos (exp = 1) o no expuestos (exp = 0)
+  function pesosMesExpo(t0, t1, arr, exp) {
+    var w = new Float64Array(NM);
+    for (var t = Math.max(t0, T_MIN); t <= Math.min(t1, T_MAX); t++) {
+      if ((arr && arr[t - T_MIN] ? 1 : 0) !== exp) continue;
+      var p = partes(t), k = p.y * 12 + p.m - 1 - MESES0; if (k >= 0 && k < NM) w[k] += 1 / 365.25;
+    }
+    return w;
+  }
+
   // ---------- indicadores ----------
   var IND = {
     n: { nom: "Número de casos (n)", dec: 0 },
@@ -360,7 +394,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     rme: { nom: "Razón observados / esperados", dec: 2, ic: true },
     pct_comp: { nom: "% captado solo por códigos complementarios", dec: 1 },
     pct_extra: { nom: "% captado solo por motivo de consulta", dec: 1 },
-    rpp: { nom: "Registros por persona", dec: 2 },
+    rr_agua: { nom: "Razón de tasas con agua fuera de norma", dec: 2, ic: true },
     letal: { nom: "Letalidad hospitalaria (% fallecidos al egreso)", dec: 1, ic: true },
     estadia: { nom: "Estadía media (días)", dec: 1 }
   };
@@ -368,7 +402,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     var reg = $("sel-registro").value, e = EV[$("sel-evento").value], l = ["n", "tasa", "tasa_est", "rme"];
     if (e && e.cie10_complementarios && $("sel-codigos").value === "pc") l.push("pct_comp");
     if ($("sel-donde").value === "2") l.push("pct_extra");
-    if (HAY_ID) l.push("rpp");
+    if (hayMonitoreo(e)) l.push("rr_agua");
     if (reg === "E") l.push("letal", "estadia");
     return l;
   }
@@ -492,16 +526,36 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       var ir = icPois(a.n); a.rmeIC = a.esp > 0 ? [ir[0] / a.esp, ir[1] / a.esp] : [NaN, NaN];
       a.pct_comp = a.epi > 0 ? a.soloComp / a.epi * 100 : NaN;
       a.pct_extra = a.epi > 0 ? a.soloExtra / a.epi * 100 : NaN;
-      a.rpp = a.per > 0 ? a.epi / a.per : NaN;
+      a.rr = NaN; a.rrIC = [NaN, NaN];
       a.letal = a.epi > 0 ? a.fall / a.epi * 100 : NaN; a.letalIC = icWilson(a.fall, a.epi);
       a.estadia = a.nEst > 0 ? a.sumEst / a.nEst : NaN;
       a.loc = a.li >= 0 ? LOCS[a.li] : null;
     });
+    // Razón de tasas con agua fuera de norma (consultas o egresos; ventana: semana de la muestra y 2 siguientes)
+    if (hayMonitoreo(EV[o.ev])) {
+      var cont = EV[o.ev].contaminante, EXP = areas.map(function (a) { return expoDe(a.li, cont); });
+      areas.forEach(function (a) { a.nE = 0; a.nN = 0; a.ptE = 0; a.ptN = 0; a.diasE = 0; });
+      recorrer(o, P.t0, P.t1, function (rg) { var x = EXP[rg.li]; if (x && x[rg.t - T_MIN]) areas[rg.li].nE++; else areas[rg.li].nN++; });
+      areas.forEach(function (a) {
+        var wE = pesosMesExpo(P.t0, P.t1, EXP[a.li], 1), wN = pesosMesExpo(P.t0, P.t1, EXP[a.li], 0);
+        SX.forEach(function (s) { GS.forEach(function (g) { a.ptE += personaTiempo(a.li, s, g, wE); a.ptN += personaTiempo(a.li, s, g, wN); }); });
+        for (var t = P.t0; t <= P.t1; t++) if (EXP[a.li] && EXP[a.li][t - T_MIN]) a.diasE++;
+      });
+      tot.nE = 0; tot.nN = 0; tot.ptE = 0; tot.ptN = 0; tot.diasE = NaN;
+      areas.forEach(function (a) { tot.nE += a.nE; tot.nN += a.nN; tot.ptE += a.ptE; tot.ptN += a.ptN; });
+      areas.concat([tot]).forEach(function (a) {
+        if (!(a.ptE > 0) || !(a.ptN > 0)) { a.rr = NaN; a.rrIC = [NaN, NaN]; return; }
+        a.tasaE = a.nE / a.ptE * 1e4; a.tasaN = a.nN / a.ptN * 1e4;
+        a.rr = a.tasaN > 0 ? a.tasaE / a.tasaN : NaN;
+        if (a.nE > 0 && a.nN > 0) { var se = Math.sqrt(1 / a.nE + 1 / a.nN); a.rrIC = [a.rr * Math.exp(-1.959964 * se), a.rr * Math.exp(1.959964 * se)]; }
+        else a.rrIC = [NaN, NaN];
+      });
+    }
     return { o: o, areas: areas, tot: tot, ev: EV[o.ev], per: per };
   }
   function oculto(a) { return $("chk-cinco").checked && a.n > 0 && a.n < 5; }
-  function valor(a, ind) { if (oculto(a) && ind !== "n") return NaN; return { n: a.n, tasa: a.tasa, tasa_est: a.est, rme: a.rme, pct_comp: a.pct_comp, pct_extra: a.pct_extra, rpp: a.rpp, letal: a.letal, estadia: a.estadia }[ind]; }
-  function icDe(a, ind) { return { tasa: a.tasaIC, tasa_est: a.estIC, rme: a.rmeIC, letal: a.letalIC }[ind] || [NaN, NaN]; }
+  function valor(a, ind) { if (oculto(a) && ind !== "n") return NaN; return { n: a.n, tasa: a.tasa, tasa_est: a.est, rme: a.rme, pct_comp: a.pct_comp, pct_extra: a.pct_extra, rr_agua: a.rr, letal: a.letal, estadia: a.estadia }[ind]; }
+  function icDe(a, ind) { return { tasa: a.tasaIC, tasa_est: a.estIC, rme: a.rmeIC, letal: a.letalIC, rr_agua: a.rrIC }[ind] || [NaN, NaN]; }
   function textoN(a) { return oculto(a) ? "<5" : fmt(a.n, 0); }
   function textoIC(x, d) { return isFinite(x[0]) && isFinite(x[1]) ? fmt(x[0], d) + "–" + fmt(x[1], d) : "–"; }
   function textoVal(a, ind) {
@@ -543,6 +597,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       (oculto(a) ? "" : "<br>Tasa: " + fmt(a.tasa, 1) + " x 10.000 (IC95% " + textoIC(a.tasaIC, 1) + ")" +
         "<br>Estandarizada por edad: " + fmt(a.est, 1) + " (IC95% " + textoIC(a.estIC, 1) + ")" +
         "<br>Observados/esperados: " + fmt(a.rme, 2) + " (IC95% " + textoIC(a.rmeIC, 2) + ")" +
+        (isFinite(a.rr) ? "<br>Razón de tasas con agua fuera de norma: " + fmt(a.rr, 2) + " (IC95% " + textoIC(a.rrIC, 2) + ")" : "") +
         (r.o.reg === "E" ? "<br>Letalidad: " + fmt(a.letal, 1) + "% · estadía media " + fmt(a.estadia, 1) + " días" : "")) +
       (a.loc && a.loc.problemas_senalados ? "<br><br><b>Problemas señalados (13/11):</b> " + esc(a.loc.problemas_senalados) : "") +
       (a.loc && a.loc.fuente_coordenada === "aproximada" ? "<br><i>Ubicación aproximada del punto</i>" : "") + "<br><i>Clic para ver el detalle</i>";
@@ -565,7 +620,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     DEPTOS.forEach(function (d) { el("path", { d: d.path, fill: "#ececf0", stroke: "#ffffff", "stroke-width": 1.2 }, g); });
     DEPTOS.forEach(function (d) { texto(g, d.nombre, d.lab[0], d.lab[1], { anchor: "middle", size: 10, fill: "#a4a4ad" }); });
     var vals = r.areas.map(function (a) { return valor(a, ind); }).filter(isFinite), max = vals.length ? Math.max.apply(null, vals) : 1;
-    if (ind === "rme") max = Math.max(max, 2);
+    if (ind === "rme" || ind === "rr_agua") max = Math.max(max, 2);
     var lista = r.areas.slice().sort(function (a, b) { return (valor(b, ind) || 0) - (valor(a, ind) || 0); });
     var etiquetas = [];
     lista.forEach(function (a) {
@@ -617,14 +672,14 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     texto(f, (r.ev ? r.ev.nombre : "") + " · " + REG_TXT[r.o.reg] + " · " + r.o.P.txt, 24, 48, { size: 12, fill: "#555" });
     var max = 0;
     filas.forEach(function (a) { var v = valor(a, ind), ic = icDe(a, ind); if (isFinite(v)) max = Math.max(max, v); if (conIC && isFinite(ic[1]) && isFinite(v)) max = Math.max(max, ic[1]); });
-    if (ind === "rme") max = Math.max(max, 1.5); max = max > 0 ? max * 1.05 : 1;
+    if (ind === "rme" || ind === "rr_agua") max = Math.max(max, 1.5); max = max > 0 ? max * 1.05 : 1;
     var sx = function (v) { return x0 + Math.min(v, max) / max * (x1 - x0); }, y0 = 70;
     [0, 0.25, 0.5, 0.75, 1].forEach(function (q) { var x = sx(max * q);
       el("line", { x1: x, x2: x, y1: y0 - 8, y2: y0 + filas.length * 30, stroke: "#e2e2e8" }, f);
       texto(f, fmt(max * q, IND[ind].dec > 1 ? 1 : IND[ind].dec), x, y0 + filas.length * 30 + 16, { anchor: "middle", size: 11, fill: "#555" }); });
-    var ref = ind === "rme" ? 1 : valor(r.tot, ind);
+    var ref = ind === "rme" || ind === "rr_agua" ? 1 : valor(r.tot, ind);
     if (isFinite(ref) && ind !== "n") { el("line", { x1: sx(ref), x2: sx(ref), y1: y0 - 8, y2: y0 + filas.length * 30, stroke: "#b3261e", "stroke-dasharray": "5,4", "stroke-width": 1.5 }, f);
-      texto(f, ind === "rme" ? "1 = igual al conjunto" : "conjunto", sx(ref) + 4, y0 - 12, { size: 11, fill: "#b3261e" }); }
+      texto(f, ind === "rme" ? "1 = igual al conjunto" : ind === "rr_agua" ? "1 = igual que con agua en norma" : "conjunto", sx(ref) + 4, y0 - 12, { size: 11, fill: "#b3261e" }); }
     filas.forEach(function (a, i) {
       var y = y0 + i * 30 + 15, v = valor(a, ind), ic = icDe(a, ind), esTot = a.li < 0;
       texto(f, a.nombre, 24, y + 4, { size: 13, bold: esTot || SEL === a.li, fill: SEL === a.li ? "#e8590c" : "#111" });
@@ -653,7 +708,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       ["Estandarizada x 10.000 (IC95%)", function (a) { return conIC(a, "tasa_est", a.estIC, 1); }],
       ["O/E (IC95%)", function (a) { return conIC(a, "rme", a.rmeIC, 2); }]];
     if (!r.per && HAY_ID) c.splice(1, 0, ["Personas", function (a) { return oculto(a) ? "–" : fmt(a.per, 0); }]);
-    if (HAY_ID) c.push(["Registros por persona", function (a) { return textoVal(a, "rpp"); }]);
+    if (hayMonitoreo(r.ev)) c.push(["Razón de tasas agua fuera de norma (IC95%)", function (a) { return conIC(a, "rr_agua", a.rrIC, 2); }]);
     if (r.ev && r.ev.cie10_complementarios && o.cod === "pc") c.push(["% solo complementarios", function (a) { return textoVal(a, "pct_comp"); }]);
     if (o.donde === "2") c.push([o.reg === "E" ? "% solo diag. secundario" : "% solo motivo", function (a) { return textoVal(a, "pct_extra"); }]);
     if (o.reg === "E") c.push(["Letalidad % (IC95%)", function (a) { return conIC(a, "letal", a.letalIC, 1); }],
@@ -673,6 +728,9 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     $("nota-tabla").innerHTML = "Denominador: " + denTxt(r) + (DENOM_MENSUAL ? " (usuarios de cada mes, en proporción a los días del período)" : " (usuarios de cada año, en proporción a los días del período)") +
       ". IC95%: Poisson (Byar) para tasas y O/E; Dobson para la estandarizada; Wilson para la letalidad. Estandarizada: método directo por edad (" +
       GRUPOS.map(function (g) { return g[2]; }).join(", ") + "), con los usuarios del conjunto de las localidades como población estándar. O/E: casos observados sobre los esperados con las tasas del conjunto por sexo y edad (1 = igual al conjunto)." +
+      (hayMonitoreo(r.ev) ? " Razón de tasas con agua fuera de norma: tasa de " + (r.o.reg === "E" ? "egresos" : "consultas") + " en las semanas con una muestra de OSE de " +
+        r.ev.contaminante.toLowerCase() + " por encima del límite y las 2 semanas siguientes, dividida por la tasa del resto del período (1 = igual; mayor a 1 = más casos con agua fuera de norma). IC95% de Poisson (aproximación logarítmica)." +
+        (META.simulado ? " El monitoreo de OSE de este simulador también es simulado." : "") : "") +
       ($("chk-cinco").checked ? " Conteos de 1 a 4: «<5» y sin tasas." : "");
   }
 
@@ -764,6 +822,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       ["Con el evento solo por código complementario", r.ev && r.ev.cie10_complementarios ? (o.cod === "pc" ? fmt(r.tot.soloComp, 0) + " de " + fmt(r.tot.epi, 0) : "(elegir «principales + complementarios»)") : "el evento no tiene complementarios"],
       ["Registros con localidad que no es de las 7 (no se usan)", fmt(nl, 0)],
       ["Identificador de usuario", HAY_ID ? (sinId ? fmt(sinId, 0) + " registros sin identificador" : "todos los registros lo tienen") : "no viene: no se pueden contar personas"],
+      ["Monitoreo de OSE", MON_N ? fmt(MON_N, 0) + " muestras, " + fmt(MON_FUERA, 0) + " fuera de norma" + (META.simulado ? " (simulado)" : "") : "no se cargó: no se puede calcular la razón de tasas con agua fuera de norma"],
       ["Denominador", (DENOM_MENSUAL ? "por mes" : "por año") + ", " + (DENOM_EDAD_SIMPLE ? "edad simple" : "grupos de edad") + (Object.keys(DENOM_AVISO).length ? " (atención: grupos que no coinciden con los del simulador: " + Object.keys(DENOM_AVISO).join(", ") + ")" : "")]
     ];
     $("calidad").innerHTML = "<h2>Calidad del dato</h2><div class='caja-tabla'><table><tbody>" +
@@ -781,7 +840,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       ["Tasa estandarizada por edad", "Método directo; población estándar: usuarios del conjunto de las localidades. IC95% de Dobson. Permite comparar localidades con distinta estructura de edad.", "Ídem", "Localidad, sexo, tipo de registro, período"],
       ["Razón observados / esperados", "Casos observados / esperados con las tasas del conjunto por sexo y edad (estandarización indirecta). 1 = igual al conjunto. IC95% de Poisson.", "Ídem", "Localidad, tipo de registro, período"],
       ["Evolución y estacionalidad", "Tasa por año y número de registros por mes calendario.", "Registros con fecha (día, mes y año) + usuarios por mes", "Localidad, año, mes"],
-      ["Registros por persona", "Consultas o egresos / personas: cuánto se repite la consulta.", "Registros con identificador de usuario", "Localidad, tipo de registro"],
+      ["Razón de tasas con agua fuera de norma", "Se cruzan los registros de ASSE con el monitoreo del agua de OSE de la misma localidad. Semanas «fuera de norma»: la semana de una muestra con el compuesto por encima del límite y las 2 siguientes. Razón = (consultas o egresos en esas semanas / usuarios-año de esas semanas) ÷ (consultas o egresos del resto del período / usuarios-año del resto). 1 = igual; mayor a 1 = más casos con agua fuera de norma. IC95% de Poisson: RR × exp(±1,96 × √(1/n fuera + 1/n en norma)). Ejemplo: gastroenteritis aguda en las 2 semanas siguientes a una muestra con microcistina alta, frente al resto del período.", "Registros con fecha + población usuaria + monitoreo de OSE (fecha, localidad, compuesto y resultado)", "Localidad, evento, sexo, edad, tipo de registro, período"],
       ["% captado solo por códigos complementarios", "Parte de los registros que aparece solo con los códigos complementarios (síntomas, inespecíficos).", "Diagnóstico con código CIE-10", "Localidad, evento"],
       ["% captado solo por motivo de consulta / diagnóstico secundario", "Parte de los registros que no tiene el evento en el diagnóstico principal.", "Motivo de consulta (consultas) o diagnósticos secundarios (egresos)", "Localidad, evento"],
       ["Letalidad hospitalaria", "Egresos con condición «fallecido» / egresos del evento × 100. IC95% de Wilson.", "Egresos: condición al egreso", "Localidad, sexo, edad, período"],
@@ -810,12 +869,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   $("btn-csv").addEventListener("click", function () {
     var r = ULT; if (!r) return;
     var nf = function (x, d) { return isFinite(x) ? x.toFixed(d) : ""; };
-    var lin = ["localidad,n,personas,episodios,denominador,tasa_x10000,tasa_ic95_inf,tasa_ic95_sup,tasa_estandarizada,estand_ic95_inf,estand_ic95_sup,esperados,razon_obs_esp,oe_ic95_inf,oe_ic95_sup,pct_solo_complementarios,pct_solo_motivo_o_secundario,registros_por_persona,letalidad_pct,estadia_media,evento,registro,codigos,donde,unidad,desde,hasta,sexo,edad,datos"];
+    var lin = ["localidad,n,personas,episodios,denominador,tasa_x10000,tasa_ic95_inf,tasa_ic95_sup,tasa_estandarizada,estand_ic95_inf,estand_ic95_sup,esperados,razon_obs_esp,oe_ic95_inf,oe_ic95_sup,pct_solo_complementarios,pct_solo_motivo_o_secundario,razon_tasas_agua_fuera_norma,rr_ic95_inf,rr_ic95_sup,n_agua_fuera_norma,n_agua_en_norma,usuarios_anio_fuera_norma,usuarios_anio_en_norma,letalidad_pct,estadia_media,evento,registro,codigos,donde,unidad,desde,hasta,sexo,edad,datos"];
     r.areas.concat([r.tot]).forEach(function (a) {
       var s = oculto(a);
       lin.push(['"' + a.nombre + '"', s ? "<5" : a.n, s ? "" : a.per, s ? "" : a.epi, nf(a.den, 1), s ? "" : nf(a.tasa, 2), s ? "" : nf(a.tasaIC[0], 2), s ? "" : nf(a.tasaIC[1], 2),
         s ? "" : nf(a.est, 2), s ? "" : nf(a.estIC[0], 2), s ? "" : nf(a.estIC[1], 2), s ? "" : nf(a.esp, 2), s ? "" : nf(a.rme, 3), s ? "" : nf(a.rmeIC[0], 3), s ? "" : nf(a.rmeIC[1], 3),
-        s ? "" : nf(a.pct_comp, 1), s ? "" : nf(a.pct_extra, 1), s ? "" : nf(a.rpp, 2), s || r.o.reg !== "E" ? "" : nf(a.letal, 1), s || r.o.reg !== "E" ? "" : nf(a.estadia, 1),
+        s ? "" : nf(a.pct_comp, 1), s ? "" : nf(a.pct_extra, 1), s ? "" : nf(a.rr, 3), s ? "" : nf(a.rrIC[0], 3), s ? "" : nf(a.rrIC[1], 3), s || a.nE == null ? "" : a.nE, s || a.nN == null ? "" : a.nN, s || a.ptE == null ? "" : nf(a.ptE, 1), s || a.ptN == null ? "" : nf(a.ptN, 1), s || r.o.reg !== "E" ? "" : nf(a.letal, 1), s || r.o.reg !== "E" ? "" : nf(a.estadia, 1),
         r.o.ev, r.o.reg, r.o.cod, r.o.donde, r.o.unidad, iso(r.o.P.t0), iso(r.o.P.t1), r.o.sexo || "todos", r.o.edad >= 0 ? GRUPOS[r.o.edad][2] : "todas", META.simulado ? "SIMULADOS" : "reales"].join(","));
     });
     descargar(new Blob(["﻿" + lin.join("\n")], { type: "text/csv;charset=utf-8" }), "tabla_" + r.o.ev + "_" + r.o.reg + "_" + iso(r.o.P.t0) + "_" + iso(r.o.P.t1) + (META.simulado ? "_SIMULADO" : "") + ".csv");
@@ -866,7 +925,12 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     [/^(condicion_al_egreso|condicion_de_egreso|condicion_egreso|tipo_de_egreso)/, "condicion"],
     [/^(ano|anio|year)$/, "anio"],
     [/^(mes|mes_o_fecha_de_corte|fecha_de_corte|mes_de_referencia)$/, "mes"],
-    [/^(numero_de_usuarios|usuarios|n_usuarios|cantidad_de_usuarios|usuarios_asse|cantidad)$/, "usuarios"]
+    [/^(numero_de_usuarios|usuarios|n_usuarios|cantidad_de_usuarios|usuarios_asse|cantidad)$/, "usuarios"],
+    [/^(fecha_de_muestra|fecha_muestra|fecha_de_la_muestra|fecha_de_muestreo|fecha_muestreo)$/, "fecha"],
+    [/^(resultado|fuera_de_norma|cumple|conformidad|estado)$/, "resultado"],
+    [/^(compuesto|parametro|analito|determinacion)$/, "compuesto"],
+    [/^(valor|concentracion|resultado_numerico)$/, "valor"],
+    [/^(limite|valor_limite|limite_maximo|norma|valor_maximo_permitido)$/, "limite"]
   ];
   function nombreCol(k) { if (k === "cie10" || k === "cie10_complementarios" || k === "contaminante" || k === "lat" || k === "lon") return k; for (var i = 0; i < REGLAS.length; i++) if (REGLAS[i][0].test(k)) return REGLAS[i][1]; return k; }
   function cabecera(c0) { var cab = c0.map(function (h) { return nombreCol(clave(h)); }); return cab.map(function (k, i) { return cab.indexOf(k) < i ? clave(c0[i]) : k; }); }
@@ -915,12 +979,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (t("cie10") && t("contaminante")) return "eventos";
     if (t("localidad") && t("lat")) return "localidades";
     if (t("usuarios") && t("localidad")) return "usuarios";
+    if (t("localidad") && t("fecha") && (t("resultado") || t("limite")) && (t("contaminante") || t("compuesto"))) return "monitoreo";
     if (t("fecha_egreso") || t("condicion") || t("id_internacion") || t("dx_secundarios")) return "egresos";
     if (t("fecha") && (t("dx") || t("motivo"))) return "consultas";
     return null;
   }
-  var NOMBRE = { consultas: "consultas ambulatorias", egresos: "egresos hospitalarios", usuarios: "población usuaria de ASSE (denominador)", eventos: "lista de eventos", localidades: "lista de localidades" };
-  var OBLIG = { consultas: ["fecha", "localidad"], egresos: ["localidad"], usuarios: ["anio", "localidad", "sexo", "edad", "usuarios"], eventos: ["evento", "cie10"], localidades: ["localidad", "lat", "lon"] };
+  var NOMBRE = { monitoreo: "monitoreo del agua de OSE", consultas: "consultas ambulatorias", egresos: "egresos hospitalarios", usuarios: "población usuaria de ASSE (denominador)", eventos: "lista de eventos", localidades: "lista de localidades" };
+  var OBLIG = { monitoreo: ["fecha", "localidad"], consultas: ["fecha", "localidad"], egresos: ["localidad"], usuarios: ["anio", "localidad", "sexo", "edad", "usuarios"], eventos: ["evento", "cie10"], localidades: ["localidad", "lat", "lon"] };
 
   // ---------- normalización ----------
   function fecha(v) {
@@ -950,6 +1015,19 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
   function cods(v) { var out = [], re = /\b([A-Za-z])(\d{2})(?:\.?([0-9A-Za-z]))?\b/g, m; while ((m = re.exec(String(v || "")))) out.push((m[1] + m[2] + (m[3] || "")).toUpperCase()); return out.join(" "); }
   function tipoConsulta(v) { var s = clave(v); if (!s) return ""; if (/no_?urg|policlin|hcea|program|coordin/.test(s)) return "NU"; if (/urg|emerg|geo/.test(s)) return "U"; return ""; }
   function condicion(v) { var s = clave(v); if (!s) return ""; if (/fallec|muert|obito|defunc|exitus/.test(s)) return "fallecido"; if (/trasl/.test(s)) return "traslado"; if (/alta/.test(s)) return "alta"; return s.slice(0, 20); }
+  // Grupo de compuestos (el mismo nombre que la columna «contaminante» de la lista de eventos)
+  function grupo(v) {
+    var s = clave(v); if (!s) return "";
+    if (/microcist|cianotox|cianobact|cilindrosperm|saxitox|anatox/.test(s)) return "Cianotoxinas";
+    if (/plaguic|agrotox|glifosat|ampa|atrazin|2_4_d|clorpirif|herbicid|insecticid|fungicid/.test(s)) return "Plaguicidas";
+    if (/coliform|coli|enterococ|fecal|patogen|microbiol/.test(s)) return "Patógenos fecales";
+    if (/trihalomet|thm|cloroform|bromodiclorometano/.test(s)) return "Trihalometanos";
+    if (/nitrat|nitrit/.test(s)) return "Nitratos";
+    if (/arsen/.test(s)) return "Arsénico";
+    if (/plomo/.test(s)) return "Plomo";
+    if (/sodio|clorur|salin/.test(s)) return "Sodio";
+    return String(v).trim();
+  }
   function campo(v) { return String(v == null ? "" : v).replace(/[,\r\n"]/g, " ").trim(); }
   function citar(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
 
@@ -962,13 +1040,23 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
     if (ix("localidad_evento") >= 0) { cab = cab.map(function (k) { return k === "localidad" ? "localidad_otra" : k === "localidad_evento" ? "localidad" : k; }); }
     var faltan = OBLIG[tipo].filter(function (c) { return ix(c) < 0; });
     if (tipo === "egresos" && ix("fecha_egreso") < 0 && ix("fecha_ingreso") < 0 && ix("fecha") < 0) faltan.push("fecha de egreso");
-    if (tipo !== "usuarios" && tipo !== "eventos" && tipo !== "localidades" && ix("dx") < 0 && ix("motivo") < 0) faltan.push("diagnóstico");
+    if (tipo !== "usuarios" && tipo !== "monitoreo" && tipo !== "eventos" && tipo !== "localidades" && ix("dx") < 0 && ix("motivo") < 0) faltan.push("diagnóstico");
     if (faltan.length) throw new Error(origen + ": faltan las columnas " + faltan.join(", ") + " (se encontraron: " + tabla.orig.join(", ") + ").");
     var g = function (f, c) { var i = ix(c); return i >= 0 ? f[i] : ""; }, malas = [], lineas, sinTipo = 0;
     if (tipo === "eventos" || tipo === "localidades") {
       return { texto: [cab.join(",")].concat(tabla.filas.map(function (f) { return f.map(citar).join(","); })).join("\n"), filas: tabla.filas.length };
     }
-    if (tipo === "consultas") {
+    if (tipo === "monitoreo") {
+      lineas = ["localidad,fecha,contaminante,fuera"];
+      tabla.filas.forEach(function (f) {
+        var fe = fecha(g(f, "fecha")); if (fe === "?") { if (malas.length < 3) malas.push(g(f, "fecha")); return; }
+        var c = grupo(g(f, "contaminante") || g(f, "compuesto")), res = clave(g(f, "resultado")), v = +numero(g(f, "valor")), lim = +numero(g(f, "limite")), fuera;
+        if (!c) return;
+        if (isFinite(v) && isFinite(lim) && String(g(f, "valor")).trim() !== "" && String(g(f, "limite")).trim() !== "") fuera = v > lim;
+        else fuera = /fuera|no_cumple|supera|excede|^si$|^1$|^true$|positiv|no_conforme/.test(res);
+        lineas.push([campo(g(f, "localidad")), fe, c, fuera ? 1 : 0].join(","));
+      });
+    } else if (tipo === "consultas") {
       lineas = ["u,fecha,edad,sexo,localidad,tipo,motivo,dx"];
       tabla.filas.forEach(function (f) {
         var fe = fecha(g(f, "fecha")); if (fe === "?") { if (malas.length < 3) malas.push(g(f, "fecha")); return; }
@@ -1061,7 +1149,8 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       if (!Object.keys(datos).length) throw new Error("No se reconoció ninguna planilla. Revise los nombres de las columnas (vea «Qué planillas acepta»).");
       var registros = datos.consultas || datos.egresos;
       if (registros && !datos.usuarios) throw new Error("Falta la planilla de población usuaria de ASSE (el denominador).");
-      if (datos.usuarios && !registros) throw new Error("Falta la planilla de consultas o la de egresos.");
+      if (datos.monitoreo && !registros && !datos.usuarios) { /* solo monitoreo: se suma a los datos que ya tiene el simulador */ }
+      else if (datos.usuarios && !registros) throw new Error("Falta la planilla de consultas o la de egresos.");
       var nuevos = {}, archivos = [];
       Object.keys(datos).forEach(function (t) { nuevos[t] = datos[t].texto; archivos.push({ tipo: NOMBRE[t], origen: datos[t].origen, filas: datos[t].filas }); });
       if (registros) {
@@ -1069,6 +1158,7 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
         if (!datos.egresos) { nuevos.egresos = "u,ingreso,egreso,edad,sexo,localidad,dx,sec,cond"; avisos.push("no se cargaron egresos"); }
       }
       var meta = metaActual();
+      if (registros && !datos.monitoreo) { nuevos.monitoreo = "localidad,fecha,contaminante,fuera"; avisos.push("no se cargó el monitoreo de OSE (sin razón de tasas con agua fuera de norma)"); }
       if (registros) { meta.simulado = !$("carga-reales").checked; meta.fuente = $("carga-reales").checked ? "ASSE" : meta.fuente; }
       meta.fecha = hoy(); meta.archivos = archivos; meta.ignoradas = ignoradas; meta.avisos = avisos;
       var html = armar(nuevos, meta);
@@ -1097,11 +1187,13 @@ var o=[];var l=Array.isArray(e);for(f=n.s.c;f<=n.e.c;++f)s[f]=ya(f);for(var c=n.
       ["Diagnósticos secundarios", "uno o varios códigos separados por ; o espacio"],
       ["Condición al egreso", "Alta, Fallecido, Traslado (según el registro institucional)"],
       ["Mes o fecha de corte", "1 a 12, o la fecha de corte; si se deja vacío, el número de usuarios vale para todo el año"],
-      ["Número de usuarios", "usuarios únicos de ASSE en cada estrato (localidad, año, mes, sexo y edad)"]];
+      ["Número de usuarios", "usuarios únicos de ASSE en cada estrato (localidad, año, mes, sexo y edad)"],
+      ["Monitoreo de OSE (opcional)", "una fila por muestra: fecha, localidad, contaminante o compuesto, y resultado (Fuera de norma / Dentro de norma) o valor y límite"]];
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(inst), "instrucciones");
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Identificador de usuario", "Identificador de consulta", "Fecha de consulta", "Edad", "Sexo", "Localidad de la consulta", "Tipo de consulta", "Establecimiento asistencial", "Motivo de consulta", "Diagnóstico principal"]]), "consultas");
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Identificador de usuario", "Identificador de internación", "Fecha de ingreso", "Fecha de egreso", "Edad", "Sexo", "Localidad del egreso", "Establecimiento asistencial", "Diagnóstico principal de egreso", "Diagnósticos secundarios", "Condición al egreso"]]), "egresos");
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Año", "Mes", "Departamento", "Localidad", "Sexo", "Edad", "Número de usuarios"]]), "usuarios");
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([["Fecha de muestra", "Localidad", "Contaminante", "Compuesto", "Resultado", "Valor", "Límite"]]), "monitoreo_OSE");
     XLSX.writeFile(wb, "planilla_modelo_simulador_agua_salud.xlsx");
   }
 

@@ -73,6 +73,8 @@ egr = [[uid(r["id_usuario"]), iso(r["fecha_ingreso"]), iso(r["fecha_egreso"]), r
 usu = {}
 for r in csv.DictReader(open(os.path.join(D, "usuarios_SIMULADO.csv"), encoding="utf-8")):
     usu.setdefault((r["localidad"], r["anio"], r["sexo"], r["edad"]), [0] * 12)[int(r["mes"]) - 1] = int(r["usuarios"])
+mon = [[r["localidad"], iso(r["fecha_muestra"]), r["contaminante"], 1 if r["resultado"].lower().startswith("fuera") else 0]
+       for r in csv.DictReader(open(os.path.join(D, "monitoreo_OSE_SIMULADO.csv"), encoding="utf-8"))]
 usu_filas = [[k[0], k[1], k[2], k[3], " ".join(map(str, v))] for k, v in usu.items()]
 
 meta = {"simulado": True, "fecha": datetime.date.today().isoformat(), "fuente": "simulación", "evento_inicial": a.evento_inicial}
@@ -82,6 +84,7 @@ reemplazos = {
     "__LOCALIDADES_CSV__": leer(a.localidades),
     "__CONSULTAS_CSV__": texto(["u", "fecha", "edad", "sexo", "localidad", "tipo", "motivo", "dx"], cons),
     "__EGRESOS_CSV__": texto(["u", "ingreso", "egreso", "edad", "sexo", "localidad", "dx", "sec", "cond"], egr),
+    "__MONITOREO_CSV__": texto(["localidad", "fecha", "contaminante", "fuera"], mon),
     "__USUARIOS_CSV__": texto(["localidad", "anio", "sexo", "edad", "usuarios"], usu_filas),
     "__META__": json.dumps(meta, ensure_ascii=False),
 }

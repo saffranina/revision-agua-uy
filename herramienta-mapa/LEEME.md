@@ -22,7 +22,7 @@ Versión del 14/12/2026, armada sobre el pedido de información a ASSE (**Pedido
 | Tasa estandarizada por edad | Método directo. Estándar: los usuarios del conjunto de las 7 localidades. IC95% de Dobson |
 | Razón observados / esperados | Estandarización indirecta por sexo y edad con las tasas del conjunto (1 = igual al conjunto). IC95% de Poisson |
 | Evolución y estacionalidad | Tasa por año y registros por mes calendario |
-| Registros por persona | Registros / personas |
+| Razón de tasas con agua fuera de norma | Cruza los registros de ASSE con el monitoreo del agua de OSE de la misma localidad. Semanas «fuera de norma»: la semana de una muestra con el compuesto por encima del límite y las 2 siguientes. Razón = (registros en esas semanas / usuarios-año de esas semanas) ÷ (registros del resto del período / usuarios-año del resto). IC95% de Poisson: RR × exp(±1,96 × √(1/n fuera + 1/n en norma)). Ejemplo: gastroenteritis aguda en las 2 semanas siguientes a una muestra con microcistina alta, frente al resto del período |
 | % captado solo por códigos complementarios | Registros que aparecen solo con los códigos complementarios |
 | % captado solo por motivo de consulta o diagnóstico secundario | Registros que no tienen el evento en el diagnóstico principal |
 | Letalidad hospitalaria | Egresos con condición «fallecido» / egresos × 100. IC95% de Wilson |
@@ -41,16 +41,17 @@ Todos se pueden ver por localidad de la consulta o del egreso, sexo, grupo de ed
 
 ## Qué hay en la carpeta
 - `simulador_agua_salud_SIMULADO.html`: el simulador.
-- `capturas/`: 9 imágenes PNG para el grupo.
+- `capturas/`: 10 imágenes PNG para el grupo.
 - `datos/consultas_SIMULADO.csv`, `datos/egresos_SIMULADO.csv` y `datos/usuarios_SIMULADO.csv`: datos ficticios con las variables del pedido.
+- `datos/monitoreo_OSE_SIMULADO.csv`: monitoreo del agua **simulado** (una muestra semanal por localidad y grupo de compuestos, marcada dentro o fuera de norma). En la simulación, los eventos agudos son 1,8 veces más frecuentes en las semanas fuera de norma, para que el indicador muestre algo; con datos reales de OSE se carga la planilla de monitoreo en el simulador (fecha, localidad, contaminante o compuesto, y resultado o valor y límite).
 - `datos/eventos.csv`: eventos y códigos CIE-10 del pedido.
 - `datos/localidades.csv`: las 7 localidades, con coordenadas y notas de la relatoría del 13/11.
 - `simular_datos.py`: crea los datos ficticios.
 - `generar_simulador.py`: arma el HTML con los datos ficticios. Los datos reales se cargan dentro del simulador, sin R ni Python, así que ya no hace falta el `generar_mapa.R`.
 - `plantilla/`: la página base y los límites departamentales (Natural Earth, dominio público).
 
-## Verificación (14/12)
-Se recalcularon los indicadores en Python, en forma independiente y desde los CSV con el formato del pedido, en 6 combinaciones distintas: eventos agudos y crónicos; consultas no urgentes, urgentes y egresos; principales y complementarios; diagnóstico y motivo o diagnóstico secundario; consultas y personas; períodos por fecha; sexo y edad. Los 712 valores coincidieron con los del simulador, tanto con los datos incluidos como cargando un Excel con los nombres de columna del pedido. También se probó la carga con cortes trimestrales y con grupos de edad.
+## Verificación (14 y 15/12)
+Se recalcularon los indicadores en Python, en forma independiente y desde los CSV con el formato del pedido, en 6 combinaciones distintas: eventos agudos y crónicos; consultas no urgentes, urgentes y egresos; principales y complementarios; diagnóstico y motivo o diagnóstico secundario; consultas y personas; períodos por fecha; sexo y edad. Los 808 valores (incluida la razón de tasas con agua fuera de norma) coincidieron con los del simulador, tanto con los datos incluidos como cargando un Excel con los nombres de columna del pedido. También se probó la carga con cortes trimestrales y con grupos de edad.
 
 ## Limitaciones
 - Algunas localidades tienen el punto en una ubicación aproximada (Guichón, Villa Serrana y Villa 18 de Julio).

@@ -124,10 +124,32 @@ def poisson(lam):
         k += 1
 
 
-def fecha_azar(anio, estacional):
+# ---------------------------------------------------------------------------------------------
+# Monitoreo de OSE SIMULADO: una muestra semanal (lunes) por localidad y grupo de compuestos,
+# marcada «fuera de norma» con probabilidad ficticia (cianotoxinas: más en verano).
+# Ventana de exposición: la semana de la muestra fuera de norma y las 2 siguientes (21 días).
+# ---------------------------------------------------------------------------------------------
+P_FUERA = {"Cianotoxinas": (0.03, 0.18), "Plaguicidas": (0.03, 0.03), "Patógenos fecales": (0.04, 0.06),
+           "Trihalometanos": (0.05, 0.05), "Nitratos": (0.01, 0.01), "Arsénico": (0.01, 0.01),
+           "Plomo": (0.005, 0.005), "Sodio": (0.02, 0.02)}   # (resto del año, diciembre a marzo)
+COMPUESTO = {"Cianotoxinas": "microcistina", "Plaguicidas": "glifosato", "Patógenos fecales": "coliformes fecales",
+             "Trihalometanos": "trihalometanos totales", "Nitratos": "nitratos", "Arsénico": "arsénico", "Plomo": "plomo", "Sodio": "sodio"}
+EFECTO_EXPO = 1.8          # riesgo relativo FICTICIO de los eventos agudos durante la ventana de exposición
+monitoreo, VENTANA = [], {}
+lunes0 = INI - datetime.timedelta(days=INI.weekday())
+
+
+def ventana(loc, cont):
+    return VENTANA.get((loc, cont), set()) if cont != "Exposición al agua contaminada" else \
+        set().union(*[v for (l, c), v in VENTANA.items() if l == loc])
+
+
+def fecha_azar(anio, estacional, expo=None):
+    tope = (1.6 if estacional else 1.0) * (EFECTO_EXPO if expo else 1.0)
     while True:
         d = datetime.date(anio, 1, 1) + datetime.timedelta(days=random.randrange(366 if anio % 4 == 0 else 365))
-        if not estacional or random.random() < F_MES[d.month - 1] / 1.6:
+        w = (F_MES[d.month - 1] if estacional else 1.0) * (EFECTO_EXPO if expo and d in expo else 1.0)
+        if random.random() < w / tope:
             return d
 
 
@@ -140,6 +162,15 @@ def id_nuevo():
     return "U%07d" % (sig_usuario[0] * 7919 % 9999991)   # seudónimo ficticio
 
 
+for (loc, depto, grupo, lat, lon, fuente, alias, pob, prop, notas) in LOCALIDADES:
+    for cont, (p0, p1) in P_FUERA.items():
+        lun = lunes0
+        while lun <= FIN:
+            fuera = random.random() < (p1 if lun.month in (12, 1, 2, 3) else p0)
+            monitoreo.append([lun.strftime("%d/%m/%Y"), depto, loc, cont, COMPUESTO[cont], "Fuera de norma" if fuera else "Dentro de norma"])
+            if fuera:
+                VENTANA.setdefault((loc, cont), set()).update(lun + datetime.timedelta(days=k) for k in range(21))
+            lun += datetime.timedelta(days=7)
 for (loc, depto, grupo, lat, lon, fuente, alias, pob, prop, notas) in LOCALIDADES:
     base, PIR = {}, piramide_loc(loc)
     for a in ANIOS:
@@ -158,6 +189,7 @@ for (loc, depto, grupo, lat, lon, fuente, alias, pob, prop, notas) in LOCALIDADE
         cods_p = [c.strip() for c in princ.split(";")]
         cods_c = [c.strip() for c in comp.split(";") if c.strip()]
         cronica = conteo == "personas"
+        expo_ev = ventana(loc, cont)
         # crónicos: también personas diagnosticadas antes del período (2010-2014) que siguen consultando
         for a in (list(range(2010, 2015)) if cronica else []) + ANIOS:
             for s in ("F", "M"):
@@ -167,7 +199,7 @@ for (loc, depto, grupo, lat, lon, fuente, alias, pob, prop, notas) in LOCALIDADE
                     lam = tasa / 10000 * u * riesgo_loc * f_s * peso_edad(e, fase, clave)
                     for _ in range(poisson(lam)):
                         uid = id_nuevo()
-                        d0 = fecha_azar(a, clave in ESTACIONAL)
+                        d0 = fecha_azar(a, clave in ESTACIONAL, None if cronica else expo_ev)
                         k = 1 + poisson(kmed - 1)
                         for i in range(k):
                             if cronica:
@@ -224,6 +256,7 @@ escribir("consultas_SIMULADO.csv", ["id_usuario", "id_consulta", "fecha_consulta
                                      "tipo_consulta", "establecimiento", "motivo_consulta", "diagnostico_principal"], consultas)
 escribir("egresos_SIMULADO.csv", ["id_usuario", "id_internacion", "fecha_ingreso", "fecha_egreso", "edad", "sexo", "departamento", "localidad",
                                    "establecimiento", "diagnostico_principal", "diagnosticos_secundarios", "condicion_egreso"], egresos)
+escribir("monitoreo_OSE_SIMULADO.csv", ["fecha_muestra", "departamento", "localidad", "contaminante", "compuesto", "resultado"], monitoreo)
 escribir("usuarios_SIMULADO.csv", ["anio", "mes", "departamento", "localidad", "sexo", "edad", "usuarios"], usuarios)
 escribir("eventos.csv", ["evento", "contaminante", "nombre", "fase", "cie10", "cie10_complementarios", "conteo_sugerido"],
          [ev[:7] for ev in EVENTOS])
