@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Corriente abajo</title>
+<meta name="description" content="Corriente abajo: un juego de estrategia por turnos sobre agua y salud para liceos. Propuesta para el subgrupo Agua y Salud Humana.">
+<style>
+  :root {
+    --fondo: #0d1214; --panel: #141c1f; --panel2: #1a2428; --linea: #2c3a3f; --tinta: #e6e1d3; --suave: #9aa6a3;
+    --agua: #4fb3bf; --agua2: #2b6f78; --verde: #7fb069; --ambar: #e8a33d; --rojo: #d4553b; --papel: #e9dfc7; --papel-tinta: #2a2418;
+    --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --serif: Georgia, "Times New Roman", serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: "Helvetica Neue", Arial, sans-serif; line-height: 1.55; font-size: 16px; }
+  body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px); }
+  a { color: var(--agua); }
+  .envoltura { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+  /* barra de estado del «juego» */
+  .hud { position: sticky; top: 0; z-index: 5; background: rgba(13,18,20,.94); border-bottom: 1px solid var(--linea); backdrop-filter: blur(4px); }
+  .hud .envoltura { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; padding-top: 8px; padding-bottom: 8px; font-family: var(--mono); font-size: 12px; color: var(--suave); }
+  .hud b { color: var(--tinta); font-weight: 600; }
+  .hud .titulo { color: var(--agua); letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin-right: auto; }
+  .medidor { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 6px; }
+  .medidor i { width: 9px; height: 9px; border: 1px solid var(--agua); display: inline-block; }
+  .medidor i.lleno { background: var(--agua); }
+  .medidor.rojo i { border-color: var(--rojo); } .medidor.rojo i.lleno { background: var(--rojo); }
+  nav.indice { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav.indice a { color: var(--suave); text-decoration: none; border: 1px solid var(--linea); padding: 1px 7px; border-radius: 2px; }
+  nav.indice a:hover, nav.indice a:focus { color: var(--fondo); background: var(--agua); border-color: var(--agua); }
+
+  /* portada */
+  .portada { padding: 46px 0 26px; }
+  .sello { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--ambar); text-transform: uppercase; }
+  h1 { font-family: var(--serif); font-size: clamp(44px, 9vw, 88px); line-height: .95; margin: 10px 0 14px; letter-spacing: -.01em; font-weight: 700; }
+  h1 span { color: var(--agua); }
+  .logline { font-size: clamp(18px, 2.6vw, 23px); max-width: 760px; margin: 0 0 18px; }
+  .etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .etiquetas li { font-family: var(--mono); font-size: 12px; border: 1px solid var(--agua2); color: var(--agua); padding: 3px 9px; border-radius: 2px; text-transform: uppercase; letter-spacing: .05em; }
+  .nota-inversores { font-family: var(--mono); font-size: 13px; color: var(--suave); border-left: 2px solid var(--ambar); padding: 2px 0 2px 12px; max-width: 760px; }
+  .nota-inversores b { color: var(--ambar); }
+  .escena { margin: 26px 0 6px; border: 1px solid var(--linea); background: #0a1012; position: relative; }
+  .escena svg { display: block; width: 100%; height: auto; }
+  .leyenda-escena { display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: var(--mono); font-size: 11px; color: var(--suave); padding: 8px 12px; border-top: 1px solid var(--linea); }
+  .leyenda-escena span::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; vertical-align: -1px; border-radius: 50%; background: var(--c); }
+
+  /* secciones como «expedientes» */
+  section.exp { padding: 44px 0 10px; border-top: 1px solid var(--linea); }
+  .exp-cab { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 6px; }
+  .exp-num { font-family: var(--mono); font-size: 12px; color: var(--ambar); letter-spacing: .16em; text-transform: uppercase; }
+  h2 { font-family: var(--serif); font-size: clamp(26px, 4.4vw, 40px); line-height: 1.1; margin: 0 0 16px; font-weight: 700; }
+  h3 { font-size: 17px; margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  .suave { color: var(--suave); }
+  .fuente { font-family: var(--mono); font-size: 12px; color: var(--suave); margin-top: 10px; }
+
+  .cadena { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; margin: 14px 0 22px; padding: 0; list-style: none; }
+  .cadena li { flex: 1 1 140px; background: var(--panel); border: 1px solid var(--linea); padding: 12px; font-weight: 600; position: relative; }
+  .cadena li small { display: block; font-weight: 400; color: var(--suave); font-size: 13px; margin-top: 4px; }
+  .cadena li .paso { font-family: var(--mono); font-size: 11px; color: var(--agua); display: block; }
+  .cadena li:last-child { border-color: var(--rojo); }
+  .cadena li:last-child .paso { color: var(--rojo); }
+
+  .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .cifra { background: var(--papel); color: var(--papel-tinta); padding: 16px 16px 14px; position: relative; box-shadow: 3px 3px 0 #000; }
+  .cifra .n { font-family: var(--serif); font-size: 44px; line-height: 1; font-weight: 700; }
+  .cifra p { margin: 8px 0 0; font-size: 15px; }
+  .cifra::after { content: "REGISTRO"; position: absolute; top: 10px; right: 10px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; color: #8a7a55; }
+
+  .pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 8px 0 14px; }
+  .paso-c { background: var(--panel); border: 1px solid var(--linea); border-top: 3px solid var(--rojo); padding: 14px; }
+  .paso-c .k { font-family: var(--mono); font-size: 11px; color: var(--rojo); letter-spacing: .1em; }
+  .paso-c p { color: var(--suave); font-size: 15px; margin: 0; }
+  .paso-c em { color: var(--tinta); }
+  .interrupcion { background: var(--panel2); border: 1px dashed var(--verde); padding: 14px; margin: 0 0 14px; }
+  .interrupcion b { color: var(--verde); }
+  .victoria { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .victoria div { border: 1px solid var(--linea); padding: 12px 14px; font-size: 15px; }
+  .victoria .v-n { border-color: var(--verde); } .victoria .v-c { border-color: var(--rojo); }
+  .victoria h3 { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+  .victoria .v-n h3 { color: var(--verde); } .victoria .v-c h3 { color: var(--rojo); }
+
+  .bandos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 760px) { .bandos { grid-template-columns: 1fr; } }
+  .bando h3 { font-family: var(--mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; padding: 6px 10px; margin: 0 0 10px; }
+  .bando.c h3 { background: var(--rojo); color: #160805; } .bando.n h3 { background: var(--verde); color: #0d1a07; }
+  .cartas { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .carta { background: var(--panel); border: 1px solid var(--linea); padding: 10px 12px; display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; }
+  .carta svg { width: 34px; height: 34px; }
+  .carta b { display: block; }
+  .carta span { color: var(--suave); font-size: 14px; }
+  .carta.comodin { border-style: dashed; border-color: var(--ambar); }
+  .carta.comodin b { color: var(--ambar); }
+
+  .cuencas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .cuenca { background: var(--panel); border: 1px solid var(--linea); padding: 14px; }
+  .cuenca .orgs { font-family: var(--mono); font-size: 12px; color: var(--verde); display: block; margin-top: 8px; }
+  .cuenca h3 { color: var(--agua); }
+  .cuenca p { font-size: 15px; color: var(--suave); margin: 0; }
+  .aviso-mapa { margin-top: 14px; border-left: 3px solid var(--ambar); padding: 8px 12px; background: var(--panel2); font-size: 14px; }
+
+  .tabla-caja { overflow-x: auto; position: relative; }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
+  tr.grupo td { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ambar); background: var(--panel2); }
+  .sello-borrador { display: inline-block; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; color: var(--rojo); border: 2px solid var(--rojo); padding: 2px 10px; transform: rotate(-4deg); margin-left: 6px; }
+  .regla { margin-top: 14px; background: var(--panel2); border: 1px solid var(--linea); padding: 12px 14px; }
+  .regla b { color: var(--ambar); }
+
+  .objetivos { counter-reset: o; list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .objetivos li { counter-increment: o; background: var(--panel); border: 1px solid var(--linea); padding: 12px 12px 12px 48px; position: relative; font-size: 15px; }
+  .objetivos li::before { content: counter(o); position: absolute; left: 12px; top: 10px; font-family: var(--serif); font-size: 26px; color: var(--agua); line-height: 1; }
+
+  .ruta { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+  @media (max-width: 760px) { .ruta { grid-template-columns: 1fr; } }
+  .ruta li { border-top: 3px solid var(--linea); padding: 12px 12px 4px 0; position: relative; font-size: 15px; }
+  .ruta li::before { content: ""; position: absolute; top: -8px; left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--fondo); border: 3px solid var(--linea); }
+  .ruta li.ahora { border-top-color: var(--agua); }
+  .ruta li.ahora::before { border-color: var(--agua); background: var(--agua); }
+  .ruta .cuando { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; color: var(--suave); text-transform: uppercase; display: block; }
+  .ruta li.ahora .cuando { color: var(--agua); }
+
+  .ronda { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 10px; }
+  .pedido { background: var(--papel); color: var(--papel-tinta); padding: 14px; box-shadow: 3px 3px 0 #000; }
+  .pedido h3 { font-family: var(--serif); font-size: 20px; }
+  .pedido .retorno { font-family: var(--mono); font-size: 12px; border-top: 1px dashed #a8976c; margin-top: 10px; padding-top: 8px; color: #5d5034; }
+  .terminos { margin-top: 20px; font-family: var(--mono); font-size: 15px; border: 1px solid var(--ambar); color: var(--ambar); padding: 12px 14px; text-align: center; letter-spacing: .04em; }
+  .no-pido { font-family: var(--serif); font-size: clamp(30px, 6vw, 52px); font-weight: 700; margin: 0 0 6px; }
+
+  footer { border-top: 1px solid var(--linea); margin-top: 46px; padding: 18px 0 40px; font-size: 13px; color: var(--suave); }
+  @media (max-width: 600px) { .hud { position: static; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .anim { display: none; } }
+</style>
+</head>
+<body>
+
+<div class="hud" role="banner">
+  <div class="envoltura">
+    <span class="titulo">Corriente abajo</span>
+    <span>Turno <b>01</b></span>
+    <span>Tomas protegidas <span class="medidor" aria-label="4 de 4"><i class="lleno"></i><i class="lleno"></i><i class="lleno"></i><i class="lleno"></i></span></span>
+    <span>Efectos <span class="medidor rojo" aria-label="1 de 6"><i class="lleno"></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <nav class="indice" aria-label="Secciones">
+      <a href="#problema">01</a><a href="#turno">02</a><a href="#bandos">03</a><a href="#tablero">04</a><a href="#salud">05</a><a href="#aula">06</a><a href="#ruta">07</a><a href="#ronda">08</a>
+    </nav>
+  </div>
+</div>
+
+<main class="envoltura">
+
+  <!-- ===================== PORTADA ===================== -->
+  <header class="portada">
+    <div class="sello">Ronda de inversión · Subgrupo Agua y Salud Humana · La Paloma, 18 de diciembre de 2026</div>
+    <h1>Corriente <span>abajo</span></h1>
+    <p class="logline">Un juego de estrategia por turnos donde lo que se suelta en la cuenca termina en el vaso, y los adolescentes deciden quién lo frena.</p>
+    <ul class="etiquetas">
+      <li>Estrategia por turnos</li><li>2 equipos</li><li>Liceo 1.º a 3.º</li><li>Computadoras de Ceibal</li><li>Motor Unity</li>
+    </ul>
+    <p class="nota-inversores"><b>*Inversores:</b> ustedes. Moneda aceptada: tiempo, contactos y revisión crítica. Una propuesta de Deborah.</p>
+
+    <figure class="escena" aria-label="Esquema del juego: actividades en la cuenca sueltan fichas que bajan por los ríos y por un acuífero hasta una toma de agua; un humedal protegido frena una de ellas.">
+      <svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img">
+        <title>Esquema de una cuenca en Corriente abajo</title>
+        <defs>
+          <pattern id="trama-humedal" width="8" height="8" patternUnits="userSpaceOnUse">
+            <path d="M0 6 q2-4 4 0 t4 0" fill="none" stroke="#7fb069" stroke-width="1.2"/>
+          </pattern>
+          <linearGradient id="g-acuifero" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#17343a"/><stop offset="1" stop-color="#0f2226"/>
+          </linearGradient>
+        </defs>
+        <rect width="960" height="440" fill="#0a1012"/>
+        <!-- grilla de tablero -->
+        <g stroke="#152024" stroke-width="1">
+          <path d="M0 40H960M0 80H960M0 120H960M0 160H960M0 200H960M0 240H960M0 280H960"/>
+          <path d="M80 0V300M160 0V300M240 0V300M320 0V300M400 0V300M480 0V300M560 0V300M640 0V300M720 0V300M800 0V300M880 0V300"/>
+        </g>
+        <!-- divisorias de cuenca (colinas) -->
+        <path d="M0 70 C90 30 170 60 250 40 S420 20 520 55 S700 30 790 60 S910 50 960 40" fill="none" stroke="#3b4d50" stroke-width="2" stroke-dasharray="6 5"/>
+        <text x="16" y="28" fill="#6f7d7b" font-family="monospace" font-size="12" letter-spacing="2">DIVISORIA DE CUENCA</text>
+        <!-- acuífero -->
+        <rect x="0" y="300" width="960" height="140" fill="url(#g-acuifero)"/>
+        <path d="M0 300 H960" stroke="#2b6f78" stroke-width="1.5"/>
+        <text x="16" y="428" fill="#4fb3bf" font-family="monospace" font-size="12" letter-spacing="2">ACUÍFERO · LENTO, PERO NO PERDONA</text>
+        <g fill="#2b6f78" opacity=".55"><circle cx="120" cy="340" r="2"/><circle cx="260" cy="372" r="2"/><circle cx="410" cy="330" r="2"/><circle cx="560" cy="390" r="2"/><circle cx="700" cy="350" r="2"/><circle cx="830" cy="380" r="2"/></g>
+        <!-- ríos -->
+        <path id="rio-a" d="M70 90 C150 130 180 170 270 185 S430 205 520 225 S690 250 790 250" fill="none" stroke="#4fb3bf" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+        <path id="rio-b" d="M420 70 C430 110 470 150 520 175 S600 215 640 238 S720 250 790 250" fill="none" stroke="#4fb3bf" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        <path id="filtracion" d="M300 190 C310 240 330 290 380 330 S560 360 700 330 S780 290 800 262" fill="none" stroke="#2b6f78" stroke-width="2" stroke-dasharray="3 6"/>
+        <!-- humedal protegido -->
+        <ellipse cx="585" cy="212" rx="58" ry="26" fill="url(#trama-humedal)" stroke="#7fb069" stroke-width="2"/>
+        <text x="540" y="175" fill="#7fb069" font-family="monospace" font-size="12">HUMEDAL PROTEGIDO</text>
+        <!-- actividades -->
+        <g font-family="monospace" font-size="12" fill="#e6e1d3">
+          <g transform="translate(46 62)"><rect width="52" height="34" fill="#1a2428" stroke="#d4553b"/><path d="M8 26h36M12 20h28M16 14h20" stroke="#e8a33d" stroke-width="2"/><text x="0" y="-8">ARROZ</text></g>
+          <g transform="translate(250 112)"><rect width="52" height="34" fill="#1a2428" stroke="#d4553b"/><g fill="#7fb069"><circle cx="14" cy="17" r="4"/><circle cx="26" cy="12" r="4"/><circle cx="38" cy="20" r="4"/></g><text x="0" y="-8">SOJA</text></g>
+          <g transform="translate(392 36)"><rect width="56" height="34" fill="#1a2428" stroke="#d4553b"/><path d="M10 28V12h10v16M26 28V6h10v22M40 28v-9h8v9" fill="none" stroke="#e6e1d3" stroke-width="2"/><text x="-6" y="-6">PAPELERA</text></g>
+          <g transform="translate(300 222)"><rect width="52" height="34" fill="#1a2428" stroke="#d4553b"/><path d="M8 26l9-12 9 12M26 26l9-12 9 12" fill="none" stroke="#e6e1d3" stroke-width="2"/><text x="0" y="50">TAMBO</text></g>
+        </g>
+        <!-- toma y vaso -->
+        <g transform="translate(790 214)">
+          <rect x="0" y="0" width="64" height="72" fill="#1a2428" stroke="#4fb3bf" stroke-width="2"/>
+          <path d="M14 18h36l-5 44H19z" fill="none" stroke="#e6e1d3" stroke-width="2"/>
+          <path d="M17 40h30l-3 22H20z" fill="#4fb3bf" opacity=".8"/>
+          <text x="-6" y="-12" fill="#4fb3bf" font-family="monospace" font-size="12">TOMA DE AGUA</text>
+          <text x="-14" y="96" fill="#d4553b" font-family="monospace" font-size="12">EFECTO: 1/6</text>
+        </g>
+        <!-- fichas de contaminante (animadas) -->
+        <g class="anim">
+          <circle r="7" fill="#d4553b"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#rio-a"/></animateMotion></circle>
+          <circle r="6" fill="#e8a33d"><animateMotion dur="9s" begin="2.5s" repeatCount="indefinite"><mpath href="#rio-a"/></animateMotion></circle>
+          <circle r="5" fill="#b07ad8"><animateMotion dur="16s" begin="1s" repeatCount="indefinite"><mpath href="#filtracion"/></animateMotion></circle>
+          <!-- esta ficha baja por el río b y el humedal la frena -->
+          <circle r="7" fill="#d4553b">
+            <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0.62;0.62" keyTimes="0;0.6;1" calcMode="linear"><mpath href="#rio-b"/></animateMotion>
+            <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.6;0.75;1" dur="6s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="585" cy="212" r="10" fill="none" stroke="#7fb069" stroke-width="2">
+            <animate attributeName="r" values="10;10;30;30" keyTimes="0;0.6;0.8;1" dur="6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0;0;1;0" keyTimes="0;0.6;0.62;0.8" dur="6s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+      </svg>
+      <figcaption class="leyenda-escena">
+        <span style="--c:#d4553b">plaguicidas</span><span style="--c:#e8a33d">nutrientes</span><span style="--c:#b07ad8">metales (por el acuífero)</span><span style="--c:#7fb069">carta de Naciente</span><span style="--c:#4fb3bf">agua</span>
+      </figcaption>
+    </figure>
+  </header>
+
+  <!-- ===================== 01 EL PROBLEMA ===================== -->
+  <section class="exp" id="problema">
+    <div class="exp-cab"><span class="exp-num">Expediente 01 · El problema</span></div>
+    <h2>El agua del vaso tiene historia, y los adolescentes no la ven</h2>
+    <ol class="cadena">
+      <li><span class="paso">1</span>Actividad productiva<small>arroz, soja, papelera, tambo…</small></li>
+      <li><span class="paso">2</span>Contaminante<small>plaguicidas, nutrientes, efluentes</small></li>
+      <li><span class="paso">3</span>Río o acuífero<small>la ficha baja por la cuenca</small></li>
+      <li><span class="paso">4</span>Toma de agua<small>lo que llega a la potabilizadora</small></li>
+      <li><span class="paso">5</span>Cuerpo<small>el efecto en salud</small></li>
+    </ol>
+    <div class="cifras">
+      <div class="cifra"><div class="n">2004</div><p>Uruguay fue el primer país en reconocer el agua como derecho fundamental en su constitución, por plebiscito.</p></div>
+      <div class="cifra"><div class="n">2023</div><p>Fue el primer país cuya capital se quedó sin agua potable. La crisis duró seis meses.</p></div>
+      <div class="cifra"><div class="n">+80 %</div><p>del agua se destina a usos productivos.</p></div>
+    </div>
+    <p class="fuente">Fuente: mapa «Agua y salud», Iconoclasistas y Grupo Interdisciplinario Agua y Salud (Udelar), 2025.</p>
+  </section>
+
+  <!-- ===================== 02 EL TURNO ===================== -->
+  <section class="exp" id="turno">
+    <div class="exp-cab"><span class="exp-num">Expediente 02 · Cómo se juega</span></div>
+    <h2>El turno</h2>
+    <p>Dos equipos. <b style="color:var(--rojo)">Corriente</b> juega para que el contaminante llegue. <b style="color:var(--verde)">Naciente</b> juega para que no.</p>
+    <div class="pasos">
+      <div class="paso-c"><div class="k">PASO 1</div><h3>Elegir actividad</h3><p>Arroz, soja, forestación, papelera, tambo o minería.</p></div>
+      <div class="paso-c"><div class="k">PASO 2</div><h3>Soltar contaminante</h3><p>Plaguicidas, nutrientes, efluentes, contaminación fecal o metales.</p></div>
+      <div class="paso-c"><div class="k">PASO 3</div><h3>Bajar por la cuenca</h3><p>Por los ríos o filtrándose a un acuífero como el Guaraní o el Raigón: <em>lento, pero no perdona</em>.</p></div>
+      <div class="paso-c"><div class="k">PASO 4</div><h3>Llegar a la toma</h3><p>Si la ficha llega a la toma de agua, desbloquea un efecto en salud.</p></div>
+    </div>
+    <div class="interrupcion"><b>Entre movimiento y movimiento, Naciente juega una carta</b> (organización, institución o acción) que frena, desvía o debilita la ficha.</div>
+    <div class="victoria">
+      <div class="v-n"><h3>Gana Naciente</h3>si mantiene protegidas las tomas durante las rondas acordadas.</div>
+      <div class="v-c"><h3>Gana Corriente</h3>si desbloquea un número fijo de efectos en salud.</div>
+    </div>
+    <p class="fuente">Esos números se ajustan en la prueba en papel.</p>
+  </section>
+
+  <!-- ===================== 03 LOS BANDOS ===================== -->
+  <section class="exp" id="bandos">
+    <div class="exp-cab"><span class="exp-num">Expediente 03 · Los bandos</span></div>
+    <h2>Dos bandos, ninguno de villanos de caricatura</h2>
+    <p class="suave">Corriente representa actividades que dan trabajo. El juego no pide odiar a nadie: pide ver qué suelta cada una y quién puede frenarlo.</p>
+    <div class="bandos">
+      <div class="bando c">
+        <h3>Corriente</h3>
+        <div class="cartas">
+          <div class="carta"><svg viewBox="0 0 34 34"><path d="M5 27h24M8 21h18M11 15h12" stroke="#e8a33d" stroke-width="2.5"/></svg><div><b>Arroz</b><span>Herbicidas, fungicidas, insecticidas, fertilización, canalización, daño a humedales.</span></div></div>
+          <div class="carta"><svg viewBox="0 0 34 34"><g fill="#7fb069"><circle cx="10" cy="19" r="4"/><circle cx="17" cy="12" r="4"/><circle cx="24" cy="20" r="4"/></g></svg><div><b>Secano / soja</b><span>Herbicidas, fungicidas, insecticidas, fertilización.</span></div></div>
+          <div class="carta"><svg viewBox="0 0 34 34"><path d="M9 28V16M9 16l-5 5M9 16l5 5M9 9l-4 7h8zM24 28V14M24 6l-5 9h10z" stroke="#7fb069" stroke-width="2" fill="none"/></svg><div><b>Forestación</b><span>Herbicidas e insecticidas, pérdida de biodiversidad y de suelo, consumo de agua en las nacientes.</span></div></div>
+          <div class="carta"><svg viewBox="0 0 34 34"><path d="M6 28V14h7v14M16 28V7h7v21M26 28v-9h5v9" fill="none" stroke="#e6e1d3" stroke-width="2"/></svg><div><b>Papelera</b><span>Efluentes calientes y con nutrientes, riesgo de accidentes.</span></div></div>
+          <div class="carta"><svg viewBox="0 0 34 34"><path d="M4 26l7-10 7 10M16 26l7-10 7 10" fill="none" stroke="#e6e1d3" stroke-width="2"/></svg><div><b>Producción animal intensiva / tambo</b><span>Antibióticos, zoonosis, detergentes, contaminación fecal.</span></div></div>
+          <div class="carta"><svg viewBox="0 0 34 34"><path d="M5 27l8-14 6 8 4-6 6 12z" fill="none" stroke="#b07ad8" stroke-width="2"/></svg><div><b>Minería</b><span>Mercurio, plomo, zinc, cobre, sales, sedimentos.</span></div></div>
+          <div class="carta comodin"><svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="11" fill="none" stroke="#e8a33d" stroke-width="2" stroke-dasharray="3 3"/><circle cx="13" cy="15" r="2" fill="#7fb069"/><circle cx="20" cy="19" r="2.5" fill="#7fb069"/><circle cx="18" cy="12" r="1.5" fill="#7fb069"/></svg><div><b>Comodín</b><span>Eutrofización, floraciones de cianobacterias y cianotoxinas.</span></div></div>
+        </div>
+      </div>
+      <div class="bando n">
+        <h3>Naciente</h3>
+        <div class="cartas">
+          <div class="carta"><svg viewBox="0 0 34 34"><circle cx="11" cy="13" r="4" fill="none" stroke="#7fb069" stroke-width="2"/><circle cx="23" cy="13" r="4" fill="none" stroke="#7fb069" stroke-width="2"/><path d="M4 28c1-6 5-9 7-9s6 3 7 9M16 28c1-6 5-9 7-9s6 3 7 9" fill="none" stroke="#7fb069" stroke-width="2"/></svg><div><b>82 cartas de organizaciones</b><span>Organizaciones sociales y ambientales reales, numeradas en el mapa.</span></div></div>
+          <div class="carta"><svg viewBox="0 0 34 34"><rect x="5" y="9" width="24" height="17" fill="none" stroke="#4fb3bf" stroke-width="2"/><path d="M5 14h24" stroke="#4fb3bf" stroke-width="2"/></svg><div><b>CRRH y Comisiones de Cuenca</b><span>Asesoran y proponen, pero no deciden: necesitan combinarse con otra carta.</span></div></div>
+          <div class="carta"><svg viewBox="0 0 34 34"><path d="M17 5v24M7 17h20" stroke="#7fb069" stroke-width="3"/></svg><div><b>Cartas de acción</b><span>Defender humedales, cuidar pastizales, proteger nacientes, conservar monte nativo, democratizar la información, monitoreos participativos.</span></div></div>
+          <div class="carta"><svg viewBox="0 0 34 34"><path d="M5 28h24M7 25V14M13 25V14M21 25V14M27 25V14M4 13l13-7 13 7z" fill="none" stroke="#e6e1d3" stroke-width="2"/></svg><div><b>Cartas de institución</b><span>Resguardar el agua desde las instituciones públicas, Plan Nacional de Agroecología.</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 EL TABLERO ===================== -->
+  <section class="exp" id="tablero">
+    <div class="exp-cab"><span class="exp-num">Expediente 04 · El tablero</span></div>
+    <h2>El tablero, por cuencas</h2>
+    <div class="cuencas">
+      <div class="cuenca"><h3>Río Uruguay</h3><p>Cítricos, arroz, secano, caña de azúcar, forestación, papeleras, producción animal, cianobacterias.</p><span class="orgs">Organizaciones 1 a 6</span></div>
+      <div class="cuenca"><h3>Río Negro</h3><p>Ganadería extensiva, secano, forestación, papeleras. Aflora el Acuífero Guaraní en Rivera y Tacuarembó.</p><span class="orgs">Organizaciones 7 a 12</span></div>
+      <div class="cuenca"><h3>Laguna Merín</h3><p>Arroz, soja, forestación. La hidrovía como amenaza.</p><span class="orgs">Organizaciones 13 a 18</span></div>
+      <div class="cuenca"><h3>Río de la Plata y Océano Atlántico</h3><p>Urbanización sobre humedales, sísmica <i>offshore</i>, secano, forestación en las nacientes, tambos, Acuífero Raigón.</p><span class="orgs">Organizaciones 19 a 63</span></div>
+    </div>
+    <p style="margin-top:12px">Las organizaciones 64 a 82 son nacionales. <span class="suave">Expansiones posibles: hidrógeno verde, petróleo, infraestructura.</span></p>
+    <div class="aviso-mapa">El mapa «Agua y salud» es obra de Iconoclasistas y del Grupo Interdisciplinario Agua y Salud. No se reproduce aquí, y usarlo como tablero requiere su permiso.</div>
+  </section>
+
+  <!-- ===================== 05 EFECTOS EN SALUD ===================== -->
+  <section class="exp" id="salud">
+    <div class="exp-cab"><span class="exp-num">Expediente 05 · Efectos en salud</span><span class="sello-borrador">BORRADOR</span></div>
+    <h2>Lo que se desbloquea cuando la ficha llega</h2>
+    <p class="suave">Tabla en borrador, para que la valide el subgrupo.</p>
+    <div class="tabla-caja">
+      <table>
+        <thead><tr><th>Efecto</th><th>Vía o fuente en el juego</th></tr></thead>
+        <tbody>
+          <tr class="grupo"><td colspan="2">Agudos</td></tr>
+          <tr><td>Diarreas</td><td>Contaminación fecal</td></tr>
+          <tr><td>Dermatitis y urticarias</td><td>Contacto con cianobacterias o agroquímicos</td></tr>
+          <tr><td>Alergias</td><td>—</td></tr>
+          <tr><td>Respiratorias</td><td>Deriva de plaguicidas, aerosoles de floraciones</td></tr>
+          <tr class="grupo"><td colspan="2">Acumulados / crónicos</td></tr>
+          <tr><td>Hepáticas</td><td>Microcistinas</td></tr>
+          <tr><td>Cardiovasculares</td><td>Metales</td></tr>
+          <tr><td>Neoplasias</td><td>Plaguicidas y metales (latencia larga)</td></tr>
+          <tr><td>Malformaciones congénitas</td><td>Solo sobre la ficha de persona gestante</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="regla"><b>Regla de vulnerabilidad:</b> la niñez, las personas gestantes y las poblaciones cerca de la fuente desbloquean efectos con menos llegadas.</div>
+    <p class="fuente">El juego habla de riesgo poblacional, no de causalidad individual.</p>
+  </section>
+
+  <!-- ===================== 06 EN EL AULA ===================== -->
+  <section class="exp" id="aula">
+    <div class="exp-cab"><span class="exp-num">Expediente 06 · En el aula</span></div>
+    <h2>Qué se llevan los estudiantes</h2>
+    <ol class="objetivos">
+      <li>Reconocer las actividades de su cuenca y lo que sueltan.</li>
+      <li>Seguir una vía de exposición hasta el cuerpo.</li>
+      <li>Distinguir lo agudo de lo crónico, y los grupos de más riesgo.</li>
+      <li>Identificar una organización de su cuenca y una acción propia.</li>
+    </ol>
+    <p><b>La transformación:</b> pasar de ver el agua como algo que sale del grifo a ver una cadena con responsables y defensores.</p>
+    <p class="suave">Grupos de 4 o 5. Computadoras de Ceibal, con una versión ligera en el navegador. El docente guía la discusión entre ronda y ronda.</p>
+  </section>
+
+  <!-- ===================== 07 HOJA DE RUTA ===================== -->
+  <section class="exp" id="ruta">
+    <div class="exp-cab"><span class="exp-num">Expediente 07 · Hoja de ruta</span></div>
+    <h2>De la mesa al aula</h2>
+    <ol class="ruta">
+      <li class="ahora"><span class="cuando">Ahora</span>Prueba en papel</li>
+      <li><span class="cuando">Después</span>Validación del contenido con el subgrupo</li>
+      <li><span class="cuando">Después</span>Prototipo en Unity</li>
+      <li><span class="cuando">Después</span>Piloto en un liceo</li>
+      <li><span class="cuando">Después</span>Versión para Ceibal</li>
+    </ol>
+  </section>
+
+  <!-- ===================== 08 RONDA SEMILLA ===================== -->
+  <section class="exp" id="ronda">
+    <div class="exp-cab"><span class="exp-num">Expediente 08 · La ronda semilla</span></div>
+    <p class="no-pido">No pido plata.</p>
+    <div class="ronda">
+      <div class="pedido"><h3>Validar el contenido</h3><div class="retorno">Retorno: que ningún docente de biología nos corrija en público.</div></div>
+      <div class="pedido"><h3>Abrir puertas en liceos</h3><div class="retorno">Retorno: crédito en los créditos.</div></div>
+      <div class="pedido"><h3>Hacer de puente con los autores del mapa</h3><div class="retorno">Retorno: un tablero que ya está bien hecho, con su permiso.</div></div>
+      <div class="pedido"><h3>Jugar la versión en papel</h3><div class="retorno">Retorno: ser los primeros en perder contra una cianobacteria.</div></div>
+    </div>
+    <div class="terminos">Términos: cero pesos. Dividendos en salud pública.</div>
+  </section>
+
+  <footer>
+    Corriente abajo · propuesta de juego para el subgrupo Agua y Salud Humana, encuentro del 18 de diciembre de 2026 en La Paloma.<br>
+    Las cifras y la información por cuenca vienen del mapa «Agua y salud» (Iconoclasistas y Grupo Interdisciplinario Agua y Salud, Udelar, 2025), que no se reproduce en esta página. La tabla de efectos en salud es un borrador.
+  </footer>
+</main>
+</body>
+</html>
