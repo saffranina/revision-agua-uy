@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Corriente abajo · prototipo</title>
+<style>
+  :root { --fondo:#0d1214; --panel:#141c1f; --panel2:#1a2428; --linea:#2c3a3f; --tinta:#e6e1d3; --suave:#9aa6a3;
+    --agua:#4fb3bf; --verde:#7fb069; --ambar:#e8a33d; --rojo:#d4553b; --mono: ui-monospace, Menlo, Consolas, "Liberation Mono", monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.45; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  .hud { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; padding: 8px 14px; border-bottom: 1px solid var(--linea); font-family: var(--mono); font-size: 12px; color: var(--suave); }
+  .hud .titulo { color: var(--agua); letter-spacing: .14em; font-weight: 700; text-transform: uppercase; margin-right: auto; text-decoration: none; }
+  .hud b { color: var(--tinta); }
+  .hud .corriente, b.corriente, .corriente { color: var(--rojo); } .hud .naciente, b.naciente, .naciente { color: var(--verde); }
+  .hud button { background: none; border: 1px solid var(--linea); padding: 2px 8px; color: var(--suave); font-size: 12px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); gap: 12px; padding: 12px 14px 20px; max-width: 1280px; margin: 0 auto; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  .tablero-caja { background: #0a1012; border: 1px solid var(--linea); }
+  #tablero { display: block; width: 100%; height: auto; touch-action: manipulation; }
+  .nodo.elegible, .ficha.elegible { cursor: pointer; }
+  .pulso { animation: pulso 1.2s ease-in-out infinite; }
+  @keyframes pulso { 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .pulso { animation: none; } }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 10px; border-top: 1px solid var(--linea); font-family: var(--mono); font-size: 11px; color: var(--suave); }
+  .leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  .lateral { display: flex; flex-direction: column; gap: 12px; }
+  #panel { background: var(--panel); border: 1px solid var(--linea); padding: 12px; }
+  .instruccion { margin-bottom: 10px; }
+  .suave { color: var(--suave); font-size: 13px; }
+  #panel button { display: block; width: 100%; text-align: left; background: var(--panel2); border: 1px solid var(--linea); padding: 9px 11px; margin: 0 0 7px; min-height: 44px; }
+  #panel button:hover:not(:disabled), #panel button:focus-visible { border-color: var(--ambar); outline: none; }
+  #panel button:disabled { opacity: .38; cursor: not-allowed; }
+  #panel button small { display: block; color: var(--suave); font-size: 12px; }
+  #panel button.principal { background: var(--agua); color: #071214; font-weight: 700; text-align: center; border-color: var(--agua); }
+  #panel button.comodin { border-style: dashed; border-color: var(--ambar); color: var(--ambar); }
+  #panel button i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+  .opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 8px; }
+  .mano { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0 8px; }
+  #panel button.carta { border-top: 3px solid var(--verde); }
+  #panel button.carta.comision { border-top-color: var(--agua); }
+  #panel button.carta.instituciones, #panel button.carta.agroecologia { border-top-color: var(--tinta); }
+  #panel button.carta .tipo { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--verde); }
+  #panel button.carta b { display: block; margin: 2px 0; }
+  #panel button.carta span:last-child { display: block; font-size: 13px; color: var(--suave); }
+  .caja { background: var(--panel); border: 1px solid var(--linea); padding: 10px 12px; }
+  .caja h3 { margin: 0 0 8px; font-size: 14px; font-family: var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+  .borrador { color: var(--rojo); border: 1px solid var(--rojo); font-size: 10px; padding: 0 5px; margin-left: 6px; }
+  #efectos ul { list-style: none; margin: 0 0 6px; padding: 0; }
+  #efectos li { padding: 5px 0; border-bottom: 1px solid var(--linea); color: var(--suave); }
+  #efectos li small { display: block; font-size: 11px; }
+  #efectos li.on { color: var(--rojo); }
+  #efectos li.on span::before { content: "● "; }
+  #bitacora { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; font-family: var(--mono); font-size: 12px; }
+  #bitacora li { padding: 3px 0; border-bottom: 1px solid #1c2629; color: var(--suave); }
+  #bitacora li.c { color: #f0a090; } #bitacora li.n { color: #a9d38f; } #bitacora li.efecto { color: var(--rojo); font-weight: bold; } #bitacora li.sis { color: var(--agua); }
+  .capa { position: fixed; inset: 0; z-index: 20; background: rgba(5,8,9,.94); display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .capa[hidden] { display: none; }
+  #reglas { z-index: 30; }
+  .capa .tarjeta { max-width: 640px; width: 100%; background: var(--panel); border: 1px solid var(--linea); padding: 22px; max-height: 92vh; overflow-y: auto; }
+  .capa h1 { font-family: Georgia, serif; font-size: 40px; margin: 0 0 6px; } .capa h1 span { color: var(--agua); }
+  .capa h2 { font-family: Georgia, serif; font-size: 30px; margin: 0 0 8px; }
+  .capa .grande { display: block; width: 100%; margin-top: 12px; padding: 12px; background: var(--agua); color: #071214; border: 0; font-weight: 700; font-size: 16px; min-height: 48px; }
+  .capa .secundario { background: none; color: var(--agua); border: 1px solid var(--agua); }
+  .capa ul { padding-left: 18px; margin: 6px 0; } .capa li { margin: 3px 0; }
+  .aviso { font-family: var(--mono); font-size: 12px; color: var(--ambar); border-left: 2px solid var(--ambar); padding-left: 10px; margin: 10px 0; }
+</style>
+</head>
+<body>
+<div class="hud">
+  <a class="titulo" href="../">Corriente abajo</a>
+  <span>Ronda <b id="h-ronda">1/10</b></span>
+  <span>Turno <b id="h-turno">–</b></span>
+  <span>Tomas sin llegadas <b id="h-tomas">6/6</b></span>
+  <span>Efectos <b id="h-efectos" class="corriente">0/5</b></span>
+  <button id="btn-reglas" type="button">Reglas</button>
+  <button id="btn-nueva" type="button">Nueva partida</button>
+</div>
+
+<main>
+  <div class="tablero-caja">
+    <svg id="tablero" viewBox="0 0 580 525" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tablero esquemático de las cuencas de Uruguay"></svg>
+    <div class="leyenda">
+      <span><i style="background:#d4553b"></i>plaguicidas</span><span><i style="background:#e8a33d"></i>nutrientes</span><span><i style="background:#a0764a"></i>fecal</span>
+      <span><i style="background:#b07ad8"></i>metales</span><span><i style="background:#7fd04f"></i>cianotoxinas</span>
+      <span>□ rojo: fuente · □ celeste: toma de agua · número: fuerza · borde celeste: va por el acuífero</span>
+    </div>
+  </div>
+  <div class="lateral">
+    <div id="panel"></div>
+    <div class="caja" id="efectos"></div>
+    <div class="caja"><h3>Bitácora</h3><ul id="bitacora"></ul></div>
+  </div>
+</main>
+
+<div class="capa" id="reglas" hidden>
+  <div class="tarjeta">
+    <h2>Reglas rápidas</h2>
+    <ul>
+      <li><b class="corriente">Corriente</b> juega para que el contaminante llegue a las tomas de agua; <b class="naciente">Naciente</b>, para que no.</li>
+      <li>Cada ronda, Corriente elige una actividad, el lugar donde se suelta, qué contaminante y si baja por el río o por el acuífero.</li>
+      <li>Después, Naciente juega hasta 2 cartas: organizaciones (frenan), acciones (humedales, pastizales, nacientes, monte nativo, información, monitoreos) e instituciones. La Comisión de Cuenca sola no decide: duplica la carta siguiente.</li>
+      <li>Al terminar Naciente, las fichas bajan: 2 casillas por el río, 1 por el acuífero. El acuífero es lento, pero no perdona: las organizaciones y los humedales no lo frenan.</li>
+      <li>Cuando una ficha llega a una toma, se suma a la carga de esa toma y puede desbloquear un efecto en salud. Los nutrientes provocan floraciones de cianobacterias. Si la ficha recorrió muy poco, la llegada cuenta doble (población cerca de la fuente). Con niñez o persona gestante, los crónicos necesitan menos llegadas.</li>
+      <li>Gana Corriente si desbloquea los efectos acordados; gana Naciente si llega al final de las rondas sin que eso pase. Los números se cambian en <code>config.js</code>.</li>
+    </ul>
+    <p class="aviso">Prototipo. Tablero esquemático propio, no es el mapa «Agua y salud». La tabla de efectos es un borrador para validar con el subgrupo, y el juego habla de riesgo poblacional, no de causalidad individual.</p>
+    <button class="grande secundario" type="button" onclick="document.getElementById('reglas').hidden = true">Volver al juego</button>
+  </div>
+</div>
+
+<div class="capa" id="pase" hidden>
+  <div class="tarjeta" style="text-align:center">
+    <h2>Turno</h2>
+    <p></p>
+    <button class="grande" id="pase-listo" type="button">Listo</button>
+  </div>
+</div>
+
+<div class="capa" id="inicio">
+  <div class="tarjeta">
+    <h1>Corriente <span>abajo</span></h1>
+    <p>Lo que se suelta en la cuenca termina en el vaso. Dos equipos en el mismo dispositivo: <b class="corriente">Corriente</b> suelta contaminantes; <b class="naciente">Naciente</b> juega cartas para frenarlos antes de que lleguen a las tomas de agua.</p>
+    <ul>
+      <li>Rondas: <b id="i-rondas"></b>. Corriente gana con <b id="i-efectos"></b> efectos en salud desbloqueados.</li>
+      <li>En cada pantalla, el juego dice qué hacer. En el tablero, lo que se puede tocar parpadea en amarillo.</li>
+    </ul>
+    <p class="aviso">Prototipo web para probar las reglas. Luego se pasa a Unity.</p>
+    <button class="grande" id="btn-empezar" type="button">Empezar partida</button>
+    <button class="grande secundario" type="button" onclick="document.getElementById('reglas').hidden = false">Ver las reglas</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>document.getElementById("i-rondas").textContent = CONFIG.rondas; document.getElementById("i-efectos").textContent = CONFIG.efectosParaGanar;</script>
+<script src="juego.js"></script>
+</body>
+</html>

@@ -133,6 +133,8 @@
   .terminos { margin-top: 20px; font-family: var(--mono); font-size: 15px; border: 1px solid var(--ambar); color: var(--ambar); padding: 12px 14px; text-align: center; letter-spacing: .04em; }
   .no-pido { font-family: var(--serif); font-size: clamp(30px, 6vw, 52px); font-weight: 700; margin: 0 0 6px; }
 
+  .boton-jugar { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; background: var(--agua); color: #071214; padding: 10px 18px; text-decoration: none; font-weight: 700; }
+  .boton-jugar:hover, .boton-jugar:focus { background: var(--tinta); }
   footer { border-top: 1px solid var(--linea); margin-top: 46px; padding: 18px 0 40px; font-size: 13px; color: var(--suave); }
   @media (max-width: 600px) { .hud { position: static; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .anim { display: none; } }
@@ -156,13 +158,14 @@
 
   <!-- ===================== PORTADA ===================== -->
   <header class="portada">
-    <div class="sello">Ronda de inversión · Subgrupo Agua y Salud Humana · La Paloma, 18 de diciembre de 2026</div>
+    <div class="sello">Propuesta · Subgrupo Agua y Salud Humana · La Paloma, 18 de diciembre de 2026</div>
     <h1>Corriente <span>abajo</span></h1>
     <p class="logline">Un juego de estrategia por turnos donde lo que se suelta en la cuenca termina en el vaso, y los adolescentes deciden quién lo frena.</p>
     <ul class="etiquetas">
       <li>Estrategia por turnos</li><li>2 equipos</li><li>Liceo 1.º a 3.º</li><li>Computadoras de Ceibal</li><li>Motor Unity</li>
     </ul>
-    <p class="nota-inversores"><b>*Inversores:</b> ustedes. Moneda aceptada: tiempo, contactos y revisión crítica. Una propuesta de Deborah.</p>
+    <p class="nota-inversores"><b>*Inversores:</b> ustedes. Lo que busco: tiempo, contactos y revisión crítica. Una propuesta de Deborah.</p>
+    <p><a class="boton-jugar" href="juego/">▶ Jugar el prototipo</a></p>
 
     <figure class="escena" aria-label="Esquema del juego: actividades en la cuenca sueltan fichas que bajan por los ríos y por un acuífero hasta una toma de agua; un humedal protegido frena una de ellas.">
       <svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img">
@@ -370,15 +373,15 @@
 
   <!-- ===================== 08 RONDA SEMILLA ===================== -->
   <section class="exp" id="ronda">
-    <div class="exp-cab"><span class="exp-num">Expediente 08 · La ronda semilla</span></div>
-    <p class="no-pido">No pido plata.</p>
+    <div class="exp-cab"><span class="exp-num">Expediente 08 · Cómo sumarse</span></div>
+    <p class="no-pido">Lo que pido</p>
     <div class="ronda">
       <div class="pedido"><h3>Validar el contenido</h3><div class="retorno">Retorno: que ningún docente de biología nos corrija en público.</div></div>
       <div class="pedido"><h3>Abrir puertas en liceos</h3><div class="retorno">Retorno: crédito en los créditos.</div></div>
       <div class="pedido"><h3>Hacer de puente con los autores del mapa</h3><div class="retorno">Retorno: un tablero que ya está bien hecho, con su permiso.</div></div>
       <div class="pedido"><h3>Jugar la versión en papel</h3><div class="retorno">Retorno: ser los primeros en perder contra una cianobacteria.</div></div>
     </div>
-    <div class="terminos">Términos: cero pesos. Dividendos en salud pública.</div>
+    <div class="terminos"><a href="juego/" style="color:inherit">▶ Jugar el prototipo en el navegador</a></div>
   </section>
 
   <footer>
